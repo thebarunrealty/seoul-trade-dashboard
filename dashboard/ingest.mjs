@@ -74,6 +74,7 @@ const REQ_PER_SEC     = 20;  // 초당 요청 시작 수 상한
 const MAX_CONCURRENT  = 6;   // 동시 in-flight 요청 수 상한
 const COMBO_WORKERS   = 6;   // 콤보 단위 병렬 워커 수
 const CACHE_DIR = join(__dirname, '.cache', 'ingest');
+const WEEKLY_REPORT_STATE = join(CACHE_DIR, 'weekly-report-baseline.json');
 
 // 캐시 스키마 버전 — 저장(cacheSave)과 유효성 판정(fetchCombo)이 함께 참조한다.
 // 이 값을 올리면 이전 버전 캐시가 전량 무효화되어 자동 재수집된다.
@@ -820,8 +821,8 @@ export function buildNormalized(rawByDistrict, monthPeriods, weekPeriods, genera
 //
 // ── 축이 둘이다 ──
 //   기준선(baseline) : REPORT_BASELINE_FROM 이후 전체 누적. 신고가·신저가 판정용 이력
-//   대상(target)     : 직전 수집 대비 새로 들어온 거래 = "최근 신고분". 화면에 나오는 행
-// 국토부 API 는 신고일을 주지 않는다. 직전 캐시와 대조해 새로 들어온 것이 곧 신고분이다.
+//   대상(target)     : 이번 주 첫 수집 직전 캐시 대비 새로 들어온 거래. 화면에 나오는 행
+// 국토부 API 는 신고일을 주지 않는다. 주간 시작 캐시와 대조한 유입분을 신고분으로 표시한다.
 
 /**
  * 기준선 시작일. START_YM(수집 시작월)과 **의도적으로 분리**했다.
@@ -849,32 +850,61 @@ const PYEONG_M2 = 3.3058;
 
 const DISTRICT_BY_CODE = new Map(DISTRICTS.map(d => [d.code, d.name]));
 
-// ── 신고분(델타) ────────────────────────────────
-// fetchCombo 가 캐시를 덮어쓰기 **전에** 옛 내용과 대조해 여기에 채운다.
-// 같은 (단지·계약일·금액·면적·층) 조합이 실제로 여러 건 있을 수 있어 개수까지 센다.
-const reportDelta = new Map();
+// 같은 주에는 첫 수집 **직전** 캐시가 비교 기준이다. 크기가 달라진 키의
+// 원래 개수만 보관해, 재수집·해제·동일 키의 복수 계약도 다시 계산한다.
+const WEEKLY_REPORT_TYPES = new Set(['apt', 'rh', 'offi']);
 
 function deltaKey(district, propType, it) {
-  return [
+  return JSON.stringify([
     district, propType, it.name ?? '', it.umdNm ?? '', it.jibun ?? '',
     it.year, it.month, it.day, it.amount, it.area, it.floor,
-  ].join('|');
+  ]);
 }
 
-/** 새로 들어온 거래를 기록한다. old 가 없으면(첫 수집) 아무것도 기록하지 않는다. */
-export function recordDelta(lawdCd, propType, oldItems, newItems) {
-  if (!Array.isArray(oldItems)) return;
-  const district = DISTRICT_BY_CODE.get(lawdCd) ?? lawdCd;
-  const seen = new Map();
-  for (const it of oldItems) {
-    const k = deltaKey(district, propType, it);
-    seen.set(k, (seen.get(k) ?? 0) + 1);
+export function reportWeekStart(date) {
+  const day = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  day.setUTCDate(day.getUTCDate() - (day.getUTCDay() + 6) % 7);
+  return day.toISOString().slice(0, 10);
+}
+
+export function openWeeklyReport(weekStart, previousDate, state = null) {
+  if (state?.weekStart === weekStart) {
+    if (state.schemaVersion !== 1 || !Array.isArray(state.originalCounts) ||
+        state.originalCounts.some(pair => !Array.isArray(pair) || pair.length !== 2 ||
+          typeof pair[0] !== 'string' || !Number.isSafeInteger(pair[1]) || pair[1] < 0)) {
+      throw new Error('잘못된 주간 리포트 기준선 — 기존 리포트를 덮어쓰지 않습니다');
+    }
+    return { weekStart, since: state.since, originalCounts: new Map(state.originalCounts) };
   }
-  for (const it of newItems) {
-    const k = deltaKey(district, propType, it);
-    const left = seen.get(k) ?? 0;
-    if (left > 0) seen.set(k, left - 1);
-    else reportDelta.set(k, (reportDelta.get(k) ?? 0) + 1);
+  return { weekStart, since: previousDate, originalCounts: new Map() };
+}
+
+export function serializeWeeklyReport(weekly) {
+  return {
+    schemaVersion: 1, weekStart: weekly.weekStart, since: weekly.since,
+    originalCounts: [...weekly.originalCounts].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0),
+  };
+}
+
+export function recordWeeklyDelta(weekly, lawdCd, propType, oldItems, newItems) {
+  if (!WEEKLY_REPORT_TYPES.has(propType) || !Array.isArray(oldItems)) return;
+  const district = DISTRICT_BY_CODE.get(lawdCd) ?? lawdCd;
+  const counts = items => {
+    const map = new Map();
+    for (const it of removeCancelledPairs(items)) {
+      if (!isReportableTrade(it)) continue;
+      const key = deltaKey(district, propType, it);
+      map.set(key, (map.get(key) ?? 0) + 1);
+    }
+    return map;
+  };
+  const before = counts(oldItems);
+  const after = counts(newItems);
+  for (const key of new Set([...before.keys(), ...after.keys()])) {
+    const count = before.get(key) ?? 0;
+    if (count !== (after.get(key) ?? 0) && !weekly.originalCounts.has(key)) {
+      weekly.originalCounts.set(key, count);
+    }
   }
 }
 
@@ -885,6 +915,13 @@ const REPORT_EXCLUDES = ['취소된 계약 제외', '직거래 제외', `${REPOR
 
 function itemYmd(it) {
   return `${it.year}${String(it.month).padStart(2, '0')}${String(it.day).padStart(2, '0')}`;
+}
+
+function isReportableTrade(it) {
+  const area = Number(it.area);
+  return Number.isFinite(area) && area > 0 && Number.isFinite(Number(it.amount)) &&
+    !String(it.dealingGbn ?? '').includes('직거래') &&
+    Number(it.buildYear) >= REPORT_MIN_BUILD_YEAR && itemYmd(it) >= REPORT_BASELINE_FROM;
 }
 
 /**
@@ -901,20 +938,26 @@ function sizeKey(area) {
  * @param {Object} rawByDistrict
  * @param {string[]} propTypes  읽을 유형. ③ 은 rh·offi 만 넘긴다(sh 는 건물명·면적이 전부 null)
  */
-function reportRows(rawByDistrict, propTypes) {
+function reportRows(rawByDistrict, propTypes, originalCounts) {
   const rows = [];
+  const seen = new Map();
   for (const [district, raw] of Object.entries(rawByDistrict)) {
     for (const propType of propTypes) {
       // 해제 짝 제거는 다른 필터보다 먼저 건다 — 해제 행과 정상 행의 dealingGbn 이
       // 다른 경우가 실측에 있어, 직거래 필터를 먼저 걸면 짝이 어긋난다.
       for (const it of removeCancelledPairs(raw[propType] ?? [])) {
+        if (!isReportableTrade(it)) continue;
         const area = Number(it.area);
         const amount = Number(it.amount);
-        if (!Number.isFinite(area) || area <= 0 || !Number.isFinite(amount)) continue;
-        if (String(it.dealingGbn ?? '').includes('직거래')) continue;
-        if (!(Number(it.buildYear) >= REPORT_MIN_BUILD_YEAR)) continue;
         const ymd = itemYmd(it);
-        if (ymd < REPORT_BASELINE_FROM) continue;
+        const key = deltaKey(district, propType, it);
+        const original = originalCounts.get(key);
+        let isNew = false;
+        if (original !== undefined) {
+          const count = (seen.get(key) ?? 0) + 1;
+          seen.set(key, count);
+          isNew = count > original;
+        }
         rows.push({
           district, propType,
           name: it.name, umd: it.umdNm, jibun: it.jibun,
@@ -924,7 +967,7 @@ function reportRows(rawByDistrict, propTypes) {
           seq: it.aptSeq ?? `${district}|${it.umdNm}|${it.name}`,
           // 법정동 식별 — 동 이름만 쓰면 다른 구의 같은 동이 합쳐진다.
           umdKey: `${district}|${it.umdNm}`,
-          isNew: reportDelta.has(deltaKey(district, propType, it)),
+          isNew,
         });
       }
     }
@@ -1136,7 +1179,7 @@ export function buildReportMeta(deltaCount, deltaSince = null) {
     baselineFrom: f,
     baselineLabel: `${f.slice(0, 4)}년 ${Number(f.slice(4, 6))}월 이후 누적`,
     target: `최근 신고분${sinceLabel}`,
-    targetNote: '직전 수집 대비 새로 들어온 거래. 국토부는 신고일을 제공하지 않아 캐시 대조로 구한다',
+    targetNote: '이번 주 첫 수집 직전 캐시 대비 새로 들어온 거래. 국토부는 신고일을 제공하지 않아 캐시 대조로 구한다',
     targetCount: deltaCount,
     excludes: REPORT_EXCLUDES,
     // 해제 짝 제거가 적용된 산출물임을 표시한다. verify-report.mjs 가 이 값을 보고
@@ -1333,14 +1376,15 @@ export function loadRebuildCache() {
 /**
  * @param {Object} rawByDistrict
  * @param {Object|null} rebuild  { api, rebuildRows, announcementRows } 또는 null
- * @param {string|null} deltaSince  직전 수집일
+ * @param {string|null} deltaSince  이번 주 기준 캐시의 수집일
  * @param {Object|null} confirm  buildConfirmBlock() 결과. 없으면 잠정 구간을 0으로 둔다
  */
 export function buildReport(rawByDistrict, rebuild, deltaSince = null, confirm = null,
-                            prevRebuildSig = null, priceNeutral = null) {
-  const aptRows = reportRows(rawByDistrict, ['apt']);
-  const rhRows  = reportRows(rawByDistrict, ['rh']);
-  const offiRows = reportRows(rawByDistrict, ['offi']);
+                            prevRebuildSig = null, priceNeutral = null, weekly = null) {
+  const baseline = weekly?.originalCounts ?? new Map();
+  const aptRows = reportRows(rawByDistrict, ['apt'], baseline);
+  const rhRows  = reportRows(rawByDistrict, ['rh'], baseline);
+  const offiRows = reportRows(rawByDistrict, ['offi'], baseline);
 
   const apt = findRecords(aptRows);
   const rh  = findRecords(rhRows);
@@ -1348,7 +1392,8 @@ export function buildReport(rawByDistrict, rebuild, deltaSince = null, confirm =
 
   const newCount = a => a.filter(r => r.isNew).length;
   const meta = buildReportMeta(
-    newCount(aptRows) + newCount(rhRows) + newCount(offiRows), deltaSince);
+    newCount(aptRows) + newCount(rhRows) + newCount(offiRows), weekly ? weekly.since : deltaSince);
+  if (weekly) meta.targetWeek = weekly.weekStart;
 
   return {
     meta,
@@ -1400,7 +1445,7 @@ export function buildReport(rawByDistrict, rebuild, deltaSince = null, confirm =
 //  dashboard.html 주입
 // ════════════════════════════════════════════════
 
-function inject(normalized) {
+export function inject(normalized) {
   const htmlPath = join(__dirname, 'dashboard.html');
   const jsonPath = join(__dirname, 'data.json');
   const jsPath   = join(__dirname, 'data.js');
@@ -1566,9 +1611,11 @@ async function fetchOnePage(serviceKey, endpoint, lawdCd, dealYmd, pageNo) {
  * @param {string} propType   'apt' | 'rh' | 'sh'
  * @param {boolean} useCache
  * @param {Object}  stats     { calls, hits, failures }
+ * @param {Object|null} weekly 주간 리포트 상태 (운영 수집)
+ * @param {Array|null} pendingCache 일괄 저장할 캐시 (운영 수집)
  * @returns {{ items: array, totalCount: number } | null}  null = 실패(계속 진행)
  */
-async function fetchCombo(serviceKey, endpoint, lawdCd, dealYmd, propType, useCache, stats) {
+async function fetchCombo(serviceKey, endpoint, lawdCd, dealYmd, propType, useCache, stats, weekly = null, pendingCache = null) {
   // 캐시 확인: 현재 스키마 버전과 일치할 때만 유효한 캐시로 처리
   // 구버전 캐시(v1=날짜만, v2=area/amount까지)는 자동 무효화 → 재수집
   if (useCache) {
@@ -1615,18 +1662,19 @@ async function fetchCombo(serviceKey, endpoint, lawdCd, dealYmd, propType, useCa
           combo: `${lawdCd}/${dealYmd}/${propType}`,
           reason: `totalCount 불일치 (${totalCount} vs ${allItems.length})`
         });
-        // 불일치라도 수집된 건 캐시에 저장 (부분 데이터 활용)
+        // 운영 수집은 실패가 하나라도 있으면 캐시·기준선을 함께 보존한다.
       }
 
       // 캐시를 덮어쓰기 **전에** 옛 내용과 대조해 신규 유입(=신고분)을 기록한다.
       // 덮어쓴 뒤에는 무엇이 새로 들어왔는지 알 방법이 없다.
       const prev = cacheLoad(lawdCd, dealYmd, propType);
-      if (prev && prev.schemaVersion === CACHE_SCHEMA_VERSION) {
-        recordDelta(lawdCd, propType, prev.items, allItems);
+      if (weekly && prev?.schemaVersion === CACHE_SCHEMA_VERSION) {
+        recordWeeklyDelta(weekly, lawdCd, propType, prev.items, allItems);
       }
 
       const result = { items: allItems, totalCount };
-      cacheSave(lawdCd, dealYmd, propType, result);
+      if (pendingCache) pendingCache.push([lawdCd, dealYmd, propType, result]);
+      else cacheSave(lawdCd, dealYmd, propType, result);
       return result;
 
     } catch (err) {
@@ -2529,6 +2577,14 @@ async function main() {
   const { dealYmdList, monthPeriods, weekPeriods, recentYmds } = buildPeriods(runDate);
   const recentYmdSet = new Set(recentYmds);
   const generatedAt = runDate.toISOString().slice(0, 10);
+  const weekStart = reportWeekStart(runDate);
+  const savedWeekly = existsSync(WEEKLY_REPORT_STATE)
+    ? JSON.parse(readFileSync(WEEKLY_REPORT_STATE, 'utf8')) : null;
+  if (readPrevData()?.report?.meta?.targetWeek === weekStart &&
+      savedWeekly?.weekStart !== weekStart) {
+    throw new Error('이번 주 리포트의 기준선 파일이 없습니다 — 기존 리포트를 덮어쓰지 않습니다');
+  }
+  const weekly = openWeeklyReport(weekStart, readPrevGeneratedAt(), savedWeekly);
 
   const propTypes = Object.keys(ENDPOINTS);
   const totalExpected = DISTRICTS.length * dealYmdList.length * propTypes.length;
@@ -2548,6 +2604,7 @@ async function main() {
 
   const rawByDistrict = {};
   const crossCheckData = {};
+  const pendingCache = [];
 
   // 모든 propType 슬롯을 빈 배열로 초기화 (offi 포함)
   for (const district of DISTRICTS) {
@@ -2576,7 +2633,7 @@ async function main() {
       // 재수집 창의 달은 신고 지연 반영 위해 캐시 무시(재수집). cacheSave는 유지되어 스냅샷 갱신.
       const comboUseCache = useCache && !recentYmdSet.has(t.ym);
       const result = await fetchCombo(
-        serviceKey, t.endpoint, t.district.code, t.ym, t.propType, comboUseCache, stats
+        serviceKey, t.endpoint, t.district.code, t.ym, t.propType, comboUseCache, stats, weekly, pendingCache
       );
       if (++done % progressEvery === 0) {
         const el = (Date.now() - tStart) / 1000;
@@ -2648,7 +2705,7 @@ async function main() {
     for (const f of stats.failures) {
       console.log(`    ✗ ${f.combo}: ${f.reason}`);
     }
-    console.log('\n  재실행 시 실패분만 다시 시도됨');
+    console.log('\n  실패한 수집 결과는 발행하지 않습니다');
   }
 
   console.log('\n[ingest] 집계 중...');
@@ -2662,7 +2719,7 @@ async function main() {
     readLastPublishedRebuildSignature(), readPrevRebuildSignature());
   const priceNeutral = loadPriceCache();
   normalized.report = buildReport(
-    rawByDistrict, loadRebuildCache(), readPrevGeneratedAt(), confirm, baseline.sig, priceNeutral);
+    rawByDistrict, loadRebuildCache(), null, confirm, baseline.sig, priceNeutral, weekly);
   const rep = normalized.report;
   console.log(
     `[ingest] 리포트 집계 — 기준선 ${rep.meta.baselineLabel}, 신고분 ${rep.meta.targetCount}건\n` +
@@ -2674,15 +2731,16 @@ async function main() {
     `           ⑥ 가격 ${rep.price ? `${rep.price.asOfLabel} · 서울 ${rep.price.seoul.pct >= 0 ? '+' : ''}${rep.price.seoul.pct}% (${rep.price.sourceName})` : '캐시 없음 — 건너뜀'}`
   );
 
+  // 실패한 캐시 스냅샷의 리포트·기준선은 발행하지 않는다.
+  if (stats.failures.length > 0) process.exit(1);
+  for (const args of pendingCache) cacheSave(...args);
+  mkdirSync(CACHE_DIR, { recursive: true });
+  writeFileSync(WEEKLY_REPORT_STATE, JSON.stringify(serializeWeeklyReport(weekly)) + '\n', 'utf8');
   console.log('[ingest] data.js 및 data.json 저장 중...');
   inject(normalized);
 
   console.log('[ingest] 완료!');
 
-  // 실패가 있으면 exit code 1
-  if (stats.failures.length > 0) {
-    process.exit(1);
-  }
 }
 
 // ════════════════════════════════════════════════
