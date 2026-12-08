@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync, readdirSync } from 'node:fs';
 import * as rebuildApi from './ingest-rebuild.mjs';
 import * as priceApi from './ingest-price.mjs';
+import * as marketApi from './ingest-market.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -767,6 +768,8 @@ export function buildNormalized(rawByDistrict, monthPeriods, weekPeriods, genera
       month: monthPeriods.map((_, i) => ({
         apt:    aptAgg.monthly[i],
         nonApt: rhAgg.monthly[i] + shAgg.monthly[i] + offiAgg.monthly[i],
+        // 비아파트 세부 [연립다세대, 단독다가구, 오피스텔] — 합이 nonApt 와 같다(2026-12-08 추가, 월간만)
+        nonAptBy: [rhAgg.monthly[i], shAgg.monthly[i], offiAgg.monthly[i]],
         // 공간규격별: apt + rh + sh + offi 전체 면적 버킷 합산
         room: {
           studio: aptAgg.monthlyArea.studio[i] + rhAgg.monthlyArea.studio[i] + shAgg.monthlyArea.studio[i] + offiAgg.monthlyArea.studio[i],
@@ -2676,6 +2679,25 @@ async function main() {
     throw err;
   }
 
+  // ── 시장 확장분(상업용 매매·전월세) — 2026-12-08 ──
+  // 실패해도 거래량 발행을 막지 않는다. 실패한 달은 이전 캐시를 stale 로 쓰고
+  // data.js 의 markets.stale / markets.missing 에 남긴다(ingest-market.mjs 머리말).
+  console.log('\n[ingest] 시장 확장분 수집 중 (상업용 매매 · 전월세)...');
+  let market;
+  try {
+    market = await marketApi.collectMarkets({
+      serviceKey, districts: DISTRICTS, dealYmdList, recentYmds: recentYmdSet,
+      useCache, paced, runPool, workers: COMBO_WORKERS, fetchedAt: generatedAt,
+    });
+  } catch (err) {
+    // 예상 못 한 오류도 거래량 발행을 막지 않는다 — 디스크의 기존 캐시로만 그린다(저장 없음).
+    console.warn(`[ingest] 시장 확장분 수집 오류 — 기존 캐시로 진행: ${err.message}`);
+    market = { caches: marketApi.loadAllMarkets(dealYmdList),
+      stats: { calls: 0, hits: 0, failedMonths: ['전체'], quota: false } };
+  }
+  console.log(`[ingest] 시장 확장분 — 호출 ${market.stats.calls}건 · 캐시 ${market.stats.hits}개월 · ` +
+    `실패 ${market.stats.failedMonths.length}개월${market.stats.failedMonths.length ? ` (${market.stats.failedMonths.join(', ')})` : ''}`);
+
   // 교차검증 출력
   console.log('\n[ingest] 교차검증 중...');
   printCrossCheck(crossCheckData);
@@ -2710,6 +2732,11 @@ async function main() {
 
   console.log('\n[ingest] 집계 중...');
   const normalized = buildNormalized(rawByDistrict, monthPeriods, weekPeriods, generatedAt);
+  try {
+    normalized.markets = marketApi.buildMarketsBlock(market.caches, DISTRICTS, monthPeriods);
+  } catch (err) {
+    console.warn(`[ingest] markets 블록 생성 실패 — 이번 data.js 에서 뺀다: ${err.message}`);
+  }
 
   // 리포트는 기존 집계와 분리해서 붙인다 — buildNormalized 의 반환값을
   // 바꾸지 않으므로 거래량 집계 구간은 그대로다.
@@ -2734,6 +2761,11 @@ async function main() {
   // 실패한 캐시 스냅샷의 리포트·기준선은 발행하지 않는다.
   if (stats.failures.length > 0) process.exit(1);
   for (const args of pendingCache) cacheSave(...args);
+  try {
+    console.log(`[ingest] 시장 캐시 ${marketApi.saveMarkets(market.caches)}개월 저장`);
+  } catch (err) {
+    console.warn(`[ingest] 시장 캐시 저장 실패 — 다음 수집에서 다시 받는다: ${err.message}`);
+  }
   mkdirSync(CACHE_DIR, { recursive: true });
   writeFileSync(WEEKLY_REPORT_STATE, JSON.stringify(serializeWeeklyReport(weekly)) + '\n', 'utf8');
   console.log('[ingest] data.js 및 data.json 저장 중...');
