@@ -666,6 +666,34 @@ body[data-gran="week"] #yearFilterRow,body[data-gran="week"] #rangeRow{display:n
   </details>
 </section>
 
+<!-- ⑦ 시장별 현황 (2026-12-08) — 아파트 / 비아파트 주거 / 상업용 3개 시장.
+     월간 전용. 매매는 기존 byDistrict, 전월세·상업용은 data.js 의 markets 블록을 읽는다.
+     그리는 코드는 문서 끝 "시장·발급" 스크립트 하나다(기존 함수 무변경). -->
+<section id="mkt" aria-label="시장별 거래 현황">
+  <div class="mk-head">
+    <div>
+      <h2>시장별 거래 현황 <span>매매 · 전월세 · 상업용</span></h2>
+      <p class="mk-meta" id="mkMeta">—</p>
+    </div>
+    <div class="mk-ctrl">
+      <select id="mkRegion" aria-label="지역 선택"></select>
+      <select id="mkMonth" aria-label="기준 월 선택"></select>
+    </div>
+  </div>
+  <div class="mk-tabs" role="tablist" aria-label="시장 선택">
+    <button class="mk-tab" role="tab" data-m="apt" aria-selected="true">아파트</button>
+    <button class="mk-tab" role="tab" data-m="non" aria-selected="false">비아파트 주거</button>
+    <button class="mk-tab" role="tab" data-m="nrg" aria-selected="false">상업용</button>
+  </div>
+  <div class="mk-cards" id="mkCards"></div>
+  <div class="mk-split" id="mkSplit"></div>
+  <div class="mk-body">
+    <div class="mk-chart"><canvas id="mkChart" aria-label="최근 24개월 추이"></canvas></div>
+    <div class="mk-tablewrap"><table class="mk-table" id="mkTable"></table></div>
+  </div>
+  <p class="mk-note" id="mkNote">—</p>
+</section>
+
 <!-- ②③ 지형도(왼쪽) + 상세 패널(오른쪽). 내용은 v2Move() 가 기존 노드를 옮겨 채운다. -->
 <div id="v2Stage">
   <div id="v2Left"></div>
@@ -1032,6 +1060,22 @@ body[data-gran="week"] #yearFilterRow,body[data-gran="week"] #rangeRow{display:n
       <p class="rpt-basis" id="rptBlock6Basis">—</p>
     </div>
   </div>
+</section>
+
+<!-- 리포트 발급 (2026-12-08) — 고객용 / 중개사용. 화면에서 대상·지역·기준월을 고르면
+     A4 인쇄용 문서를 그리고, 브라우저 인쇄(PDF 저장)로 내려받는다. 서버 없음. -->
+<section id="issueView" class="hidden" aria-label="리포트 발급">
+  <div class="iss-ctrl">
+    <div class="iss-seg" role="group" aria-label="리포트 종류">
+      <button type="button" data-k="client" aria-pressed="true">고객용</button>
+      <button type="button" data-k="agent" aria-pressed="false">중개사용</button>
+    </div>
+    <select id="issRegion" aria-label="지역 선택"></select>
+    <select id="issMonth" aria-label="기준 월 선택"></select>
+    <button type="button" id="issPrint" class="iss-print">PDF로 저장 · 인쇄</button>
+    <p class="iss-hint">PDF로 저장: 인쇄 창에서 대상(프린터)을 "PDF로 저장"으로 고르세요.</p>
+  </div>
+  <div id="issSheet" class="iss-sheet"></div>
 </section>
 
 <!-- ─────────────────────────────────────────────
@@ -2896,6 +2940,599 @@ function setViewMode(mode) {
   v2Hero();
   v2Panel();
   v2Restore();
+})();
+</script>
+<!-- ══════════════════════════════════════════════════════════════
+     시장·발급 (2026-12-08) — 덧붙이기 전용. 기존 함수·id 는 고치지 않는다.
+     setViewMode 만 감싸서(래핑) 발급 화면을 끄고 켠다.
+     ══════════════════════════════════════════════════════════════ -->
+<style id="mk-skin">
+#mkt{max-width:72rem; margin:0 auto 18px; background:var(--bd-card); border:1px solid var(--bd-rule);
+  border-radius:14px; padding:18px 18px 14px}
+.mk-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; margin-bottom:12px}
+.mk-head h2{font-size:18px; font-weight:800; color:var(--bd-paper)}
+.mk-head h2 span{font-size:12px; font-weight:500; color:var(--bd-muted); margin-left:6px}
+.mk-meta{font-size:11px; color:var(--bd-muted); margin-top:2px}
+.mk-ctrl{display:flex; gap:6px}
+.mk-ctrl select,#issueView select{background:var(--bd-card-raised); color:var(--bd-paper); border:1px solid var(--bd-slate);
+  border-radius:8px; font-size:13px; padding:5px 8px}
+.mk-tabs{display:flex; gap:4px; border-bottom:1px solid var(--bd-rule); margin-bottom:14px; overflow-x:auto}
+.mk-tab{padding:8px 14px; font-size:14px; font-weight:700; color:var(--bd-muted); border-bottom:2px solid transparent; white-space:nowrap}
+.mk-tab[aria-selected="true"]{color:var(--bd-paper); border-bottom-color:var(--bd-coral)}
+.mk-cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:12px}
+.mk-card{background:var(--bd-card-raised); border-radius:10px; padding:12px}
+.mk-card .lab{font-size:12px; color:var(--bd-muted)}
+.mk-card b{display:block; font-family:var(--bd-num); font-size:24px; color:var(--bd-paper); margin:2px 0}
+.mk-card b small{font-size:12px; color:var(--bd-muted); font-weight:500; margin-left:2px}
+.mk-card .cmp{font-size:11.5px; color:var(--bd-muted); line-height:1.5}
+.mk-up{color:var(--bd-coral)} .mk-down{color:var(--bd-fall)} .mk-flat{color:var(--bd-muted)}
+.mk-split{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-bottom:12px}
+.mk-bar{background:var(--bd-card-raised); border-radius:10px; padding:10px 12px}
+.mk-bar .t{font-size:12px; color:var(--bd-muted); margin-bottom:6px; display:flex; justify-content:space-between; gap:6px}
+.mk-segs{display:flex; height:18px; border-radius:5px; overflow:hidden; background:var(--bd-rule)}
+.mk-segs i{display:block; height:100%}
+.mk-leg{display:flex; flex-wrap:wrap; gap:4px 10px; font-size:11.5px; color:var(--bd-paper); margin-top:6px}
+.mk-leg span:before{content:""; display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:4px; background:var(--c)}
+.mk-body{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:12px}
+.mk-chart{position:relative; height:300px; background:var(--bd-card-raised); border-radius:10px; padding:8px}
+.mk-tablewrap{max-height:300px; overflow:auto; background:var(--bd-card-raised); border-radius:10px}
+.mk-table{width:100%; border-collapse:collapse; font-size:12px}
+.mk-table th{position:sticky; top:0; background:var(--bd-card-raised); color:var(--bd-muted); font-weight:600; text-align:right; padding:6px 8px; border-bottom:1px solid var(--bd-slate)}
+.mk-table th:first-child,.mk-table td:first-child{text-align:left}
+.mk-table td{padding:5px 8px; text-align:right; font-family:var(--bd-num); color:var(--bd-paper); border-bottom:1px solid var(--bd-rule)}
+.mk-table td:first-child{font-family:var(--bd-kr)}
+.mk-table tr.sel td{background:rgba(255,107,94,.12)}
+.mk-table tbody tr{cursor:pointer}
+.mk-note{font-size:11px; color:var(--bd-muted); margin-top:10px; line-height:1.6}
+.mk-empty{font-size:13px; color:var(--bd-muted); padding:18px; text-align:center}
+@media (max-width:760px){
+  .mk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mk-body{grid-template-columns:minmax(0,1fr)}
+  .mk-card b{font-size:20px}
+}
+
+/* ── 발급 화면 ── */
+#issueView{max-width:72rem; margin:0 auto 30px}
+#issueView.hidden{display:none}
+body.iss-mode #heroV2{display:none}
+.iss-ctrl{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px}
+.iss-seg{display:flex; background:var(--bd-card-raised); border-radius:9px; padding:3px; gap:2px}
+.iss-seg button{padding:6px 14px; font-size:13px; font-weight:700; color:var(--bd-muted); border-radius:7px}
+.iss-seg button[aria-pressed="true"]{background:var(--bd-coral); color:#fff}
+.iss-print{background:var(--bd-paper); color:var(--bd-ink); font-weight:800; font-size:13px; padding:7px 14px; border-radius:8px}
+.iss-hint{flex-basis:100%; font-size:11px; color:var(--bd-muted)}
+.iss-sheet{background:#fff; color:#1b1f27; width:210mm; max-width:100%; margin:0 auto; padding:14mm 13mm;
+  font-family:var(--bd-kr); font-size:12.5px; line-height:1.6; box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.iss-sheet h1{font-size:22px; font-weight:800; letter-spacing:-.02em; margin:0}
+.iss-sheet h2{font-size:15px; font-weight:800; margin:18px 0 8px; padding-bottom:4px; border-bottom:2px solid #1b1f27}
+.iss-sheet h3{font-size:13px; font-weight:700; margin:12px 0 6px}
+.iss-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:3px solid #FF6B5E; padding-bottom:10px}
+.iss-top .brand{font-size:12px; font-weight:800; color:#FF6B5E; letter-spacing:.04em}
+.iss-top .sub{font-size:12px; color:#5b6474}
+.iss-top .right{text-align:right; font-size:11px; color:#5b6474; white-space:nowrap}
+.iss-tag{display:inline-block; font-size:11px; font-weight:800; padding:1px 8px; border-radius:4px; background:#1b1f27; color:#fff; margin-bottom:4px}
+.iss-tag.client{background:#FF6B5E}
+.iss-lead{background:#f4f6f9; border-radius:8px; padding:10px 14px; margin-top:12px}
+.iss-lead li{margin:3px 0 3px 16px; list-style:disc}
+.iss-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.iss-card{border:1px solid #dde2ea; border-radius:8px; padding:10px}
+.iss-card .k{font-size:11.5px; color:#5b6474; font-weight:700}
+.iss-card .v{font-family:var(--bd-num); font-size:22px; font-weight:700; margin:2px 0}
+.iss-card .v small{font-size:11px; color:#5b6474; font-weight:500}
+.iss-card .d{font-size:11.5px; color:#3b4252}
+.iss-up{color:#d9443a; font-weight:700} .iss-down{color:#2f6fd6; font-weight:700}
+.iss-bar{display:flex; height:14px; border-radius:4px; overflow:hidden; margin:6px 0 2px; background:#e8ecf2}
+.iss-bar i{display:block; height:100%}
+.iss-t{width:100%; border-collapse:collapse; font-size:11.5px; margin:4px 0 6px}
+.iss-t th{white-space:nowrap; background:#f1f3f7; font-weight:700; padding:5px 6px; text-align:right; border-bottom:1px solid #c9d0db}
+.iss-t td{padding:4px 6px; text-align:right; border-bottom:1px solid #e6e9ef; font-family:var(--bd-num)}
+.iss-t th:first-child,.iss-t td:first-child{text-align:left; font-family:var(--bd-kr); white-space:nowrap}
+.iss-t tr.hl td{background:#fff3f1; font-weight:700}
+.iss-two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.iss-foot{margin-top:16px; padding-top:8px; border-top:1px solid #dde2ea; font-size:10.5px; color:#6b7383; line-height:1.55}
+.iss-gloss dt{font-weight:700; margin-top:4px} .iss-gloss dd{margin:0 0 2px 0; color:#3b4252}
+.iss-pb{break-before:page}
+@media (max-width:760px){ .iss-sheet{padding:16px 12px} .iss-cards,.iss-two{grid-template-columns:1fr} }
+@media print{
+  @page{size:A4; margin:10mm}
+  body{background:#fff !important}
+  body.iss-mode > *:not(#issueView){display:none !important}
+  body.iss-mode #issueView{display:block !important; max-width:none; margin:0}
+  body.iss-mode .iss-ctrl{display:none !important}
+  body.iss-mode .iss-sheet{box-shadow:none; width:auto; padding:0}
+  .iss-t tr, .iss-card{break-inside:avoid}
+  .iss-sheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+  const D = window.__DASHBOARD_DATA__ || {};
+  const MONTHS = (D.periods && D.periods.month) || [];
+  const BYD = D.byDistrict || {};
+  const GUS = Object.keys(BYD);
+  const MK = D.markets || null;
+  const REP = D.report || {};
+  const CONF = REP.confirm || {};
+  const $ = id => document.getElementById(id);
+  if (!MONTHS.length || !GUS.length) return;   // 목데이터·빈 데이터에서는 그리지 않는다
+
+  // ── 공통 계산 ─────────────────────────────────────────
+  const confIdx = Number.isInteger(CONF.monthIndex) ? CONF.monthIndex : MONTHS.length - 1;
+  const ym = i => MONTHS[i] || '';
+  const ymLabel = i => { const [y, m] = ym(i).split('-'); return `${y}년 ${+m}월`; };
+  const provisional = i => i > confIdx;
+  const fmt = n => (n == null || isNaN(n)) ? '—' : Math.round(n).toLocaleString('ko-KR');
+  const eok = manwon => manwon >= 10000 ? `${(manwon / 10000).toFixed(manwon >= 100000 ? 0 : 1)}억` : `${fmt(manwon)}만`;
+  const pct = (a, b) => (b > 0 && a != null) ? (a - b) / b * 100 : null;
+  const share = (a, b) => b > 0 ? a / b * 100 : null;
+  const sgn = v => v > 0 ? '+' : (v < 0 ? '−' : '±');
+  const pctTxt = v => v == null ? '—' : `${sgn(v)}${Math.abs(v).toFixed(1)}%`;
+  const ppTxt = v => v == null ? '—' : `${sgn(v)}${Math.abs(v).toFixed(1)}%p`;
+  const cls = (v, pre) => v == null ? '' : (v > 0.05 ? pre + 'up' : v < -0.05 ? pre + 'down' : pre + 'flat');
+  const RENT_KEYS = { apt: ['apt'], non: ['rh', 'sh', 'offi'] };
+  const NON_SUB = [['rh', '연립·다세대'], ['sh', '단독·다가구'], ['offi', '오피스텔']];
+  const NRG_USE = [['근린생활', 8, '#FF6B5E'], ['업무', 9, '#6BA8FF'], ['판매', 10, '#F2C14E'], ['숙박', 11, '#8FD694'], ['기타', 12, '#9AA4B5']];
+
+  function regions(r) { return r ? [r] : GUS; }
+
+  /** 매매 건수. market: apt | non | nrg, sub: rh|sh|offi (non 전용) */
+  function trade(market, r, i, sub) {
+    if (i < 0) return null;
+    if (market === 'nrg') {
+      if (!MK) return null;
+      const row = r ? MK.nrg.byDistrict[r]?.[i] : MK.nrg.seoul[i];
+      return row ? row[0] : null;
+    }
+    let s = 0, ok = false;
+    for (const g of regions(r)) {
+      const m = BYD[g]?.month?.[i];
+      if (!m) continue;
+      if (sub) {
+        if (!m.nonAptBy) continue;
+        s += m.nonAptBy[{ rh: 0, sh: 1, offi: 2 }[sub]];
+      } else s += market === 'apt' ? m.apt : m.nonApt;
+      ok = true;
+    }
+    return ok ? s : null;
+  }
+
+  /** 전월세 합산. keys: 유형 목록 */
+  function rent(keys, r, i) {
+    if (!MK || i < 0) return null;
+    const a = { n: 0, jeonse: 0, wolse: 0, renew: 0, jDep: 0, wDep: 0, wRent: 0 };
+    let ok = false;
+    for (const t of keys) {
+      const row = r ? MK.rent.byDistrict[r]?.[t]?.[i] : MK.rent.seoul[t]?.[i];
+      if (!row) continue;
+      ok = true;
+      a.n += row[0]; a.jeonse += row[1]; a.wolse += row[2]; a.renew += row[3];
+      a.jDep += row[4] * row[1]; a.wDep += row[5] * row[2]; a.wRent += row[6] * row[2];
+    }
+    if (!ok) return null;
+    a.wolseShare = share(a.wolse, a.n);
+    a.jeonseShare = share(a.jeonse, a.n);
+    a.jDepAvg = a.jeonse ? a.jDep / a.jeonse : null;
+    a.wDepAvg = a.wolse ? a.wDep / a.wolse : null;
+    a.wRentAvg = a.wolse ? a.wRent / a.wolse : null;
+    a.renewShare = share(a.renew, a.n);
+    return a;
+  }
+
+  function nrg(r, i) {
+    if (!MK || i < 0) return null;
+    const row = r ? MK.nrg.byDistrict[r]?.[i] : MK.nrg.seoul[i];
+    if (!row) return null;
+    return { n: row[0], unit: row[1], whole: row[2], unitAvg: row[3], wholeAvg: row[4],
+      direct: row[5], corp: row[6], cancel: row[7], use: row.slice(8, 13) };
+  }
+
+  /** 시장 하나의 한 달 요약 + 전월·전년 비교 */
+  function summary(market, r, i) {
+    const t = trade(market, r, i), tp = trade(market, r, i - 1), ty = trade(market, r, i - 12);
+    const o = { market, r, i, trade: t, tradeMoM: pct(t, tp), tradeYoY: pct(t, ty), tradePrev: tp, tradeYear: ty };
+    if (market !== 'nrg') {
+      const k = RENT_KEYS[market];
+      o.rent = rent(k, r, i); o.rentPrev = rent(k, r, i - 1); o.rentYear = rent(k, r, i - 12);
+      o.rentMoM = o.rent && o.rentPrev ? pct(o.rent.n, o.rentPrev.n) : null;
+      o.rentYoY = o.rent && o.rentYear ? pct(o.rent.n, o.rentYear.n) : null;
+      o.wolsePP = o.rent && o.rentYear ? o.rent.wolseShare - o.rentYear.wolseShare : null;
+      o.wolsePPm = o.rent && o.rentPrev ? o.rent.wolseShare - o.rentPrev.wolseShare : null;
+    } else {
+      o.nrg = nrg(r, i); o.nrgYear = nrg(r, i - 12); o.nrgPrev = nrg(r, i - 1);
+    }
+    return o;
+  }
+
+  function rankOf(market, r, i) {
+    const arr = GUS.map(g => [g, trade(market, g, i) ?? -1]).sort((a, b) => b[1] - a[1]);
+    return arr.findIndex(x => x[0] === r) + 1;
+  }
+
+  function fillSelect(sel, items, val) {
+    sel.innerHTML = items.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+    sel.value = val;
+  }
+  const monthOptions = () => MONTHS.map((m, i) => [i, ymLabel(i) + (provisional(i) ? ' (잠정)' : '')]).reverse();
+  const regionOptions = () => [['', '서울 전체'], ...GUS.map(g => [g, g])];
+
+  // ══════════════════════════════════════════════════════
+  //  ⑦ 시장별 현황 섹션
+  // ══════════════════════════════════════════════════════
+  const st = { m: 'apt', r: '', i: confIdx };
+  let chart = null;
+
+  function card(lab, val, unit, cmp) {
+    return `<div class="mk-card"><span class="lab">${lab}</span><b>${val}<small>${unit || ''}</small></b><div class="cmp">${cmp || ''}</div></div>`;
+  }
+  const cmpLine = (lab, v, pp) => `${lab} <span class="${cls(v, 'mk-')}">${pp ? ppTxt(v) : pctTxt(v)}</span>`;
+  function segs(parts) {
+    const tot = parts.reduce((s, p) => s + (p[1] || 0), 0) || 1;
+    return `<div class="mk-segs">${parts.map(p => `<i style="width:${(p[1] || 0) / tot * 100}%;background:${p[2]}" title="${p[0]}"></i>`).join('')}</div>` +
+      `<div class="mk-leg">${parts.map(p => `<span style="--c:${p[2]}">${p[0]} ${fmt(p[1])}건 (${(share(p[1] || 0, tot) || 0).toFixed(1)}%)</span>`).join('')}</div>`;
+  }
+
+  function renderMkt() {
+    const { m, r, i } = st;
+    const s = summary(m, r, i);
+    const place = r || '서울';
+    $('mkMeta').textContent = `${place} · ${ymLabel(i)} 계약 기준${provisional(i) ? ' · 신고 진행 중(잠정)' : ''} · 수집일 ${D.generatedAt || '—'}`;
+    document.querySelectorAll('.mk-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.m === m)));
+
+    let cards = '', split = '';
+    const needMk = !MK && (m === 'nrg');
+    if (needMk) {
+      $('mkCards').innerHTML = '<div class="mk-empty" style="grid-column:1/-1">상업용 매매 자료는 다음 정기 수집(월요일)부터 표시됩니다.</div>';
+      $('mkSplit').innerHTML = ''; $('mkTable').innerHTML = ''; drawChart(); setNote(); return;
+    }
+    if (m !== 'nrg') {
+      cards += card('매매 거래', fmt(s.trade), '건', `${cmpLine('전월', s.tradeMoM)} · ${cmpLine('전년', s.tradeYoY)}`);
+      if (s.rent) {
+        cards += card('전월세 거래', fmt(s.rent.n), '건', `${cmpLine('전월', s.rentMoM)} · ${cmpLine('전년', s.rentYoY)}`);
+        cards += card('전세 비율', s.rent.jeonseShare.toFixed(1), '%', `평균 보증금 ${eok(s.rent.jDepAvg || 0)}`);
+        cards += card('월세 비율', s.rent.wolseShare.toFixed(1), '%', `${cmpLine('전월', s.wolsePPm, true)} · ${cmpLine('전년', s.wolsePP, true)}`);
+        split += `<div class="mk-bar"><div class="t"><span>전세 · 월세 (반전세 포함)</span><span>갱신계약 ${(s.rent.renewShare || 0).toFixed(1)}%</span></div>${segs([['전세', s.rent.jeonse, '#6BA8FF'], ['월세', s.rent.wolse, '#FF6B5E']])}</div>`;
+        split += `<div class="mk-bar"><div class="t"><span>월세 평균</span><span>보증금 / 월세</span></div><div style="font-family:var(--bd-num);font-size:20px;color:var(--bd-paper)">${eok(s.rent.wDepAvg || 0)} / ${fmt(s.rent.wRentAvg)}만원</div></div>`;
+      } else {
+        cards += card('전월세 거래', '—', '', '다음 정기 수집부터 표시');
+        cards += card('전세 비율', '—', '', ''); cards += card('월세 비율', '—', '', '');
+      }
+      if (m === 'non') {
+        const parts = NON_SUB.map(([k, lab], j) => [lab, trade('non', r, i, k), ['#F2C14E', '#8FD694', '#B49CFF'][j]]);
+        if (parts.every(p => p[1] != null)) split = `<div class="mk-bar"><div class="t"><span>매매 유형 구성</span></div>${segs(parts)}</div>` + split;
+      }
+    } else {
+      const n = s.nrg;
+      cards += card('상업용 매매', fmt(n?.n), '건', `${cmpLine('전월', pct(n?.n, s.nrgPrev?.n))} · ${cmpLine('전년', pct(n?.n, s.nrgYear?.n))}`);
+      cards += card('구분상가·사무실', fmt(n?.unit), '건', `평균 ${eok(n?.unitAvg || 0)}`);
+      cards += card('건물 통매매', fmt(n?.whole), '건', `평균 ${eok(n?.wholeAvg || 0)}`);
+      cards += card('법인 매수 비중', n ? share(n.corp, n.n)?.toFixed(1) ?? '—' : '—', '%', `직거래 ${n ? (share(n.direct, n.n) || 0).toFixed(1) : '—'}% · 해제 ${fmt(n?.cancel)}건`);
+      if (n) {
+        split += `<div class="mk-bar"><div class="t"><span>구분상가 vs 건물</span></div>${segs([['구분상가', n.unit, '#F2C14E'], ['건물', n.whole, '#6BA8FF']])}</div>`;
+        split += `<div class="mk-bar"><div class="t"><span>용도별</span></div>${segs(NRG_USE.map(([l, , c], j) => [l, n.use[j], c]))}</div>`;
+      }
+    }
+    $('mkCards').innerHTML = cards;
+    $('mkSplit').innerHTML = split;
+    renderTable();
+    drawChart();
+    setNote();
+  }
+
+  function setNote() {
+    const notes = [];
+    if (provisional(st.i)) notes.push('선택한 달은 신고 기한(계약 후 30일)이 지나지 않아 실제보다 낮게 나옵니다.');
+    if (st.m === 'nrg') notes.push(MK?.notes?.nrg || '');
+    else notes.push(MK?.notes?.rent || '전월세 자료는 다음 정기 수집부터 표시됩니다.');
+    if (st.m === 'non') notes.push(MK?.notes?.dosi || '도시형생활주택은 RTMS 에 별도 유형이 없어 연립·다세대에 포함됩니다.');
+    const miss = MK ? (st.m === 'nrg' ? MK.missing.nrg : MK.missing.rent) : [];
+    if (miss.length) notes.push(`자료 없는 달 ${miss.length}개월.`);
+    notes.push('매매 집계는 대시보드 본체와 같다(직거래 포함 · 취소된 계약 제외).');
+    $('mkNote').textContent = notes.filter(Boolean).join(' ');
+  }
+
+  function renderTable() {
+    const { m, i } = st;
+    const rows = GUS.map(g => {
+      const s = summary(m, g, i);
+      return { g, s, t: s.trade ?? -1 };
+    }).sort((a, b) => b.t - a.t);
+    const th = m === 'nrg'
+      ? '<th>자치구</th><th>매매</th><th>전년비</th><th>구분상가</th><th>건물</th>'
+      : '<th>자치구</th><th>매매</th><th>전월비</th><th>전년비</th><th>전월세</th><th>월세비율</th>';
+    const body = rows.map(({ g, s }) => {
+      const tds = m === 'nrg'
+        ? `<td>${fmt(s.trade)}</td><td class="${cls(s.tradeYoY, 'mk-')}">${pctTxt(s.tradeYoY)}</td><td>${fmt(s.nrg?.unit)}</td><td>${fmt(s.nrg?.whole)}</td>`
+        : `<td>${fmt(s.trade)}</td><td class="${cls(s.tradeMoM, 'mk-')}">${pctTxt(s.tradeMoM)}</td><td class="${cls(s.tradeYoY, 'mk-')}">${pctTxt(s.tradeYoY)}</td><td>${fmt(s.rent?.n)}</td><td>${s.rent ? s.rent.wolseShare.toFixed(1) + '%' : '—'}</td>`;
+      return `<tr data-g="${g}" class="${g === st.r ? 'sel' : ''}"><td>${g}</td>${tds}</tr>`;
+    }).join('');
+    $('mkTable').innerHTML = `<thead><tr>${th}</tr></thead><tbody>${body}</tbody>`;
+  }
+
+  function drawChart() {
+    if (typeof Chart === 'undefined') return;
+    const { m, r, i } = st;
+    const from = Math.max(0, i - 23);
+    const idx = []; for (let k = from; k <= i; k++) idx.push(k);
+    const labels = idx.map(k => ym(k).slice(2).replace('-', '.'));
+    const ds = [];
+    const hatch = idx.map(k => provisional(k) ? 'rgba(255,107,94,.35)' : 'rgba(255,107,94,.85)');
+    if (m === 'nrg') {
+      ds.push({ type: 'bar', label: '구분상가', data: idx.map(k => nrg(r, k)?.unit ?? null), backgroundColor: '#F2C14E', stack: 's', yAxisID: 'y' });
+      ds.push({ type: 'bar', label: '건물', data: idx.map(k => nrg(r, k)?.whole ?? null), backgroundColor: '#6BA8FF', stack: 's', yAxisID: 'y' });
+    } else {
+      ds.push({ type: 'bar', label: '매매(건)', data: idx.map(k => trade(m, r, k)), backgroundColor: hatch, yAxisID: 'y' });
+      if (MK) ds.push({ type: 'line', label: '월세 비율(%)', data: idx.map(k => rent(RENT_KEYS[m], r, k)?.wolseShare ?? null),
+        borderColor: '#6BA8FF', backgroundColor: '#6BA8FF', pointRadius: 2, tension: .3, yAxisID: 'y2' });
+    }
+    const opt = {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: { legend: { labels: { color: '#9AA4B5', boxWidth: 10, font: { size: 11 } } } },
+      scales: {
+        x: { stacked: m === 'nrg', ticks: { color: '#9AA4B5', font: { size: 10 }, maxRotation: 0, autoSkip: true }, grid: { display: false } },
+        y: { stacked: m === 'nrg', ticks: { color: '#9AA4B5', font: { size: 10 } }, grid: { color: '#2A313C' } },
+      },
+    };
+    if (m !== 'nrg' && MK) opt.scales.y2 = { position: 'right', ticks: { color: '#6BA8FF', font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } };
+    if (chart) chart.destroy();
+    chart = new Chart($('mkChart'), { data: { labels, datasets: ds }, options: opt });
+  }
+
+  function initMkt() {
+    const sec = $('mkt');
+    if (!sec) return;
+    fillSelect($('mkRegion'), regionOptions(), '');
+    fillSelect($('mkMonth'), monthOptions(), String(confIdx));
+    $('mkRegion').addEventListener('change', e => { st.r = e.target.value; renderMkt(); });
+    $('mkMonth').addEventListener('change', e => { st.i = +e.target.value; renderMkt(); });
+    sec.querySelectorAll('.mk-tab').forEach(b => b.addEventListener('click', () => { st.m = b.dataset.m; renderMkt(); }));
+    $('mkTable').addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-g]'); if (!tr) return;
+      st.r = st.r === tr.dataset.g ? '' : tr.dataset.g; $('mkRegion').value = st.r; renderMkt();
+    });
+    renderMkt();
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  리포트 발급 — 고객용 / 중개사용
+  // ══════════════════════════════════════════════════════
+  const is = { k: 'client', r: '', i: confIdx };
+  const up = (v, unitTxt) => v == null ? '' : `<span class="${cls(v, 'iss-')}">${unitTxt === 'pp' ? ppTxt(v) : pctTxt(v)}</span>`;
+  const upP = v => v == null ? '' : `<span class="${v > 0 ? 'iss-up' : v < 0 ? 'iss-down' : ''}">${sgn(v)}${Math.abs(v).toFixed(2)}%</span>`;
+  const easy = (v, word) => {
+    if (v == null) return '';
+    const a = Math.abs(v);
+    if (a < 1) return `${word}와 비슷합니다`;
+    return `${word}보다 ${a.toFixed(0)}% ${v > 0 ? '늘었습니다' : '줄었습니다'}`;
+  };
+  const MK_NAME = { apt: '아파트', non: '빌라·주택·오피스텔', nrg: '상가·빌딩' };
+  const MK_NAME_A = { apt: '아파트', non: '비아파트 주거', nrg: '상업용' };
+
+  function priceLine(r) {
+    const p = REP.price;
+    if (!p || !p.seoul) return null;
+    const row = r ? (p.districts || []).find(d => d.name === r) : p.seoul;
+    if (!row) return null;
+    return { name: row.name, pct: row.pct, asOf: p.asOf, source: p.sourceLabel || '' };
+  }
+
+  function headHtml(kind, r, i) {
+    const place = r || '서울 전체';
+    const title = kind === 'client' ? '서울 부동산 시장 브리핑' : '서울 부동산 시장 분석 — 중개사용';
+    return `<div class="iss-top"><div>
+      <span class="iss-tag ${kind}">${kind === 'client' ? '고객용' : '중개사용'}</span>
+      <div class="brand">바른부동산 공인중개사사무소</div>
+      <h1>${title}</h1>
+      <div class="sub">${place} · ${ymLabel(i)} 계약 기준${provisional(i) ? ' · 잠정' : ''}</div></div>
+      <div class="right">발행 ${new Date().toISOString().slice(0, 10)}<br>자료 수집 ${D.generatedAt || '—'}<br>출처 국토교통부 실거래가</div></div>`;
+  }
+
+  function clientHtml(r, i) {
+    const S = { apt: summary('apt', r, i), non: summary('non', r, i), nrg: summary('nrg', r, i) };
+    const lead = [];
+    lead.push(`${ymLabel(i)} ${r || '서울'} 아파트 매매는 <b>${fmt(S.apt.trade)}건</b>으로 ${easy(S.apt.tradeMoM, '지난달')}.`);
+    if (S.apt.tradeYoY != null) {
+      const v = S.apt.tradeYoY;
+      lead.push(`1년 전 같은 달(${fmt(S.apt.tradeYear)}건)과 비교하면 ` +
+        (Math.abs(v) < 1 ? '비슷한 수준입니다.' : `${Math.abs(v).toFixed(0)}% ${v > 0 ? '많습니다' : '적습니다'}.`));
+    }
+    lead.push(`빌라·주택·오피스텔 매매는 <b>${fmt(S.non.trade)}건</b>으로 ${easy(S.non.tradeMoM, '지난달')}.`);
+    if (S.apt.rent) lead.push(`아파트 임대차 계약 10건 중 약 <b>${(S.apt.rent.wolseShare / 10).toFixed(1)}건이 월세</b>(반전세 포함)입니다${S.apt.wolsePP != null ? ` — 1년 전보다 ${Math.abs(S.apt.wolsePP).toFixed(1)}%p ${S.apt.wolsePP >= 0 ? '높아졌습니다' : '낮아졌습니다'}` : ''}.`);
+    const pl = priceLine(r);
+    if (pl) lead.push(`아파트 가격지수는 최근 1주 <b>${pl.pct >= 0 ? '+' : ''}${pl.pct.toFixed(2)}%</b> (${pl.asOf} 조사, ${pl.name === '서울' ? '서울 전체' : pl.name}).`);
+
+    const mcard = (m) => {
+      const s = S[m];
+      if (m === 'nrg') {
+        const n = s.nrg;
+        return `<div class="iss-card"><div class="k">${MK_NAME[m]} 매매</div><div class="v">${fmt(n?.n)}<small>건</small></div>
+          <div class="d">지난달 ${up(pct(n?.n, s.nrgPrev?.n))} · 1년 전 ${up(pct(n?.n, s.nrgYear?.n))}</div>
+          ${n ? `<div class="iss-bar"><i style="width:${share(n.unit, n.n)}%;background:#F2C14E"></i><i style="width:${share(n.whole, n.n)}%;background:#6BA8FF"></i></div>
+          <div class="d">구분상가 ${fmt(n.unit)}건 · 건물 ${fmt(n.whole)}건</div>` : '<div class="d">자료 준비 중</div>'}</div>`;
+      }
+      return `<div class="iss-card"><div class="k">${MK_NAME[m]} 매매</div><div class="v">${fmt(s.trade)}<small>건</small></div>
+        <div class="d">지난달 ${up(s.tradeMoM)} · 1년 전 ${up(s.tradeYoY)}</div>
+        ${s.rent ? `<div class="iss-bar"><i style="width:${s.rent.jeonseShare}%;background:#6BA8FF"></i><i style="width:${s.rent.wolseShare}%;background:#FF6B5E"></i></div>
+        <div class="d">임대차: 전세 ${s.rent.jeonseShare.toFixed(0)}% · 월세 ${s.rent.wolseShare.toFixed(0)}%</div>` : '<div class="d">임대차 자료 준비 중</div>'}</div>`;
+    };
+
+    return headHtml('client', r, i) +
+      `<div class="iss-lead"><b>이번 달 한눈에</b><ul>${lead.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <h2>시장별 거래</h2><div class="iss-cards">${mcard('apt')}${mcard('non')}${mcard('nrg')}</div>
+      <h2>최근 1년 흐름</h2>${trendTable(r, i, 12, true)}
+      <h2>알아두면 좋은 말</h2><dl class="iss-gloss">
+        <dt>월세 비율</dt><dd>전월세 계약 중 월세가 있는 계약(반전세 포함)의 비중입니다. 높을수록 월세 위주 시장입니다.</dd>
+        <dt>잠정</dt><dd>실거래 신고는 계약 후 30일 안에 하므로, 최근 한두 달은 신고가 다 들어오지 않아 실제보다 적게 보입니다.</dd>
+        <dt>구분상가 · 건물</dt><dd>구분상가는 상가 한 칸(호실)을, 건물은 상가건물·빌딩 전체를 사고판 거래입니다.</dd></dl>
+      <div class="iss-foot">출처: 국토교통부 실거래가 공개시스템(RTMS) 매매·전월세·상업업무용, 한국부동산원 주간 아파트 매매가격지수. 계약일 기준이며 신고 지연분은 다음 수집에서 반영됩니다. 이 자료는 시장 흐름 안내용이며 개별 물건의 가격을 보증하지 않습니다.<br>바른부동산 공인중개사사무소 · stats.thebarunrealty.com</div>`;
+  }
+
+  /** 최근 n개월 표. client=true 면 단순 열만 */
+  function trendTable(r, i, n, client) {
+    const idx = []; for (let k = Math.max(0, i - n + 1); k <= i; k++) idx.push(k);
+    const head = client
+      ? '<th>월</th><th>아파트</th><th>빌라·주택·오피스텔</th><th>상가·빌딩</th><th>아파트 월세비율</th>'
+      : '<th>월</th><th>아파트</th><th>비아파트</th><th>상업용</th><th>아파트 전월세</th><th>아파트 월세%</th><th>비아파트 전월세</th><th>비아파트 월세%</th>';
+    const rows = idx.map(k => {
+      const ra = rent(RENT_KEYS.apt, r, k), rn = rent(RENT_KEYS.non, r, k);
+      const lab = ym(k).replace('-', '.') + (provisional(k) ? '*' : '');
+      const cells = client
+        ? [fmt(trade('apt', r, k)), fmt(trade('non', r, k)), fmt(trade('nrg', r, k)), ra ? ra.wolseShare.toFixed(1) + '%' : '—']
+        : [fmt(trade('apt', r, k)), fmt(trade('non', r, k)), fmt(trade('nrg', r, k)), fmt(ra?.n), ra ? ra.wolseShare.toFixed(1) : '—', fmt(rn?.n), rn ? rn.wolseShare.toFixed(1) : '—'];
+      return `<tr class="${k === i ? 'hl' : ''}"><td>${lab}</td>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
+    }).join('');
+    return `<table class="iss-t"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
+      <div style="font-size:10.5px;color:#6b7383">* 신고 진행 중(잠정) — 실제보다 낮게 나옵니다.</div>`;
+  }
+
+  function cmpRow(lab, cur, prev, yr, unit) {
+    const fv = v => v == null ? '—' : (unit === '%' ? v.toFixed(1) + '%' : unit === 'won' ? eok(v) : fmt(v));
+    const d1 = unit === '%' ? (cur != null && prev != null ? cur - prev : null) : pct(cur, prev);
+    const d2 = unit === '%' ? (cur != null && yr != null ? cur - yr : null) : pct(cur, yr);
+    const u = unit === '%' ? 'pp' : '';
+    return `<tr><td>${lab}</td><td>${fv(cur)}</td><td>${fv(prev)}</td><td>${up(d1, u)}</td><td>${fv(yr)}</td><td>${up(d2, u)}</td></tr>`;
+  }
+
+  function agentHtml(r, i) {
+    const S = { apt: summary('apt', r, i), non: summary('non', r, i), nrg: summary('nrg', r, i) };
+    const th = `<thead><tr><th>지표</th><th>${ym(i)}</th><th>전월</th><th>전월비</th><th>전년 동월</th><th>전년비</th></tr></thead>`;
+    let main = '';
+    for (const m of ['apt', 'non']) {
+      const s = S[m];
+      main += `<tr><td colspan="6" style="font-weight:800;background:#fafbfc">${MK_NAME_A[m]}</td></tr>`;
+      main += cmpRow('매매 건수', s.trade, s.tradePrev, s.tradeYear);
+      main += cmpRow('전월세 건수', s.rent?.n, s.rentPrev?.n, s.rentYear?.n);
+      main += cmpRow('전세 비율', s.rent?.jeonseShare, s.rentPrev?.jeonseShare, s.rentYear?.jeonseShare, '%');
+      main += cmpRow('월세 비율', s.rent?.wolseShare, s.rentPrev?.wolseShare, s.rentYear?.wolseShare, '%');
+      main += cmpRow('갱신계약 비율', s.rent?.renewShare, s.rentPrev?.renewShare, s.rentYear?.renewShare, '%');
+      main += cmpRow('전세 평균 보증금', s.rent?.jDepAvg, s.rentPrev?.jDepAvg, s.rentYear?.jDepAvg, 'won');
+      main += cmpRow('월세 평균(만원)', s.rent?.wRentAvg, s.rentPrev?.wRentAvg, s.rentYear?.wRentAvg);
+    }
+    const n = S.nrg;
+    main += `<tr><td colspan="6" style="font-weight:800;background:#fafbfc">상업용</td></tr>`;
+    main += cmpRow('매매 건수', n.nrg?.n, n.nrgPrev?.n, n.nrgYear?.n);
+    main += cmpRow('구분상가', n.nrg?.unit, n.nrgPrev?.unit, n.nrgYear?.unit);
+    main += cmpRow('건물 통매매', n.nrg?.whole, n.nrgPrev?.whole, n.nrgYear?.whole);
+    main += cmpRow('구분상가 평균가', n.nrg?.unitAvg, n.nrgPrev?.unitAvg, n.nrgYear?.unitAvg, 'won');
+    main += cmpRow('건물 평균가', n.nrg?.wholeAvg, n.nrgPrev?.wholeAvg, n.nrgYear?.wholeAvg, 'won');
+    const corp = x => x ? share(x.corp, x.n) : null;
+    main += cmpRow('법인 매수 비중', corp(n.nrg), corp(n.nrgPrev), corp(n.nrgYear), '%');
+
+    // 비아파트 세부
+    const subRows = NON_SUB.map(([k, lab]) => {
+      const c = trade('non', r, i, k), p = trade('non', r, i - 1, k), y = trade('non', r, i - 12, k);
+      const rr = rent([k], r, i), ry = rent([k], r, i - 12);
+      return `<tr><td>${lab}</td><td>${fmt(c)}</td><td>${up(pct(c, p))}</td><td>${up(pct(c, y))}</td><td>${fmt(rr?.n)}</td><td>${rr ? rr.wolseShare.toFixed(1) + '%' : '—'}</td><td>${rr && ry ? up(rr.wolseShare - ry.wolseShare, 'pp') : '—'}</td></tr>`;
+    }).join('');
+    // 상업 용도
+    const useRows = n.nrg ? NRG_USE.map(([l, , ], j) => `<tr><td>${l}</td><td>${fmt(n.nrg.use[j])}</td><td>${(share(n.nrg.use[j], n.nrg.n) || 0).toFixed(1)}%</td><td>${n.nrgYear ? fmt(n.nrgYear.use[j]) : '—'}</td></tr>`).join('') : '';
+
+    // 직거래·해제 (주택 매매)
+    let dir = 0, can = 0, tot = 0;
+    for (const g of regions(r)) { const mm = BYD[g]?.month?.[i]; if (mm) { dir += mm.direct || 0; can += mm.cancelled || 0; tot += mm.apt + mm.nonApt; } }
+
+    // 지역 비교
+    let regionBlock = '';
+    if (!r) {
+      const rows = GUS.map(g => ({ g, a: summary('apt', g, i), b: summary('non', g, i), c: trade('nrg', g, i) }))
+        .sort((x, y) => (y.a.trade || 0) - (x.a.trade || 0));
+      regionBlock = `<h2 class="iss-pb">자치구별 비교 (${ym(i)})</h2><table class="iss-t"><thead><tr><th>자치구</th><th>아파트</th><th>전월비</th><th>전년비</th><th>아파트 월세%</th><th>비아파트</th><th>전년비</th><th>비아파트 월세%</th><th>상업용</th></tr></thead><tbody>` +
+        rows.map(x => `<tr><td>${x.g}</td><td>${fmt(x.a.trade)}</td><td>${up(x.a.tradeMoM)}</td><td>${up(x.a.tradeYoY)}</td><td>${x.a.rent ? x.a.rent.wolseShare.toFixed(1) : '—'}</td><td>${fmt(x.b.trade)}</td><td>${up(x.b.tradeYoY)}</td><td>${x.b.rent ? x.b.rent.wolseShare.toFixed(1) : '—'}</td><td>${fmt(x.c)}</td></tr>`).join('') + '</tbody></table>';
+    } else {
+      const seo = { apt: summary('apt', '', i), non: summary('non', '', i) };
+      const line = (m) => `<tr><td>${MK_NAME_A[m]} 매매</td><td>${fmt(S[m].trade)}</td><td>${rankOf(m, r, i)}위 / 25</td><td>${up(S[m].tradeYoY)}</td><td>${up(seo[m].tradeYoY)}</td><td>${S[m].rent ? S[m].rent.wolseShare.toFixed(1) + '%' : '—'}</td><td>${seo[m].rent ? seo[m].rent.wolseShare.toFixed(1) + '%' : '—'}</td></tr>`;
+      regionBlock = `<h2>${r} vs 서울</h2><table class="iss-t"><thead><tr><th>지표</th><th>${r}</th><th>서울 내 순위</th><th>${r} 전년비</th><th>서울 전년비</th><th>${r} 월세%</th><th>서울 월세%</th></tr></thead><tbody>${line('apt')}${line('non')}
+        <tr><td>상업용 매매</td><td>${fmt(S.nrg.nrg?.n)}</td><td>${rankOf('nrg', r, i)}위 / 25</td><td>${up(pct(S.nrg.nrg?.n, S.nrg.nrgYear?.n))}</td><td>${up(pct(trade('nrg', '', i), trade('nrg', '', i - 12)))}</td><td>—</td><td>—</td></tr></tbody></table>`;
+    }
+
+    // 가격·신고가
+    const p = REP.price;
+    let priceBlock = '';
+    if (p && p.seoul) {
+      const zrows = [p.seoul, ...(p.zones || [])].map(z => `<tr${r && z.name === r ? ' class="hl"' : ''}><td>${z.name}</td><td>${z.index.toFixed(2)}</td><td>${upP(z.pct)}</td></tr>`).join('');
+      const g = r ? (p.districts || []).find(d => d.name === r) : null;
+      priceBlock = `<div><h3>아파트 매매가격지수 (주간 · ${p.asOf} 조사, 전주 대비)</h3><table class="iss-t"><thead><tr><th>지역</th><th>지수</th><th>전주비</th></tr></thead><tbody>${zrows}${g ? `<tr class="hl"><td>${g.name}</td><td>${g.index.toFixed(2)}</td><td>${upP(g.pct)}</td></tr>` : ''}</tbody></table></div>`;
+    }
+    const highs = (REP.apt?.highs || []).filter(h => !r || h.district === r).slice(0, 6);
+    const lows = (REP.apt?.lows || []).filter(h => !r || h.district === r).slice(0, 6);
+    const hl = (arr) => arr.length ? `<table class="iss-t"><thead><tr><th>단지</th><th>전용</th><th>거래가</th><th>직전</th><th>변동</th></tr></thead><tbody>${arr.map(h => `<tr><td>${h.name}<br><span style="color:#6b7383;font-size:10.5px">${h.district} ${h.umd} · ${h.date.slice(4, 6)}.${h.date.slice(6)}</span></td><td>${h.size}㎡</td><td>${eok(h.amount)}</td><td>${eok(h.prev)}</td><td>${up(h.pct)}</td></tr>`).join('')}</tbody></table>` : '<p style="color:#6b7383">해당 없음</p>';
+
+    return headHtml('agent', r, i) +
+      `<h2>핵심 지표 비교 (${ymLabel(i)} vs 전월 · 전년 동월)</h2><table class="iss-t">${th}<tbody>${main}</tbody></table>
+      <div class="iss-two"><div><h3>비아파트 유형별</h3><table class="iss-t"><thead><tr><th>유형</th><th>매매</th><th>전월비</th><th>전년비</th><th>전월세</th><th>월세%</th><th>월세 전년비</th></tr></thead><tbody>${subRows}</tbody></table></div>
+      <div><h3>상업용 용도별</h3>${useRows ? `<table class="iss-t"><thead><tr><th>용도</th><th>건수</th><th>비중</th><th>전년 동월</th></tr></thead><tbody>${useRows}</tbody></table>` : '<p style="color:#6b7383">자료 준비 중</p>'}
+      <h3>주택 매매 거래 신호</h3><table class="iss-t"><tbody><tr><td>직거래 비중</td><td>${(share(dir, tot) || 0).toFixed(1)}%</td></tr><tr><td>해제(취소) 신고</td><td>${fmt(can)}건</td></tr></tbody></table></div></div>
+      ${regionBlock}
+      <h2>최근 12개월 추이</h2>${trendTable(r, i, 12, false)}
+      <div class="iss-two">${priceBlock}<div><h3>최근 신고분 아파트 신고가 (2024년 이후 대비)</h3>${hl(highs)}<h3>신저가</h3>${hl(lows)}${r ? '<p style="font-size:10.5px;color:#6b7383">서울 전체 변동폭 상위 10건 중 이 구에 해당하는 거래만 보입니다.</p>' : ''}</div></div>
+      <div class="iss-foot"><b>산출 기준</b> · 계약일 기준 월 집계. 매매는 취소된 계약 제외·직거래 포함(대시보드 본체와 같음). 전월세는 월세액이 있으면 월세(반전세 포함). 평균 보증금·월세는 단순 평균(만원). 상업용은 상업업무용 매매(해제 제외), 구분상가=집합건물, 건물=일반건물. 도시형생활주택은 별도 유형이 없어 연립·다세대(또는 아파트)에 포함. ${CONF.rule || ''}. 신고가·신저가는 이번 주 새로 신고된 거래 기준(${REP.meta?.baselineLabel || ''}, ${(REP.meta?.excludes || []).join('·')}).<br>
+      출처: 국토교통부 RTMS, 한국부동산원 R-ONE. 자료 수집 ${D.generatedAt || '—'}. 내부 상담 준비용 자료.</div>`;
+  }
+
+  function renderIssue() {
+    $('issSheet').innerHTML = is.k === 'client' ? clientHtml(is.r, is.i) : agentHtml(is.r, is.i);
+    document.querySelectorAll('.iss-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === is.k)));
+    document.title = `${is.k === 'client' ? '고객용' : '중개사용'}_${is.r || '서울'}_${ym(is.i)}_서울부동산리포트`;
+  }
+
+  // ── 모드 전환: 기존 setViewMode 를 감싼다 ─────────────
+  const TITLE = document.title;
+  function addIssueButton() {
+    const rep = $('btnReport');
+    if (!rep || $('btnIssue')) return;
+    const b = document.createElement('button');
+    b.id = 'btnIssue';
+    b.className = rep.className.replace('bg-indigo-600', '').replace('text-white', '') + ' text-slate-600 hover:text-slate-900';
+    b.textContent = '리포트 발급';
+    b.addEventListener('click', () => setIssue(true));
+    rep.after(b);
+  }
+  function setIssue(on) {
+    $('issueView').classList.toggle('hidden', !on);
+    document.body.classList.toggle('iss-mode', on);
+    const b = $('btnIssue');
+    const ON = ['bg-indigo-600', 'text-white'], OFF = ['text-slate-600', 'hover:text-slate-900'];
+    const paint = (x, active) => { x.classList.remove(...ON, ...OFF); x.classList.add(...(active ? ON : OFF)); };
+    if (on) {
+      $('dashView').classList.add('hidden');
+      $('reportView').classList.add('hidden');
+      for (const id of ['btnWeek', 'btnMonth', 'btnReport']) paint($(id), false);
+      paint(b, true);
+      renderIssue();
+      window.scrollTo(0, 0);
+    } else {
+      paint(b, false);
+      document.title = TITLE;
+    }
+  }
+  const origSet = window.setViewMode;
+  if (typeof origSet === 'function') {
+    window.setViewMode = function (mode) { setIssue(false); return origSet.apply(this, arguments); };
+  }
+
+  function initIssue() {
+    addIssueButton();
+    fillSelect($('issRegion'), regionOptions(), '');
+    fillSelect($('issMonth'), monthOptions(), String(confIdx));
+    $('issRegion').addEventListener('change', e => { is.r = e.target.value; renderIssue(); });
+    $('issMonth').addEventListener('change', e => { is.i = +e.target.value; renderIssue(); });
+    document.querySelectorAll('.iss-seg button').forEach(b => b.addEventListener('click', () => { is.k = b.dataset.k; renderIssue(); }));
+    $('issPrint').addEventListener('click', () => window.print());
+    // 링크로 바로 열기: ?issue=client|agent&r=강남구&ym=2026-10 (r·ym 은 생략 가능)
+    const q = new URLSearchParams(location.search);
+    const qr = q.get('r'), qi = MONTHS.indexOf(q.get('ym') || '');
+    if (qr && GUS.includes(qr)) { is.r = qr; $('issRegion').value = qr; }
+    if (qi >= 0) { is.i = qi; $('issMonth').value = String(qi); }
+    if (/^(client|agent)$/.test(q.get('issue') || '')) { is.k = q.get('issue'); setIssue(true); }
+    if (/^(apt|non|nrg)$/.test(q.get('mk') || '')) { st.m = q.get('mk'); if (qr && GUS.includes(qr)) { st.r = qr; $('mkRegion').value = qr; } renderMkt(); }
+  }
+
+  // 외부에서 검사할 수 있게 계산기만 노출한다(verify 용).
+  window.__MK__ = { summary, trade, rent, nrg, confIdx };
+
+  initMkt();
+  initIssue();
 })();
 </script>
 </body>

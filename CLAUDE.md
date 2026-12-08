@@ -169,3 +169,17 @@ npm run verify                       # puppeteer UI 품질 게이트
   커밋하고 그다음 `report.yml` 을 부르므로, 렌더가 실패하면 다음 수집이 같은 지문끼리
   비교해 `changed:false` 가 되고 그 변경분이 영영 발행되지 못한다. 발행된 것만
   기준선으로 올리면 실패한 회차가 다음 수집에서 자동으로 다시 잡힌다.
+- **⑦ 시장별 현황·리포트 발급(2026-12-08 신설)의 수집 지점은 `dashboard/ingest-market.mjs` 하나다.**
+  상업업무용 매매(NrgTrade)와 주택 전월세 4종(Apt/RH/SH/Offi Rent)을 받아
+  **구×월×유형 집계만** `.cache/market/{rent|nrg}_YYYYMM.json` 에 저장한다(전 기간 1.3MB).
+  원본은 저장하지 않는다 — 전월세 원본은 13개월에 235MB 라 공개 git 에 넣을 수 없다.
+  `main()` 이 거래량 수집 뒤에 `collectMarkets()` 를 부르고, `data.js` 의 `markets` 블록과
+  월별 `nonAptBy`([연립다세대, 단독다가구, 오피스텔], 합 = `nonApt`)를 싣는다.
+  **이 수집이 실패해도 거래량 발행은 막지 않는다** — 실패한 달은 이전 캐시를 `stale` 로 쓰고
+  `markets.stale`/`markets.missing` 에 남긴다. 한 달은 25개 구가 전부 성공해야 저장한다.
+  재수집 창은 거래량과 같은 `RECENT_REFETCH_MONTHS` 다. 셀프테스트는
+  `node dashboard/ingest-market.mjs --selftest`. 화면 코드는 `dashboard.html` 끝의
+  "시장·발급" 스크립트 하나이며 기존 함수는 `setViewMode` 를 감싸기만 했다.
+  리포트 발급은 서버 없이 브라우저 인쇄(PDF 저장)다. 링크로 열기:
+  `?issue=client|agent&r=<자치구>&ym=YYYY-MM`, 시장 탭은 `?mk=apt|non|nrg`.
+  기존 PNG 01~06 은 그대로다(번호 규칙 위 참조).

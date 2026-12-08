@@ -89,7 +89,7 @@ jobs:
         id: diff
         run: |
           # data.json 은 gitignored 다. 화면·데이터·캐시 셋만 본다.
-          git add dashboard/dashboard.html dashboard/data.js dashboard/.cache/ingest
+          git add dashboard/dashboard.html dashboard/data.js dashboard/.cache/ingest dashboard/.cache/market
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "변경 없음 — 반영할 것이 없다"
