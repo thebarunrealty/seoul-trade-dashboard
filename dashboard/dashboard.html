@@ -2991,6 +2991,8 @@ function setViewMode(mode) {
   .mk-card b{font-size:20px}
 }
 
+/* 헤더 전환 버튼이 4개가 되면서 좁은 화면에서 잘린다 — 간격만 줄인다 */
+@media (max-width:480px){ #v2Modes button{padding-left:7px !important; padding-right:7px !important; font-size:12.5px !important} }
 /* ── 발급 화면 ── */
 #issueView{max-width:72rem; margin:0 auto 30px}
 #issueView.hidden{display:none}
@@ -3032,6 +3034,7 @@ body.iss-mode #heroV2{display:none}
 .iss-foot{margin-top:16px; padding-top:8px; border-top:1px solid #dde2ea; font-size:10.5px; color:#6b7383; line-height:1.55}
 .iss-gloss dt{font-weight:700; margin-top:4px} .iss-gloss dd{margin:0 0 2px 0; color:#3b4252}
 .iss-pb{break-before:page}
+@media screen and (max-width:760px){ .iss-sheet{overflow-x:auto} .iss-t{min-width:560px} }
 @media (max-width:760px){ .iss-sheet{padding:16px 12px} .iss-cards,.iss-two{grid-template-columns:1fr} }
 @media print{
   @page{size:A4; margin:10mm}
@@ -3041,6 +3044,7 @@ body.iss-mode #heroV2{display:none}
   body.iss-mode .iss-ctrl{display:none !important}
   body.iss-mode .iss-sheet{box-shadow:none; width:auto; padding:0}
   .iss-t tr, .iss-card{break-inside:avoid}
+  .iss-t th{white-space:normal}
   .iss-sheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 </style>
@@ -3068,6 +3072,11 @@ body.iss-mode #heroV2{display:none}
   const pct = (a, b) => (b > 0 && a != null) ? (a - b) / b * 100 : null;
   const share = (a, b) => b > 0 ? a / b * 100 : null;
   const sgn = v => v > 0 ? '+' : (v < 0 ? '−' : '±');
+  // 비율이 없을 수 있다(그 달 전월세 0건) — 숫자 메서드를 바로 부르지 않는다.
+  const pf = (v, d) => v == null || isNaN(v) ? '—' : v.toFixed(d);
+  const pfp = (v, d) => v == null || isNaN(v) ? '—' : v.toFixed(d) + '%';
+  const dpp = (a, b) => a == null || b == null ? null : a - b;
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const pctTxt = v => v == null ? '—' : `${sgn(v)}${Math.abs(v).toFixed(1)}%`;
   const ppTxt = v => v == null ? '—' : `${sgn(v)}${Math.abs(v).toFixed(1)}%p`;
   const cls = (v, pre) => v == null ? '' : (v > 0.05 ? pre + 'up' : v < -0.05 ? pre + 'down' : pre + 'flat');
@@ -3137,8 +3146,8 @@ body.iss-mode #heroV2{display:none}
       o.rent = rent(k, r, i); o.rentPrev = rent(k, r, i - 1); o.rentYear = rent(k, r, i - 12);
       o.rentMoM = o.rent && o.rentPrev ? pct(o.rent.n, o.rentPrev.n) : null;
       o.rentYoY = o.rent && o.rentYear ? pct(o.rent.n, o.rentYear.n) : null;
-      o.wolsePP = o.rent && o.rentYear ? o.rent.wolseShare - o.rentYear.wolseShare : null;
-      o.wolsePPm = o.rent && o.rentPrev ? o.rent.wolseShare - o.rentPrev.wolseShare : null;
+      o.wolsePP = dpp(o.rent?.wolseShare, o.rentYear?.wolseShare);
+      o.wolsePPm = dpp(o.rent?.wolseShare, o.rentPrev?.wolseShare);
     } else {
       o.nrg = nrg(r, i); o.nrgYear = nrg(r, i - 12); o.nrgPrev = nrg(r, i - 1);
     }
@@ -3164,6 +3173,7 @@ body.iss-mode #heroV2{display:none}
   let chart = null;
 
   function card(lab, val, unit, cmp) {
+    if (val === '—') unit = '';
     return `<div class="mk-card"><span class="lab">${lab}</span><b>${val}<small>${unit || ''}</small></b><div class="cmp">${cmp || ''}</div></div>`;
   }
   const cmpLine = (lab, v, pp) => `${lab} <span class="${cls(v, 'mk-')}">${pp ? ppTxt(v) : pctTxt(v)}</span>`;
@@ -3190,9 +3200,9 @@ body.iss-mode #heroV2{display:none}
       cards += card('매매 거래', fmt(s.trade), '건', `${cmpLine('전월', s.tradeMoM)} · ${cmpLine('전년', s.tradeYoY)}`);
       if (s.rent) {
         cards += card('전월세 거래', fmt(s.rent.n), '건', `${cmpLine('전월', s.rentMoM)} · ${cmpLine('전년', s.rentYoY)}`);
-        cards += card('전세 비율', s.rent.jeonseShare.toFixed(1), '%', `평균 보증금 ${eok(s.rent.jDepAvg || 0)}`);
-        cards += card('월세 비율', s.rent.wolseShare.toFixed(1), '%', `${cmpLine('전월', s.wolsePPm, true)} · ${cmpLine('전년', s.wolsePP, true)}`);
-        split += `<div class="mk-bar"><div class="t"><span>전세 · 월세 (반전세 포함)</span><span>갱신계약 ${(s.rent.renewShare || 0).toFixed(1)}%</span></div>${segs([['전세', s.rent.jeonse, '#6BA8FF'], ['월세', s.rent.wolse, '#FF6B5E']])}</div>`;
+        cards += card('전세 비율', pf(s.rent.jeonseShare, 1), '%', `평균 보증금 ${s.rent.jDepAvg ? eok(s.rent.jDepAvg) : '—'}`);
+        cards += card('월세 비율', pf(s.rent.wolseShare, 1), '%', `${cmpLine('전월', s.wolsePPm, true)} · ${cmpLine('전년', s.wolsePP, true)}`);
+        split += `<div class="mk-bar"><div class="t"><span>전세 · 월세 (반전세 포함)</span><span>갱신계약 ${pf(s.rent.renewShare, 1)}%</span></div>${segs([['전세', s.rent.jeonse, '#6BA8FF'], ['월세', s.rent.wolse, '#FF6B5E']])}</div>`;
         split += `<div class="mk-bar"><div class="t"><span>월세 평균</span><span>보증금 / 월세</span></div><div style="font-family:var(--bd-num);font-size:20px;color:var(--bd-paper)">${eok(s.rent.wDepAvg || 0)} / ${fmt(s.rent.wRentAvg)}만원</div></div>`;
       } else {
         cards += card('전월세 거래', '—', '', '다음 정기 수집부터 표시');
@@ -3244,7 +3254,7 @@ body.iss-mode #heroV2{display:none}
     const body = rows.map(({ g, s }) => {
       const tds = m === 'nrg'
         ? `<td>${fmt(s.trade)}</td><td class="${cls(s.tradeYoY, 'mk-')}">${pctTxt(s.tradeYoY)}</td><td>${fmt(s.nrg?.unit)}</td><td>${fmt(s.nrg?.whole)}</td>`
-        : `<td>${fmt(s.trade)}</td><td class="${cls(s.tradeMoM, 'mk-')}">${pctTxt(s.tradeMoM)}</td><td class="${cls(s.tradeYoY, 'mk-')}">${pctTxt(s.tradeYoY)}</td><td>${fmt(s.rent?.n)}</td><td>${s.rent ? s.rent.wolseShare.toFixed(1) + '%' : '—'}</td>`;
+        : `<td>${fmt(s.trade)}</td><td class="${cls(s.tradeMoM, 'mk-')}">${pctTxt(s.tradeMoM)}</td><td class="${cls(s.tradeYoY, 'mk-')}">${pctTxt(s.tradeYoY)}</td><td>${fmt(s.rent?.n)}</td><td>${s.rent ? pfp(s.rent.wolseShare, 1) : '—'}</td>`;
       return `<tr data-g="${g}" class="${g === st.r ? 'sel' : ''}"><td>${g}</td>${tds}</tr>`;
     }).join('');
     $('mkTable').innerHTML = `<thead><tr>${th}</tr></thead><tbody>${body}</tbody>`;
@@ -3338,7 +3348,7 @@ body.iss-mode #heroV2{display:none}
         (Math.abs(v) < 1 ? '비슷한 수준입니다.' : `${Math.abs(v).toFixed(0)}% ${v > 0 ? '많습니다' : '적습니다'}.`));
     }
     lead.push(`빌라·주택·오피스텔 매매는 <b>${fmt(S.non.trade)}건</b>으로 ${easy(S.non.tradeMoM, '지난달')}.`);
-    if (S.apt.rent) lead.push(`아파트 임대차 계약 10건 중 약 <b>${(S.apt.rent.wolseShare / 10).toFixed(1)}건이 월세</b>(반전세 포함)입니다${S.apt.wolsePP != null ? ` — 1년 전보다 ${Math.abs(S.apt.wolsePP).toFixed(1)}%p ${S.apt.wolsePP >= 0 ? '높아졌습니다' : '낮아졌습니다'}` : ''}.`);
+    if (S.apt.rent && S.apt.rent.n) lead.push(`아파트 임대차 계약 10건 중 약 <b>${(S.apt.rent.wolseShare / 10).toFixed(1)}건이 월세</b>(반전세 포함)입니다${S.apt.wolsePP != null ? ` — 1년 전보다 ${Math.abs(S.apt.wolsePP).toFixed(1)}%p ${S.apt.wolsePP >= 0 ? '높아졌습니다' : '낮아졌습니다'}` : ''}.`);
     const pl = priceLine(r);
     if (pl) lead.push(`아파트 가격지수는 최근 1주 <b>${pl.pct >= 0 ? '+' : ''}${pl.pct.toFixed(2)}%</b> (${pl.asOf} 조사, ${pl.name === '서울' ? '서울 전체' : pl.name}).`);
 
@@ -3354,7 +3364,7 @@ body.iss-mode #heroV2{display:none}
       return `<div class="iss-card"><div class="k">${MK_NAME[m]} 매매</div><div class="v">${fmt(s.trade)}<small>건</small></div>
         <div class="d">지난달 ${up(s.tradeMoM)} · 1년 전 ${up(s.tradeYoY)}</div>
         ${s.rent ? `<div class="iss-bar"><i style="width:${s.rent.jeonseShare}%;background:#6BA8FF"></i><i style="width:${s.rent.wolseShare}%;background:#FF6B5E"></i></div>
-        <div class="d">임대차: 전세 ${s.rent.jeonseShare.toFixed(0)}% · 월세 ${s.rent.wolseShare.toFixed(0)}%</div>` : '<div class="d">임대차 자료 준비 중</div>'}</div>`;
+        <div class="d">임대차: 전세 ${pf(s.rent.jeonseShare, 0)}% · 월세 ${pf(s.rent.wolseShare, 0)}%</div>` : '<div class="d">임대차 자료 준비 중</div>'}</div>`;
     };
 
     return headHtml('client', r, i) +
@@ -3378,8 +3388,8 @@ body.iss-mode #heroV2{display:none}
       const ra = rent(RENT_KEYS.apt, r, k), rn = rent(RENT_KEYS.non, r, k);
       const lab = ym(k).replace('-', '.') + (provisional(k) ? '*' : '');
       const cells = client
-        ? [fmt(trade('apt', r, k)), fmt(trade('non', r, k)), fmt(trade('nrg', r, k)), ra ? ra.wolseShare.toFixed(1) + '%' : '—']
-        : [fmt(trade('apt', r, k)), fmt(trade('non', r, k)), fmt(trade('nrg', r, k)), fmt(ra?.n), ra ? ra.wolseShare.toFixed(1) : '—', fmt(rn?.n), rn ? rn.wolseShare.toFixed(1) : '—'];
+        ? [fmt(trade('apt', r, k)), fmt(trade('non', r, k)), fmt(trade('nrg', r, k)), ra ? pfp(ra.wolseShare, 1) : '—']
+        : [fmt(trade('apt', r, k)), fmt(trade('non', r, k)), fmt(trade('nrg', r, k)), fmt(ra?.n), ra ? pf(ra.wolseShare, 1) : '—', fmt(rn?.n), rn ? pf(rn.wolseShare, 1) : '—'];
       return `<tr class="${k === i ? 'hl' : ''}"><td>${lab}</td>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
     }).join('');
     return `<table class="iss-t"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
@@ -3423,7 +3433,7 @@ body.iss-mode #heroV2{display:none}
     const subRows = NON_SUB.map(([k, lab]) => {
       const c = trade('non', r, i, k), p = trade('non', r, i - 1, k), y = trade('non', r, i - 12, k);
       const rr = rent([k], r, i), ry = rent([k], r, i - 12);
-      return `<tr><td>${lab}</td><td>${fmt(c)}</td><td>${up(pct(c, p))}</td><td>${up(pct(c, y))}</td><td>${fmt(rr?.n)}</td><td>${rr ? rr.wolseShare.toFixed(1) + '%' : '—'}</td><td>${rr && ry ? up(rr.wolseShare - ry.wolseShare, 'pp') : '—'}</td></tr>`;
+      return `<tr><td>${lab}</td><td>${fmt(c)}</td><td>${up(pct(c, p))}</td><td>${up(pct(c, y))}</td><td>${fmt(rr?.n)}</td><td>${rr ? pfp(rr.wolseShare, 1) : '—'}</td><td>${dpp(rr?.wolseShare, ry?.wolseShare) != null ? up(dpp(rr.wolseShare, ry.wolseShare), 'pp') : '—'}</td></tr>`;
     }).join('');
     // 상업 용도
     const useRows = n.nrg ? NRG_USE.map(([l, , ], j) => `<tr><td>${l}</td><td>${fmt(n.nrg.use[j])}</td><td>${(share(n.nrg.use[j], n.nrg.n) || 0).toFixed(1)}%</td><td>${n.nrgYear ? fmt(n.nrgYear.use[j]) : '—'}</td></tr>`).join('') : '';
@@ -3438,10 +3448,10 @@ body.iss-mode #heroV2{display:none}
       const rows = GUS.map(g => ({ g, a: summary('apt', g, i), b: summary('non', g, i), c: trade('nrg', g, i) }))
         .sort((x, y) => (y.a.trade || 0) - (x.a.trade || 0));
       regionBlock = `<h2 class="iss-pb">자치구별 비교 (${ym(i)})</h2><table class="iss-t"><thead><tr><th>자치구</th><th>아파트</th><th>전월비</th><th>전년비</th><th>아파트 월세%</th><th>비아파트</th><th>전년비</th><th>비아파트 월세%</th><th>상업용</th></tr></thead><tbody>` +
-        rows.map(x => `<tr><td>${x.g}</td><td>${fmt(x.a.trade)}</td><td>${up(x.a.tradeMoM)}</td><td>${up(x.a.tradeYoY)}</td><td>${x.a.rent ? x.a.rent.wolseShare.toFixed(1) : '—'}</td><td>${fmt(x.b.trade)}</td><td>${up(x.b.tradeYoY)}</td><td>${x.b.rent ? x.b.rent.wolseShare.toFixed(1) : '—'}</td><td>${fmt(x.c)}</td></tr>`).join('') + '</tbody></table>';
+        rows.map(x => `<tr><td>${x.g}</td><td>${fmt(x.a.trade)}</td><td>${up(x.a.tradeMoM)}</td><td>${up(x.a.tradeYoY)}</td><td>${x.a.rent ? pf(x.a.rent.wolseShare, 1) : '—'}</td><td>${fmt(x.b.trade)}</td><td>${up(x.b.tradeYoY)}</td><td>${x.b.rent ? pf(x.b.rent.wolseShare, 1) : '—'}</td><td>${fmt(x.c)}</td></tr>`).join('') + '</tbody></table>';
     } else {
       const seo = { apt: summary('apt', '', i), non: summary('non', '', i) };
-      const line = (m) => `<tr><td>${MK_NAME_A[m]} 매매</td><td>${fmt(S[m].trade)}</td><td>${rankOf(m, r, i)}위 / 25</td><td>${up(S[m].tradeYoY)}</td><td>${up(seo[m].tradeYoY)}</td><td>${S[m].rent ? S[m].rent.wolseShare.toFixed(1) + '%' : '—'}</td><td>${seo[m].rent ? seo[m].rent.wolseShare.toFixed(1) + '%' : '—'}</td></tr>`;
+      const line = (m) => `<tr><td>${MK_NAME_A[m]} 매매</td><td>${fmt(S[m].trade)}</td><td>${rankOf(m, r, i)}위 / 25</td><td>${up(S[m].tradeYoY)}</td><td>${up(seo[m].tradeYoY)}</td><td>${S[m].rent ? pfp(S[m].rent.wolseShare, 1) : '—'}</td><td>${seo[m].rent ? pfp(seo[m].rent.wolseShare, 1) : '—'}</td></tr>`;
       regionBlock = `<h2>${r} vs 서울</h2><table class="iss-t"><thead><tr><th>지표</th><th>${r}</th><th>서울 내 순위</th><th>${r} 전년비</th><th>서울 전년비</th><th>${r} 월세%</th><th>서울 월세%</th></tr></thead><tbody>${line('apt')}${line('non')}
         <tr><td>상업용 매매</td><td>${fmt(S.nrg.nrg?.n)}</td><td>${rankOf('nrg', r, i)}위 / 25</td><td>${up(pct(S.nrg.nrg?.n, S.nrg.nrgYear?.n))}</td><td>${up(pct(trade('nrg', '', i), trade('nrg', '', i - 12)))}</td><td>—</td><td>—</td></tr></tbody></table>`;
     }
@@ -3456,7 +3466,7 @@ body.iss-mode #heroV2{display:none}
     }
     const highs = (REP.apt?.highs || []).filter(h => !r || h.district === r).slice(0, 6);
     const lows = (REP.apt?.lows || []).filter(h => !r || h.district === r).slice(0, 6);
-    const hl = (arr) => arr.length ? `<table class="iss-t"><thead><tr><th>단지</th><th>전용</th><th>거래가</th><th>직전</th><th>변동</th></tr></thead><tbody>${arr.map(h => `<tr><td>${h.name}<br><span style="color:#6b7383;font-size:10.5px">${h.district} ${h.umd} · ${h.date.slice(4, 6)}.${h.date.slice(6)}</span></td><td>${h.size}㎡</td><td>${eok(h.amount)}</td><td>${eok(h.prev)}</td><td>${up(h.pct)}</td></tr>`).join('')}</tbody></table>` : '<p style="color:#6b7383">해당 없음</p>';
+    const hl = (arr) => arr.length ? `<table class="iss-t"><thead><tr><th>단지</th><th>전용</th><th>거래가</th><th>직전</th><th>변동</th></tr></thead><tbody>${arr.map(h => `<tr><td>${esc(h.name)}<br><span style="color:#6b7383;font-size:10.5px">${esc(h.district)} ${esc(h.umd)} · ${esc(String(h.date).slice(4, 6))}.${esc(String(h.date).slice(6))}</span></td><td>${h.size}㎡</td><td>${eok(h.amount)}</td><td>${eok(h.prev)}</td><td>${up(h.pct)}</td></tr>`).join('')}</tbody></table>` : '<p style="color:#6b7383">해당 없음</p>';
 
     return headHtml('agent', r, i) +
       `<h2>핵심 지표 비교 (${ymLabel(i)} vs 전월 · 전년 동월)</h2><table class="iss-t">${th}<tbody>${main}</tbody></table>

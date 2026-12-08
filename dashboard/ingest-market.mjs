@@ -28,18 +28,21 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const MARKET_CACHE_DIR = join(__dirname, '.cache', 'market');
-export const MARKET_SCHEMA_VERSION = 1;
+// v2 (2026-12-08): 상업용 해제 짝 제거 — 해제 행과 같은 계약의 원거래 행도 뺀다.
+export const MARKET_SCHEMA_VERSION = 2;
+/** 계약월 말일 + 이 일수가 지난 뒤 받은 캐시만 "확정"으로 재사용한다(신고 기한 30일 + 여유). */
+const SETTLE_DAYS = 45;
 const PAGE_SIZE = 1000;
 const MAX_RETRY = 3;
 
 export const RENT_ENDPOINTS = {
-  apt:  'http://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent',
-  rh:   'http://apis.data.go.kr/1613000/RTMSDataSvcRHRent/getRTMSDataSvcRHRent',
-  sh:   'http://apis.data.go.kr/1613000/RTMSDataSvcSHRent/getRTMSDataSvcSHRent',
-  offi: 'http://apis.data.go.kr/1613000/RTMSDataSvcOffiRent/getRTMSDataSvcOffiRent',
+  apt:  'https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent',
+  rh:   'https://apis.data.go.kr/1613000/RTMSDataSvcRHRent/getRTMSDataSvcRHRent',
+  sh:   'https://apis.data.go.kr/1613000/RTMSDataSvcSHRent/getRTMSDataSvcSHRent',
+  offi: 'https://apis.data.go.kr/1613000/RTMSDataSvcOffiRent/getRTMSDataSvcOffiRent',
 };
 export const NRG_ENDPOINT =
-  'http://apis.data.go.kr/1613000/RTMSDataSvcNrgTrade/getRTMSDataSvcNrgTrade';
+  'https://apis.data.go.kr/1613000/RTMSDataSvcNrgTrade/getRTMSDataSvcNrgTrade';
 
 // 상업용 용도 묶음. API 의 buildingUse 원문을 5개로 줄인다.
 // 근린생활(1·2종) / 업무 / 판매 / 숙박 / 기타(공장·창고·의료·교육 등)
@@ -72,8 +75,18 @@ function num(block, name) {
 /** resultCode 검사. 22 = 일일 한도 초과. */
 export function checkCode(xml) {
   const m = xml.match(/<resultCode>\s*(\d+)\s*<\/resultCode>/);
-  if (!m || parseInt(m[1], 10) === 0) return;
-  const msg = (xml.match(/<resultMsg>\s*([\s\S]*?)\s*<\/resultMsg>/) || [])[1] || '알 수 없는 오류';
+  // 결과 코드가 없는 응답(HTML 오류 페이지 등)은 0건으로 통과시키지 않는다.
+  if (!m) {
+    // 게이트웨이 오류는 <returnReasonCode> 로 온다(22 = 한도 초과).
+    const rc = (xml.match(/<returnReasonCode>\s*(\d+)\s*<\/returnReasonCode>/) || [])[1];
+    const err = new Error(`응답 형식 오류 (resultCode 없음${rc ? `, returnReasonCode ${rc}` : ''})`);
+    if (rc === '22' || /LIMITED_NUMBER_OF_SERVICE_REQUESTS/.test(xml)) err.isQuotaExceeded = true;
+    throw err;
+  }
+  if (parseInt(m[1], 10) === 0) return;
+  // 메시지는 로그로 나간다 — 혹시 들어 있을 주소(키 포함 가능)를 지우고 길이를 자른다.
+  const msg = ((xml.match(/<resultMsg>\s*([\s\S]*?)\s*<\/resultMsg>/) || [])[1] || '알 수 없는 오류')
+    .replace(/https?:\S+/g, '[주소 생략]').replace(/serviceKey=\S+/gi, '[키 생략]').slice(0, 80);
   const err = new Error(`API 오류 (resultCode ${m[1]}): ${msg}`);
   if (parseInt(m[1], 10) === 22) err.isQuotaExceeded = true;
   throw err;
@@ -90,7 +103,7 @@ export function parseBlocks(xml) {
 
 export function totalCountOf(xml) {
   const m = xml.match(/<totalCount>\s*(\d+)\s*<\/totalCount>/);
-  return m ? parseInt(m[1], 10) : 0;
+  return m ? parseInt(m[1], 10) : null;   // 없으면 null — 호출부가 오류로 처리한다
 }
 
 // ════════════════════════════════════════════════
@@ -126,8 +139,18 @@ export function aggregateNrg(blocks) {
     unit: 0, whole: 0, unitAmt: 0, wholeAmt: 0,
     use: { retail: 0, office: 0, sales: 0, lodging: 0, etc: 0 },
   };
+  // 해제 짝 제거: API 는 해제 행('O')과 같은 계약의 원래 행을 함께 줄 때가 있다
+  // (2026-12-08 표본 256행 중 해제 28행, 그중 21행이 원거래 행과 짝). 원거래 행도 뺀다.
+  const pairKey = b => ['umdNm', 'jibun', 'dealYear', 'dealMonth', 'dealDay', 'dealAmount',
+    'buildingAr', 'plottageAr', 'floor', 'buildingType', 'buildingUse'].map(n => tag(b, n) ?? '').join('|');
+  const cancelKeys = new Map();
+  for (const b of blocks) if (tag(b, 'cdealType') === 'O') {
+    const k = pairKey(b); cancelKeys.set(k, (cancelKeys.get(k) ?? 0) + 1);
+  }
   for (const b of blocks) {
     if (tag(b, 'cdealType') === 'O') { a.cancelled++; continue; }
+    const k = pairKey(b);
+    if (cancelKeys.get(k) > 0) { cancelKeys.set(k, cancelKeys.get(k) - 1); continue; }
     a.n++;
     const amt = num(b, 'dealAmount') ?? 0;
     if (tag(b, 'buildingType') === '집합') { a.unit++; a.unitAmt += amt; }
@@ -144,6 +167,23 @@ export function aggregateNrg(blocks) {
 // ════════════════════════════════════════════════
 
 function cachePath(kind, ym) { return join(MARKET_CACHE_DIR, `${kind}_${ym}.json`); }
+
+/** 그 달의 신고가 끝난 뒤 받은 캐시인가. 아니면 재수집 창 밖이어도 다시 받는다. */
+export function isSettled(ym, fetchedAt) {
+  if (!fetchedAt) return false;
+  const y = +ym.slice(0, 4), m = +ym.slice(4, 6);
+  const settle = new Date(Date.UTC(y, m, 0) + SETTLE_DAYS * 864e5).toISOString().slice(0, 10);
+  return fetchedAt >= settle;
+}
+
+/** 25개 구·필수 유형이 모두 있는 캐시인가. */
+function isComplete(c, codes, types) {
+  const bd = c?.byDistrict;
+  if (!bd) return false;
+  return codes.every(code => bd[code] && (c.kind === 'nrg'
+    ? Number.isFinite(bd[code].n)
+    : types.every(t => Number.isFinite(bd[code][t]?.n))));
+}
 
 export function loadMarketCache(kind, ym) {
   const p = cachePath(kind, ym);
@@ -188,7 +228,10 @@ async function fetchAllBlocks(serviceKey, endpoint, lawdCd, ym, paced) {
           return res.text();
         });
         const got = parseBlocks(xml);
-        if (page === 1) total = totalCountOf(xml);
+        const tc = totalCountOf(xml);
+        if (tc === null) throw new Error('응답 형식 오류 (totalCount 없음)');
+        if (page === 1) total = tc;
+        else if (tc !== total) throw new Error(`페이지 사이 totalCount 변동 (${total} → ${tc})`);
         blocks.push(...got);
         if (blocks.length >= total || got.length < PAGE_SIZE) break;
       }
@@ -226,11 +269,16 @@ export async function collectMarkets(o) {
     { kind: 'nrg',  types: [['all', NRG_ENDPOINT]],       agg: aggregateNrg },
   ];
 
+  const codes = o.districts.map(d => d.code);
   for (const { kind, types, agg } of kinds) {
     const months = [];
     for (const ym of o.dealYmdList) {
-      const cached = loadMarketCache(kind, ym);
-      if (cached && o.useCache && !o.recentYmds.has(ym)) { caches[kind][ym] = cached; stats.hits++; continue; }
+      let cached = loadMarketCache(kind, ym);
+      if (cached && !isComplete(cached, codes, types.map(t => t[0]))) cached = null;   // 불완전 캐시는 없는 셈
+      // 재사용 조건: 재수집 창 밖 + 신고 기한이 지난 뒤 받은 것. 마지막 기회에 실패한 달도 다음에 다시 받는다.
+      if (cached && o.useCache && !o.recentYmds.has(ym) && isSettled(ym, cached.fetchedAt)) {
+        caches[kind][ym] = cached; stats.hits++; continue;
+      }
       months.push({ ym, cached });
     }
     if (months.length === 0) continue;
@@ -239,30 +287,26 @@ export async function collectMarkets(o) {
     const tasks = [];
     for (const { ym } of months) for (const d of o.districts) for (const [t, ep] of types) tasks.push({ ym, d, t, ep });
     const fails = new Set();
-    let results;
-    try {
-      results = await o.runPool(tasks, o.workers, async (x) => {
-        try {
-          stats.calls++;
-          return agg(await fetchAllBlocks(o.serviceKey, x.ep, x.d.code, x.ym, o.paced));
-        } catch (err) {
-          if (err.isQuotaExceeded) throw err;
+    // 한도 초과는 종류(API)별로 따로 센다 — 전월세 4종·상업용은 각자 한도가 있다.
+    // 한 번 걸리면 그 API 의 남은 요청은 보내지 않고, 이미 25구를 다 받은 달은 저장한다.
+    const quotaHit = new Set();
+    const results = await o.runPool(tasks, o.workers, async (x) => {
+      if (quotaHit.has(x.ep)) { fails.add(x.ym); return null; }
+      try {
+        stats.calls++;
+        return agg(await fetchAllBlocks(o.serviceKey, x.ep, x.d.code, x.ym, o.paced));
+      } catch (err) {
+        if (err.isQuotaExceeded) {
+          if (!quotaHit.has(x.ep)) console.warn(`[market] ${kind}/${x.t}: 일일 한도 초과 — 남은 요청 중단, 다음 수집에서 이어 받음`);
+          quotaHit.add(x.ep); stats.quota = true;
+        } else {
+          // 오류 문구에 URL·키를 넣지 않는다(공개 Actions 로그).
           console.warn(`  [market 실패] ${kind}/${x.d.code}/${x.ym}/${x.t}: ${err.message}`);
-          fails.add(x.ym);
-          return null;
         }
-      });
-    } catch (err) {
-      if (!err.isQuotaExceeded) throw err;
-      // 한도 초과: 이번 회차의 이 종류는 저장하지 않고 기존 캐시로 진행한다.
-      console.warn(`[market] ${kind}: 일일 한도 초과 — 기존 캐시로 진행, 다음 수집에서 이어 받음`);
-      stats.quota = true;
-      for (const { ym, cached } of months) {
-        if (cached) caches[kind][ym] = { ...cached, stale: true };
-        stats.failedMonths.push(`${kind}:${ym}`);
+        fails.add(x.ym);
+        return null;
       }
-      continue;
-    }
+    });
 
     const byYm = {};
     tasks.forEach((x, i) => {
@@ -422,6 +466,26 @@ function selfTest() {
   const n = aggregateNrg(parseBlocks(nrgXml));
   eq([n.n, n.cancelled, n.unit, n.whole, n.unitAmt, n.wholeAmt, n.direct, n.corpBuyer], [2, 1, 1, 1, 54000, 5500000, 1, 1], '상업용 집계(해제 제외)');
   eq(n.use, { retail: 1, office: 1, sales: 0, lodging: 0, etc: 0 }, '용도 묶음');
+
+  // 해제 짝: 원거래 행 + 해제 행이 함께 오면 둘 다 거래량에서 빠진다
+  const pairXml = `<resultCode>000</resultCode><totalCount>3</totalCount>
+    <item><umdNm>역삼동</umdNm><jibun>1**</jibun><dealDay>3</dealDay><dealAmount>30,000</dealAmount><buildingType>집합</buildingType><cdealType> </cdealType></item>
+    <item><umdNm>역삼동</umdNm><jibun>1**</jibun><dealDay>3</dealDay><dealAmount>30,000</dealAmount><buildingType>집합</buildingType><cdealType>O</cdealType></item>
+    <item><umdNm>역삼동</umdNm><jibun>2**</jibun><dealDay>3</dealDay><dealAmount>30,000</dealAmount><buildingType>집합</buildingType><cdealType> </cdealType></item>`;
+  const pr = aggregateNrg(parseBlocks(pairXml));
+  eq([pr.n, pr.cancelled, pr.unitAmt], [1, 1, 30000], '해제 짝 제거');
+
+  // 결과 코드 없는 응답은 0건으로 통과하지 않는다
+  let fmtErr = false;
+  try { parseBlocks('<html>Service Unavailable</html>'); } catch { fmtErr = true; }
+  eq(fmtErr, true, 'resultCode 없는 응답 거부');
+  let gw = false;
+  try { parseBlocks('<cmmMsgHeader><returnReasonCode>22</returnReasonCode></cmmMsgHeader>'); } catch (e) { gw = !!e.isQuotaExceeded; }
+  eq(gw, true, '게이트웨이 한도 초과 신호');
+  eq(totalCountOf('<resultCode>00</resultCode>'), null, 'totalCount 없음 = null');
+
+  // 확정 판정: 10월분은 말일+45일(12-15) 이후 받은 것만 확정
+  eq([isSettled('202610', '2026-12-14'), isSettled('202610', '2026-12-15'), isSettled('202610', undefined)], [false, true, false], '확정 판정');
 
   let quota = false;
   try { parseBlocks('<resultCode>22</resultCode><resultMsg>LIMIT</resultMsg>'); } catch (e) { quota = !!e.isQuotaExceeded; }

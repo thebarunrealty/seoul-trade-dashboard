@@ -79,7 +79,7 @@ jobs:
           RTMS_SERVICE_KEY: ${{ secrets.RTMS_SERVICE_KEY }}
         run: |
           if [ "${{ inputs.fresh }}" = "true" ]; then
-            echo "::warning::전량 재수집 모드 — API 5,600회"
+            echo "::warning::전량 재수집 모드 — API 약 13,000회 (매매 5,600 + 전월세·상업용 7,500)"
             node dashboard/ingest.mjs --fresh
           else
             node dashboard/ingest.mjs
@@ -89,7 +89,9 @@ jobs:
         id: diff
         run: |
           # data.json 은 gitignored 다. 화면·데이터·캐시 셋만 본다.
-          git add dashboard/dashboard.html dashboard/data.js dashboard/.cache/ingest dashboard/.cache/market
+          git add dashboard/dashboard.html dashboard/data.js dashboard/.cache/ingest
+          # 시장 캐시는 첫 수집이 전부 실패하면 폴더가 없을 수 있다 — 있을 때만 넣는다.
+          if [ -d dashboard/.cache/market ]; then git add dashboard/.cache/market; fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "변경 없음 — 반영할 것이 없다"
