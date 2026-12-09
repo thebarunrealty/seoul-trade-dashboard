@@ -3133,7 +3133,7 @@ body.iss-mode #heroV2{display:none}
     if (!MK || i < 0) return null;
     const row = r ? MK.nrg.byDistrict[r]?.[i] : MK.nrg.seoul[i];
     if (!row) return null;
-    return { n: row[0], unit: row[1], whole: row[2], unitAvg: row[3], wholeAvg: row[4],
+    return { n: row[0], unit: row[1], whole: row[2], unitMed: row[3], wholeMed: row[4],
       direct: row[5], corp: row[6], cancel: row[7], use: row.slice(8, 13) };
   }
 
@@ -3215,8 +3215,8 @@ body.iss-mode #heroV2{display:none}
     } else {
       const n = s.nrg;
       cards += card('상업용 매매', fmt(n?.n), '건', `${cmpLine('전월', pct(n?.n, s.nrgPrev?.n))} · ${cmpLine('전년', pct(n?.n, s.nrgYear?.n))}`);
-      cards += card('구분상가·사무실', fmt(n?.unit), '건', `평균 ${eok(n?.unitAvg || 0)}`);
-      cards += card('건물 통매매', fmt(n?.whole), '건', `평균 ${eok(n?.wholeAvg || 0)}`);
+      cards += card('구분상가·사무실', fmt(n?.unit), '건', `중위 ${n?.unitMed != null ? eok(n.unitMed) : '—'}`);
+      cards += card('건물 통매매', fmt(n?.whole), '건', `중위 ${n?.wholeMed != null ? eok(n.wholeMed) : '—'}`);
       cards += card('법인 매수 비중', n ? share(n.corp, n.n)?.toFixed(1) ?? '—' : '—', '%', `직거래 ${n ? (share(n.direct, n.n) || 0).toFixed(1) : '—'}% · 해제 ${fmt(n?.cancel)}건`);
       if (n) {
         split += `<div class="mk-bar"><div class="t"><span>구분상가 vs 건물</span></div>${segs([['구분상가', n.unit, '#F2C14E'], ['건물', n.whole, '#6BA8FF']])}</div>`;
@@ -3424,8 +3424,8 @@ body.iss-mode #heroV2{display:none}
     main += cmpRow('매매 건수', n.nrg?.n, n.nrgPrev?.n, n.nrgYear?.n);
     main += cmpRow('구분상가', n.nrg?.unit, n.nrgPrev?.unit, n.nrgYear?.unit);
     main += cmpRow('건물 통매매', n.nrg?.whole, n.nrgPrev?.whole, n.nrgYear?.whole);
-    main += cmpRow('구분상가 평균가', n.nrg?.unitAvg, n.nrgPrev?.unitAvg, n.nrgYear?.unitAvg, 'won');
-    main += cmpRow('건물 평균가', n.nrg?.wholeAvg, n.nrgPrev?.wholeAvg, n.nrgYear?.wholeAvg, 'won');
+    main += cmpRow('구분상가 중위가', n.nrg?.unitMed, n.nrgPrev?.unitMed, n.nrgYear?.unitMed, 'won');
+    main += cmpRow('건물 중위가', n.nrg?.wholeMed, n.nrgPrev?.wholeMed, n.nrgYear?.wholeMed, 'won');
     const corp = x => x ? share(x.corp, x.n) : null;
     main += cmpRow('법인 매수 비중', corp(n.nrg), corp(n.nrgPrev), corp(n.nrgYear), '%');
 
@@ -3476,7 +3476,7 @@ body.iss-mode #heroV2{display:none}
       ${regionBlock}
       <h2>최근 12개월 추이</h2>${trendTable(r, i, 12, false)}
       <div class="iss-two">${priceBlock}<div><h3>최근 신고분 아파트 신고가 (2024년 이후 대비)</h3>${hl(highs)}<h3>신저가</h3>${hl(lows)}${r ? '<p style="font-size:10.5px;color:#6b7383">서울 전체 변동폭 상위 10건 중 이 구에 해당하는 거래만 보입니다.</p>' : ''}</div></div>
-      <div class="iss-foot"><b>산출 기준</b> · 계약일 기준 월 집계. 매매는 취소된 계약 제외·직거래 포함(대시보드 본체와 같음). 전월세는 월세액이 있으면 월세(반전세 포함). 평균 보증금·월세는 단순 평균(만원). 상업용은 상업업무용 매매(해제 제외), 구분상가=집합건물, 건물=일반건물. 도시형생활주택은 별도 유형이 없어 연립·다세대(또는 아파트)에 포함. ${CONF.rule || ''}. 신고가·신저가는 이번 주 새로 신고된 거래 기준(${REP.meta?.baselineLabel || ''}, ${(REP.meta?.excludes || []).join('·')}).<br>
+      <div class="iss-foot"><b>산출 기준</b> · 계약일 기준 월 집계. 매매는 취소된 계약 제외·직거래 포함(대시보드 본체와 같음). 전월세는 월세액이 있으면 월세(반전세 포함). 평균 보증금·월세는 단순 평균(만원). 상업용은 상업업무용 매매(해제 제외), 구분상가=집합건물, 건물=일반건물, 가격은 중위값(큰 거래 몇 건에 흔들리지 않게). 도시형생활주택은 별도 유형이 없어 연립·다세대(또는 아파트)에 포함. ${CONF.rule || ''}. 신고가·신저가는 이번 주 새로 신고된 거래 기준(${REP.meta?.baselineLabel || ''}, ${(REP.meta?.excludes || []).join('·')}).<br>
       출처: 국토교통부 RTMS, 한국부동산원 R-ONE. 자료 수집 ${D.generatedAt || '—'}. 내부 상담 준비용 자료.</div>`;
   }
 
