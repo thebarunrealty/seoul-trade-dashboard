@@ -137,6 +137,9 @@ export function aggregateNrg(blocks) {
   const a = {
     n: 0, cancelled: 0, direct: 0, corpBuyer: 0,
     unit: 0, whole: 0, unitAmt: 0, wholeAmt: 0,
+    // 중위값용 거래 금액 목록(만원). 큰 거래 몇 건이 평균을 크게 끌어올려
+    // (2026-10 마포구 구분상가 평균 51억, 전월 5.7억) 화면에는 중위값을 쓴다.
+    unitAmts: [], wholeAmts: [],
     use: { retail: 0, office: 0, sales: 0, lodging: 0, etc: 0 },
   };
   // 해제 짝 제거: API 는 해제 행('O')과 같은 계약의 원래 행을 함께 줄 때가 있다
@@ -153,8 +156,8 @@ export function aggregateNrg(blocks) {
     if (cancelKeys.get(k) > 0) { cancelKeys.set(k, cancelKeys.get(k) - 1); continue; }
     a.n++;
     const amt = num(b, 'dealAmount') ?? 0;
-    if (tag(b, 'buildingType') === '집합') { a.unit++; a.unitAmt += amt; }
-    else { a.whole++; a.wholeAmt += amt; }
+    if (tag(b, 'buildingType') === '집합') { a.unit++; a.unitAmt += amt; a.unitAmts.push(amt); }
+    else { a.whole++; a.wholeAmt += amt; a.wholeAmts.push(amt); }
     if (tag(b, 'dealingGbn') === '직거래') a.direct++;
     if (tag(b, 'buyerGbn') === '법인') a.corpBuyer++;
     a.use[useGroup(tag(b, 'buildingUse'))]++;
@@ -180,8 +183,9 @@ export function isSettled(ym, fetchedAt) {
 function isComplete(c, codes, types) {
   const bd = c?.byDistrict;
   if (!bd) return false;
+  // 상업용은 중위값용 금액 목록까지 있어야 완전하다(2026-12-09 이전 캐시는 목록이 없어 다시 받는다).
   return codes.every(code => bd[code] && (c.kind === 'nrg'
-    ? Number.isFinite(bd[code].n)
+    ? Number.isFinite(bd[code].n) && Array.isArray(bd[code].unitAmts) && Array.isArray(bd[code].wholeAmts)
     : types.every(t => Number.isFinite(bd[code][t]?.n))));
 }
 
@@ -358,13 +362,21 @@ export function loadAllMarkets(dealYmdList) {
 const RENT_TYPES = ['apt', 'rh', 'sh', 'offi'];
 const zeroRent = () => ({ n: 0, jeonse: 0, wolse: 0, renew: 0, jDepSum: 0, wDepSum: 0, wRentSum: 0 });
 const zeroNrg = () => ({ n: 0, cancelled: 0, direct: 0, corpBuyer: 0, unit: 0, whole: 0, unitAmt: 0, wholeAmt: 0,
-  use: { retail: 0, office: 0, sales: 0, lodging: 0, etc: 0 } });
+  unitAmts: [], wholeAmts: [], use: { retail: 0, office: 0, sales: 0, lodging: 0, etc: 0 } });
 
 function addInto(dst, src) {
   for (const [k, v] of Object.entries(src)) {
-    if (v && typeof v === 'object') addInto(dst[k], v);
+    if (Array.isArray(v)) { if (Array.isArray(dst[k])) dst[k].push(...v); }
+    else if (v && typeof v === 'object') addInto(dst[k], v);
     else dst[k] += v;
   }
+}
+
+/** 중위값(만원, 반올림). 목록이 없으면(옛 캐시) null — 화면은 '—' 로 보인다. */
+export function median(list) {
+  if (!Array.isArray(list) || list.length === 0) return null;
+  const s = [...list].sort((x, y) => x - y), h = s.length >> 1;
+  return Math.round(s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2);
 }
 
 /** 전월세 한 칸을 화면용 압축 배열로: [건수, 전세, 월세, 갱신, 전세보증금평균, 월세보증금평균, 월세평균] */
@@ -374,11 +386,12 @@ function packRent(a) {
     a.wolse ? Math.round(a.wDepSum / a.wolse) : 0,
     a.wolse ? Math.round(a.wRentSum / a.wolse) : 0];
 }
-/** 상업용 한 칸: [건수, 구분상가, 건물, 구분상가평균액, 건물평균액, 직거래, 법인매수, 해제, 근생, 업무, 판매, 숙박, 기타] */
+/** 상업용 한 칸: [건수, 구분상가, 건물, 구분상가중위액, 건물중위액, 직거래, 법인매수, 해제, 근생, 업무, 판매, 숙박, 기타]
+ *  가격은 평균이 아니라 중위값이다 — 큰 거래 한두 건이 평균을 몇 배로 흔든다. */
 function packNrg(a) {
   return [a.n, a.unit, a.whole,
-    a.unit ? Math.round(a.unitAmt / a.unit) : 0,
-    a.whole ? Math.round(a.wholeAmt / a.whole) : 0,
+    a.unit ? median(a.unitAmts) : null,
+    a.whole ? median(a.wholeAmts) : null,
     a.direct, a.corpBuyer, a.cancelled,
     a.use.retail, a.use.office, a.use.sales, a.use.lodging, a.use.etc];
 }
@@ -412,6 +425,7 @@ export function buildMarketsBlock(caches, districts, monthPeriods) {
 
     const rSeoul = Object.fromEntries(RENT_TYPES.map(t => [t, zeroRent()]));
     const nSeoul = zeroNrg();
+    let noList = false;   // 금액 목록이 없는 옛 캐시가 섞이면 서울 중위값은 일부 구만의 값이 되므로 비운다
     for (const d of districts) {
       for (const t of RENT_TYPES) {
         const a = rc?.byDistrict?.[d.code]?.[t];
@@ -420,23 +434,24 @@ export function buildMarketsBlock(caches, districts, monthPeriods) {
       }
       const b = nc?.byDistrict?.[d.code];
       nrg.byDistrict[d.name].push(b ? packNrg(b) : null);
-      if (b) addInto(nSeoul, b);
+      if (b) { addInto(nSeoul, b); if (!Array.isArray(b.unitAmts) || !Array.isArray(b.wholeAmts)) noList = true; }
     }
     for (const t of RENT_TYPES) rent.seoul[t].push(rc ? packRent(rSeoul[t]) : null);
+    if (noList) { nSeoul.unitAmts = null; nSeoul.wholeAmts = null; }
     nrg.seoul.push(nc ? packNrg(nSeoul) : null);
   }
 
   return {
     schema: {
       rent: ['n', 'jeonse', 'wolse', 'renew', 'jeonseDepAvg', 'wolseDepAvg', 'wolseRentAvg'],
-      nrg: ['n', 'unit', 'whole', 'unitAmtAvg', 'wholeAmtAvg', 'direct', 'corpBuyer', 'cancelled',
+      nrg: ['n', 'unit', 'whole', 'unitAmtMedian', 'wholeAmtMedian', 'direct', 'corpBuyer', 'cancelled',
         'useRetail', 'useOffice', 'useSales', 'useLodging', 'useEtc'],
       unit: '만원',
     },
     rentTypes: { apt: '아파트', rh: '연립·다세대', sh: '단독·다가구', offi: '오피스텔' },
     notes: {
       rent: '월세액이 있으면 월세(반전세 포함), 없으면 전세. 계약일 기준 월. 출처 국토교통부 RTMS 전월세 실거래',
-      nrg: '상업업무용 매매. 구분상가 = 집합건물(구분 소유), 건물 = 일반건물 통매매. 해제 거래 제외. 출처 국토교통부 RTMS',
+      nrg: '상업업무용 매매. 구분상가 = 집합건물(구분 소유), 건물 = 일반건물 통매매. 해제 거래 제외. 가격은 중위값. 출처 국토교통부 RTMS',
       dosi: '도시형생활주택은 RTMS 에 별도 유형이 없어 연립·다세대(또는 아파트)에 포함된다',
     },
     missing, stale,
@@ -503,6 +518,19 @@ function selfTest() {
   eq(b.stale, { rent: [], nrg: ['202602'] }, 'stale');
   eq(b.nrg.seoul[1][0], 2, '일부 구만 있는 달은 있는 구만 합산');
   eq(b.nrg.byDistrict['을구'][1], null, '빠진 구는 null');
+
+  // 중위값: 홀수·짝수·빈 목록, 그리고 큰 거래 한 건에 흔들리지 않음
+  eq([median([3, 1, 2]), median([1, 2, 3, 10]), median([]), median(undefined)], [2, 3, null, null], '중위값');
+  eq(n.unitAmts, [54000], '구분상가 금액 목록(해제 제외)');
+  eq(b.nrg.seoul[0].slice(3, 5), [54000, 5500000], '서울 중위값 = 구 목록을 합친 중위값');
+  const big = { ...n, unit: 3, unitAmts: [30000, 40000, 5100000] };
+  const b2 = buildMarketsBlock({ rent: {}, nrg: { '202601': { byDistrict: { 1: big, 2: n } } } }, D, ['2026-01']);
+  // 서울 = [3억, 4억, 5.4억(을구), 510억] → 중위 4.7억. 평균이면 약 130억이 된다.
+  eq(b2.nrg.seoul[0][3], 47000, '큰 거래 1건이 있어도 중위값은 흔들리지 않음');
+  // 금액 목록이 없는 옛 캐시: 구도 서울도 가격 칸은 null
+  const old = { ...n }; delete old.unitAmts; delete old.wholeAmts;
+  const b3 = buildMarketsBlock({ rent: {}, nrg: { '202601': { byDistrict: { 1: old, 2: n } } } }, D, ['2026-01']);
+  eq([b3.nrg.byDistrict['갑구'][0][3], b3.nrg.seoul[0][3], b3.nrg.seoul[0][1]], [null, null, 2], '옛 캐시는 가격만 비움');
   console.log('[market selftest] PASS');
 }
 
