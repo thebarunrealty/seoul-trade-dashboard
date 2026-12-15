@@ -3072,6 +3072,9 @@ body.iss-mode #heroV2{display:none}
 .iss-t tr.hl td{background:#fff3f1; font-weight:700}
 .iss-two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .iss-foot{margin-top:16px; padding-top:8px; border-top:1px solid #dde2ea; font-size:10.5px; color:#6b7383; line-height:1.55}
+.iss-zt td:nth-child(2),.iss-zt th:nth-child(2){text-align:left; font-family:var(--bd-kr)}
+.iss-zt td:first-child{white-space:normal}
+.iss-pub{display:inline-block; font-size:9.5px; font-weight:700; color:#0b5cad; border:1px solid #9cc3ea; border-radius:3px; padding:0 3px; margin-left:4px; vertical-align:1px}
 .iss-gloss dt{font-weight:700; margin-top:4px} .iss-gloss dd{margin:0 0 2px 0; color:#3b4252}
 .iss-pb{break-before:page}
 @media screen and (max-width:760px){ .iss-sheet{overflow-x:auto} .iss-t{min-width:560px} }
@@ -3506,6 +3509,54 @@ body.iss-mode #heroV2{display:none}
         <p class="iss-cap">1년 전 같은 달과 비교해 이사철 같은 계절 요인을 덜어 냈습니다. 서울 전체와 다르게 한 구만 튀면 대학가·기업 이전·대단지 입주 같은 지역 요인을 확인해 보세요. 회색=1년 전 10건 미만이라 비율이 크게 흔들리는 구.</p></div></div>`;
   }
 
+  // ── 정비사업(재건축·재개발) — 거래가 아니라 고시다. 대시보드 ④ 와 같은 자료 ──
+  // report.rebuild.all 은 기준선(2024-01) 이후 신규 지정·해제 전체 목록(2026-12-15 추가).
+  // 아직 없는 data.js(이전 수집분)면 서울 전체 상위 10건(news/cancels)으로 대신한다.
+  function zoneLists() {
+    const rb = REP.rebuild;
+    if (!rb) return null;
+    if (rb.all && rb.all.news) {
+      const c = rb.all.cols;
+      const obj = a => Object.fromEntries(c.map((k, j) => [k, a[j]]));
+      return { news: rb.all.news.map(obj), cancels: rb.all.cancels.map(obj), full: true, rb };
+    }
+    return { news: rb.news || [], cancels: rb.cancels || [], full: false, rb };
+  }
+  const isPub = n => /공공/.test(n || '');
+  function zoneTable(list, cap) {
+    if (!list.length) return '<p style="color:#6b7383">해당 없음</p>';
+    const rows = list.slice(0, cap).map(x => `<tr><td>${esc(x.name)}${isPub(x.name) ? '<span class="iss-pub">공공</span>' : ''}${x.zones > 1 ? ` <span style="color:#6b7383">· 구역 ${x.zones}개</span>` : ''}</td><td>${esc(x.place || x.district || '—')}</td><td>${esc((x.date || '').replace(/-/g, '.'))}</td></tr>`).join('');
+    const more = list.length > cap ? `<p class="iss-cap">최근 고시 ${cap}건만 실었습니다(전체 ${fmt(list.length)}건).</p>` : '';
+    return `<table class="iss-t iss-zt"><thead><tr><th>구역명</th><th>소재지</th><th>고시일</th></tr></thead><tbody>${rows}</tbody></table>${more}`;
+  }
+  function rebuildBlock(kind, r) {
+    const z = zoneLists();
+    const place = r || '서울 전체';
+    const h = kind === 'client' ? '<h2>재건축·재개발(정비구역) 소식</h2>' : '<h2 class="iss-pb">정비사업 — 정비구역 신규 지정 · 해제</h2>';
+    if (!z) return h + '<p style="color:#6b7383">정비사업 자료가 아직 없습니다.</p>';
+    const pick = a => r ? a.filter(x => x.district === r) : a;
+    const news = pick(z.news), cans = pick(z.cancels);
+    // 건수는 구역 단위(대시보드 ④ 와 같은 셈) — 같은 고시로 묶인 행은 구역 수만큼 센다
+    const nz = a => a.reduce((t, x) => t + (x.zones || 1), 0);
+    const pubN = nz(news.filter(x => isPub(x.name)));
+    const cap = kind === 'client' ? 6 : (r ? 20 : 15);
+    let byGu = '';
+    if (kind === 'agent' && !r && z.full) {
+      const cnt = {};
+      for (const x of z.news) if (x.district) (cnt[x.district] ||= [0, 0])[0] += x.zones || 1;
+      for (const x of z.cancels) if (x.district) (cnt[x.district] ||= [0, 0])[1] += x.zones || 1;
+      const top = Object.entries(cnt).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]).slice(0, 10);
+      byGu = `<h3>자치구별 건수 (상위 10)</h3><table class="iss-t"><thead><tr><th>자치구</th><th>신규 지정</th><th>해제</th></tr></thead><tbody>${top.map(([g, v]) => `<tr><td>${esc(g)}</td><td>${v[0]}</td><td>${v[1]}</td></tr>`).join('')}</tbody></table>`;
+    }
+    const lead = `<p class="iss-cap">2024년 1월 이후 ${esc(place)}에서 정비구역 <b>신규 지정 ${fmt(nz(news))}곳</b>${pubN ? `(이름에 '공공'이 들어간 구역 ${pubN}곳)` : ''}, <b>해제 ${fmt(nz(cans))}곳</b>이 고시됐습니다.` +
+      (z.full ? '' : ' <b>※ 이번 자료에는 서울 전체 최근 10건만 실려 있어 건수가 실제보다 적을 수 있습니다.</b>') + '</p>';
+    const body = kind === 'client'
+      ? `<h3>새로 지정된 구역</h3>${zoneTable(news, cap)}${cans.length ? `<h3>해제된 구역</h3>${zoneTable(cans, 3)}` : ''}`
+      : `${byGu}<div class="iss-two"><div><h3>신규 지정</h3>${zoneTable(news, cap)}</div><div><h3>해제</h3>${zoneTable(cans, cap)}</div></div>`;
+    return h + lead + body +
+      `<p class="iss-cap">출처: 서울 열린데이터광장 정비사업 현황(도시계획 고시). 구역(사업코드) 기준, 고시일 최신 순. 해제는 고시 제목이 아니라 고시 유형으로 판정. '공공' 표시는 구역 이름에 '공공'이 들어간 경우만이며 공공재개발·공공재건축 공식 선정 여부를 뜻하지 않습니다. 정비사업 자료 수집 ${esc(D.generatedAt || '—')}.</p>`;
+  }
+
   function clientHtml(r, i) {
     const S = { apt: summary('apt', r, i), non: summary('non', r, i), nrg: summary('nrg', r, i) };
     const lead = [];
@@ -3540,7 +3591,9 @@ body.iss-mode #heroV2{display:none}
       ${chartBlock('client', r, i)}
       <h2>시장별 거래</h2><div class="iss-cards">${mcard('apt')}${mcard('non')}${mcard('nrg')}</div>
       <h2>최근 1년 흐름</h2>${trendTable(r, i, 12, true)}
+      ${rebuildBlock('client', r)}
       <h2>알아두면 좋은 말</h2><dl class="iss-gloss">
+        <dt>정비구역 지정 · 해제</dt><dd>재건축·재개발을 하려면 구청·시청이 그 땅을 정비구역으로 지정해 고시합니다. 해제는 사업이 멈춰 구역에서 풀린 것입니다. 지정됐다고 바로 공사가 시작되지는 않습니다.</dd>
         <dt>월세 비율</dt><dd>전월세 계약 중 월세가 있는 계약(반전세 포함)의 비중입니다. 높을수록 월세 위주 시장입니다.</dd>
         <dt>잠정</dt><dd>실거래 신고는 계약 후 30일 안에 하므로, 최근 한두 달은 신고가 다 들어오지 않아 실제보다 적게 보입니다.</dd>
         <dt>구분상가 · 건물</dt><dd>구분상가는 상가 한 칸(호실)을, 건물은 상가건물·빌딩 전체를 사고판 거래입니다.</dd></dl>
@@ -3644,6 +3697,7 @@ body.iss-mode #heroV2{display:none}
       <h3>주택 매매 거래 신호</h3><table class="iss-t"><tbody><tr><td>직거래 비중</td><td>${(share(dir, tot) || 0).toFixed(1)}%</td></tr><tr><td>해제(취소) 신고</td><td>${fmt(can)}건</td></tr></tbody></table></div></div>
       ${regionBlock}
       <h2>최근 12개월 추이</h2>${trendTable(r, i, 12, false)}
+      ${rebuildBlock('agent', r)}
       <div class="iss-two">${priceBlock}<div><h3>최근 신고분 아파트 신고가 (2024년 이후 대비)</h3>${hl(highs)}<h3>신저가</h3>${hl(lows)}${r ? '<p style="font-size:10.5px;color:#6b7383">서울 전체 변동폭 상위 10건 중 이 구에 해당하는 거래만 보입니다.</p>' : ''}</div></div>
       <div class="iss-foot"><b>산출 기준</b> · 계약일 기준 월 집계. 매매는 취소된 계약 제외·직거래 포함(대시보드 본체와 같음). 전월세는 월세액이 있으면 월세(반전세 포함). 평균 보증금·월세는 단순 평균(만원). 상업용은 상업업무용 매매(해제 제외), 구분상가=집합건물, 건물=일반건물, 가격은 중위값(큰 거래 몇 건에 흔들리지 않게). 도시형생활주택은 별도 유형이 없어 연립·다세대(또는 아파트)에 포함. ${CONF.rule || ''}. 신고가·신저가는 이번 주 새로 신고된 거래 기준(${REP.meta?.baselineLabel || ''}, ${(REP.meta?.excludes || []).join('·')}).<br>
       출처: 국토교통부 RTMS, 한국부동산원 R-ONE. 자료 수집 ${D.generatedAt || '—'}. 내부 상담 준비용 자료.</div>`;
