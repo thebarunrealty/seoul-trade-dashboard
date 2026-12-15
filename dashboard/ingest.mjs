@@ -1157,14 +1157,21 @@ function buildRebuildBlock(rebuild) {
       if (m.has(k)) m.get(k).zones++;
       else m.set(k, { ...x, zones: 1 });
     }
-    return [...m.values()].slice(0, REPORT_TOP_N);
+    return [...m.values()];
   };
+  const newsAll = group(news), cancelsAll = group(cancels);
+  // 리포트 발급(자치구별)과 시세 브리핑 스킬이 읽는 전체 목록. 화면 ④·PNG ⑤ 는
+  // 위 news/cancels(상위 REPORT_TOP_N)만 쓴다 — 지문(rebuildSignature)도 그쪽만 본다.
+  // 행을 짧게 줄인다: [이름, 자치구, 소재지, 고시일, 구역 수]
+  const row = x => [x.name, x.district, x.place, x.date, x.zones];
 
   return {
     projects: projects.size,
     counts: { news: news.length, cancels: cancels.length },
-    news:    group(news),
-    cancels: group(cancels),
+    news:    newsAll.slice(0, REPORT_TOP_N),
+    cancels: cancelsAll.slice(0, REPORT_TOP_N),
+    all: { cols: ['name', 'district', 'place', 'date', 'zones'],
+           news: newsAll.map(row), cancels: cancelsAll.map(row) },
   };
 }
 
