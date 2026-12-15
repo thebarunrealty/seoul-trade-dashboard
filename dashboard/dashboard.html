@@ -623,6 +623,17 @@ body[data-gran="week"] #yearFilterRow,body[data-gran="week"] #rangeRow{display:n
 </div>
 
 
+<!-- 시장 선택 (2026-12-15) — 맨 위에서 시장을 먼저 고른다. 헤드라인·시장별 현황·리포트 발급
+     그래프가 이 값을 따른다. 그리는 코드는 문서 끝 "시장·발급" 스크립트. -->
+<nav id="mkCat" aria-label="시장 선택">
+  <span class="mc-lab">시장 선택</span>
+  <div class="mc-seg" role="tablist">
+    <button type="button" role="tab" data-m="apt" aria-selected="true"><b>아파트</b><small>매매 · 전월세</small></button>
+    <button type="button" role="tab" data-m="non" aria-selected="false"><b>비아파트 주거</b><small>연립·다세대 · 단독·다가구 · 오피스텔</small></button>
+    <button type="button" role="tab" data-m="nrg" aria-selected="false"><b>상업용</b><small>구분상가 · 건물</small></button>
+  </div>
+</nav>
+
 <!-- ① 헤드라인 — 결론 한 줄. 배경은 사이트와 같은 서울 야경(assets/). -->
 <section id="heroV2">
   <div class="v2-media" aria-hidden="true"></div>
@@ -643,28 +654,6 @@ body[data-gran="week"] #yearFilterRow,body[data-gran="week"] #rangeRow{display:n
 </section>
 
 <div id="dashView">
-
-<!-- ⑥ 가격 — 헤드라인(거래 건수) 바로 아래. 출처가 다르므로 섹션을 분리하고
-     기준일·출처를 섹션 안에 적는다. 패널 탭에 넣지 않은 이유: #v2Tab-price 가
-     이미 "금액대"(거래 금액대 구성)에 쓰이고 있어 이름이 겹친다. -->
-<section id="priceStrip" hidden aria-label="아파트 매매가격 변동률">
-  <div class="ps-head">
-    <h2>아파트 매매가격 <span id="psStat">주간 매매가격지수</span></h2>
-    <p class="ps-meta"><span id="psAsOf">—</span> · <span id="psSource">—</span></p>
-  </div>
-  <div class="ps-body">
-    <div class="ps-hero">
-      <span class="ps-lab">서울 전체</span>
-      <b id="psSeoul">—</b>
-      <span class="ps-note" id="psNote"></span>
-    </div>
-    <div class="ps-zones" id="psZones"></div>
-  </div>
-  <details class="ps-more">
-    <summary>자치구 25곳 보기</summary>
-    <div class="ps-gu" id="psGu"></div>
-  </details>
-</section>
 
 <!-- ⑦ 시장별 현황 (2026-12-08) — 아파트 / 비아파트 주거 / 상업용 3개 시장.
      월간 전용. 매매는 기존 byDistrict, 전월세·상업용은 data.js 의 markets 블록을 읽는다.
@@ -693,6 +682,29 @@ body[data-gran="week"] #yearFilterRow,body[data-gran="week"] #rangeRow{display:n
   </div>
   <p class="mk-note" id="mkNote">—</p>
 </section>
+
+<!-- ⑥ 가격 — 헤드라인(거래 건수) 바로 아래. 출처가 다르므로 섹션을 분리하고
+     기준일·출처를 섹션 안에 적는다. 패널 탭에 넣지 않은 이유: #v2Tab-price 가
+     이미 "금액대"(거래 금액대 구성)에 쓰이고 있어 이름이 겹친다. -->
+<section id="priceStrip" hidden aria-label="아파트 매매가격 변동률">
+  <div class="ps-head">
+    <h2>아파트 매매가격 <span id="psStat">주간 매매가격지수</span></h2>
+    <p class="ps-meta"><span id="psAsOf">—</span> · <span id="psSource">—</span></p>
+  </div>
+  <div class="ps-body">
+    <div class="ps-hero">
+      <span class="ps-lab">서울 전체</span>
+      <b id="psSeoul">—</b>
+      <span class="ps-note" id="psNote"></span>
+    </div>
+    <div class="ps-zones" id="psZones"></div>
+  </div>
+  <details class="ps-more">
+    <summary>자치구 25곳 보기</summary>
+    <div class="ps-gu" id="psGu"></div>
+  </details>
+</section>
+
 
 <!-- ②③ 지형도(왼쪽) + 상세 패널(오른쪽). 내용은 v2Move() 가 기존 노드를 옮겨 채운다. -->
 <div id="v2Stage">
@@ -2993,6 +3005,29 @@ function setViewMode(mode) {
 
 /* 헤더 전환 버튼이 4개가 되면서 좁은 화면에서 잘린다 — 간격만 줄인다 */
 @media (max-width:480px){ #v2Modes button{padding-left:7px !important; padding-right:7px !important; font-size:12.5px !important} }
+/* ── 시장 선택 바 (2026-12-15) — 맨 위. 안쪽 탭(.mk-tabs)은 이 바가 대신한다 ── */
+#mkCat{max-width:72rem; margin:0 auto 14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+#mkCat .mc-lab{font-size:12px; font-weight:700; color:var(--bd-muted); letter-spacing:.04em}
+#mkCat .mc-seg{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; flex:1; min-width:280px;
+  background:var(--bd-card); border:1px solid var(--bd-rule); border-radius:12px; padding:4px}
+#mkCat button{display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:9px 14px; border-radius:9px; text-align:left}
+#mkCat button b{font-size:15px; font-weight:800; color:var(--bd-muted)}
+#mkCat button small{font-size:11px; color:var(--bd-muted); opacity:.8}
+#mkCat button[aria-selected="true"]{background:var(--bd-coral)}
+#mkCat button[aria-selected="true"] b,#mkCat button[aria-selected="true"] small{color:#fff; opacity:1}
+#mkt .mk-tabs{display:none}
+body.rep-mode #mkCat{display:none}
+body:not(.cat-apt) #priceStrip{display:none !important}
+@media (max-width:560px){ #mkCat button{padding:7px 8px} #mkCat button small{display:none} #mkCat button b{font-size:13.5px} }
+/* ── 발급 그래프 ── */
+.iss-svg{display:block; width:100%; height:auto; font-family:var(--bd-kr)}
+.iss-kpi{display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 6px}
+.iss-kpi span{border:1px solid #dde2ea; border-radius:6px; padding:3px 9px; font-size:12px; color:#3b4252}
+.iss-kpi span b{font-family:var(--bd-num); font-size:14px; color:#1b1f27}
+.iss-verdict{font-size:12.5px; margin:0 0 4px}
+.iss-cap{font-size:10.5px; color:#6b7383; margin:2px 0 4px; line-height:1.5}
+.iss-sheet h2 small{font-size:11.5px; font-weight:500; color:#6b7383; margin-left:6px}
+.iss-chart{break-inside:avoid}
 /* ── 발급 화면 ── */
 #issueView{max-width:72rem; margin:0 auto 30px}
 #issueView.hidden{display:none}
@@ -3044,6 +3079,8 @@ body.iss-mode #heroV2{display:none}
   body.iss-mode .iss-ctrl{display:none !important}
   body.iss-mode .iss-sheet{box-shadow:none; width:auto; padding:0}
   .iss-t tr, .iss-card{break-inside:avoid}
+  body.iss-mode .iss-two{grid-template-columns:1fr 1fr !important}
+  body.iss-mode .iss-cards{grid-template-columns:repeat(3,1fr) !important}
   .iss-t th{white-space:normal}
   .iss-sheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
@@ -3228,6 +3265,7 @@ body.iss-mode #heroV2{display:none}
     renderTable();
     drawChart();
     setNote();
+    heroCat();
   }
 
   function setNote() {
@@ -3338,6 +3376,131 @@ body.iss-mode #heroV2{display:none}
       <div class="right">발행 ${new Date().toISOString().slice(0, 10)}<br>자료 수집 ${D.generatedAt || '—'}<br>출처 국토교통부 실거래가</div></div>`;
   }
 
+
+  // ══════════════════════════════════════════════════════
+  //  리포트 그래프 (2026-12-15) — SVG 로 그린다(인쇄·PDF 에서도 선명, 캔버스 수명 관리 불필요).
+  //  시장은 맨 위 "시장 선택"(st.m)을 따른다.
+  // ══════════════════════════════════════════════════════
+  const G_UP = '#d9443a', G_DOWN = '#2f6fd6', G_BAR = '#a9b3c2', G_CUR = '#FF6B5E', G_INK = '#1b1f27', G_MUTE = '#6b7383', G_GRID = '#e6e9ef';
+  const niceMax = v => { if (!(v > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return ([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(x => f <= x)) * p; };
+  const sumOf = (m, r, from, to) => { let t = 0; for (let k = from; k <= to; k++) { const v = trade(m, r, k); if (v == null) return null; t += v; } return t; };
+  const shortYm = k => ym(k).slice(2).replace('-', '.');
+  const HATCH = '<defs><pattern id="issHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#fff" stroke-width="2"/></pattern></defs>';
+
+  /** 최근 13개월 막대 + 1년 전 같은 달 점선 */
+  function trendSvg(m, r, i) {
+    const idx = []; for (let k = Math.max(0, i - 12); k <= i; k++) idx.push(k);
+    const cur = idx.map(k => trade(m, r, k));
+    const old = idx.map(k => k >= 12 ? trade(m, r, k - 12) : null);
+    const vals = cur.concat(old).filter(v => v != null);
+    const max = niceMax(Math.max(1, ...vals) * 1.12);
+    const W = 680, H = 232, L = 46, R = 8, T = 30, B = 26;
+    const pw = W - L - R, ph = H - T - B, bw = pw / idx.length;
+    const y = v => T + ph - v / max * ph;
+    let g = `<svg class="iss-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(MK_NAME_A[m])} 매매 거래량 최근 13개월">${HATCH}`;
+    for (let t = 0; t <= 4; t++) {
+      const v = max * t / 4, yy = y(v).toFixed(1);
+      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${G_GRID}"/><text x="${L - 6}" y="${+yy + 3.5}" text-anchor="end" font-size="10" fill="${G_MUTE}">${fmt(v)}</text>`;
+    }
+    idx.forEach((k, j) => {
+      const v = cur[j], x = L + j * bw + bw * .17, w = bw * .66, isCur = k === i;
+      if (v != null) {
+        const yy = y(v), h = Math.max(0, T + ph - yy);
+        g += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${isCur ? G_CUR : G_BAR}"/>`;
+        if (provisional(k)) g += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="url(#issHatch)" opacity=".7"/>`;
+        g += `<text x="${(x + w / 2).toFixed(1)}" y="${(yy - 4).toFixed(1)}" text-anchor="middle" font-size="${isCur ? 11 : 9.5}" font-weight="${isCur ? 800 : 500}" fill="${isCur ? G_INK : G_MUTE}">${fmt(v)}</text>`;
+      }
+      g += `<text x="${(x + w / 2).toFixed(1)}" y="${H - B + 15}" text-anchor="middle" font-size="10" font-weight="${isCur ? 800 : 400}" fill="${isCur ? G_INK : G_MUTE}">${shortYm(k)}${provisional(k) ? '*' : ''}</text>`;
+    });
+    // 1년 전 같은 달 (점선)
+    let path = '', pen = false;
+    idx.forEach((k, j) => {
+      if (old[j] == null) { pen = false; return; }
+      const cx = (L + j * bw + bw / 2).toFixed(1), cy = y(old[j]).toFixed(1);
+      path += `${pen ? 'L' : 'M'}${cx},${cy} `; pen = true;
+      g += `<circle cx="${cx}" cy="${cy}" r="2.6" fill="#fff" stroke="${G_DOWN}" stroke-width="1.4"/>`;
+    });
+    if (path) g = g.replace(HATCH, HATCH + `<path d="${path}" fill="none" stroke="${G_DOWN}" stroke-width="1.4" stroke-dasharray="4 3"/>`);
+    // 범례
+    g += `<g font-size="10.5" fill="${G_INK}"><rect x="${L}" y="6" width="10" height="10" rx="2" fill="${G_CUR}"/><text x="${L + 14}" y="15">기준 달</text>
+      <rect x="${L + 66}" y="6" width="10" height="10" rx="2" fill="${G_BAR}"/><text x="${L + 80}" y="15">지난 달들</text>
+      <line x1="${L + 142}" x2="${L + 162}" y1="11" y2="11" stroke="${G_DOWN}" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="${L + 152}" cy="11" r="2.6" fill="#fff" stroke="${G_DOWN}" stroke-width="1.4"/><text x="${L + 168}" y="15">1년 전 같은 달</text>
+      <rect x="${L + 252}" y="6" width="10" height="10" fill="${G_BAR}"/><rect x="${L + 252}" y="6" width="10" height="10" fill="url(#issHatch)" opacity=".7"/><text x="${L + 266}" y="15">* 신고 진행 중(잠정)</text></g>`;
+    return g + '</svg>';
+  }
+
+  /** 자치구 순위 — 막대 길이=건수, 오른쪽=전년비, 이름 옆=전월 대비 순위 변화 */
+  function rankSvg(m, r, i) {
+    const now = GUS.map(g => ({ g, v: trade(m, g, i), y: trade(m, g, i - 12), p: trade(m, g, i - 1) }));
+    const sorted = now.slice().sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
+    const prevRank = {}; now.slice().sort((a, b) => (b.p ?? -1) - (a.p ?? -1)).forEach((x, k) => { prevRank[x.g] = x.p == null ? null : k + 1; });
+    const max = Math.max(1, ...sorted.map(x => x.v || 0));
+    const rowH = 15.5, T = 4, W = 340, nameW = 90, valW = 86, bx = nameW, bwMax = W - nameW - valW;
+    const H = T + sorted.length * rowH + 4;
+    let g = `<svg class="iss-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="자치구별 거래량 순위">`;
+    sorted.forEach((x, k) => {
+      const yy = T + k * rowH, sel = x.g === r, rk = k + 1, pr = prevRank[x.g];
+      const mv = pr == null || x.v == null ? '' : pr === rk ? '' : pr > rk ? `<tspan fill="${G_UP}">▲${pr - rk}</tspan>` : `<tspan fill="${G_DOWN}">▼${rk - pr}</tspan>`;
+      if (sel) g += `<rect x="0" y="${yy - 1}" width="${W}" height="${rowH}" fill="#fff3f1"/>`;
+      g += `<text x="0" y="${yy + 11}" font-size="10" fill="${G_MUTE}">${rk}</text><text x="15" y="${yy + 11}" font-size="10.5" font-weight="${sel ? 800 : 500}" fill="${G_INK}">${x.g} <tspan font-size="8.5">${mv}</tspan></text>`;
+      const w = (x.v || 0) / max * bwMax;
+      g += `<rect x="${bx}" y="${yy + 2.5}" width="${w.toFixed(1)}" height="${rowH - 5}" rx="2" fill="${sel ? G_CUR : k < 3 ? '#ff9d93' : G_BAR}"/>`;
+      const yo = pct(x.v, x.y);
+      g += `<text x="${(bx + w + 4).toFixed(1)}" y="${yy + 11}" font-size="10" font-weight="700" fill="${G_INK}">${fmt(x.v)}</text>`;
+      g += `<text x="${W}" y="${yy + 11}" text-anchor="end" font-size="9.5" font-weight="700" fill="${yo == null ? G_MUTE : yo > 0 ? G_UP : yo < 0 ? G_DOWN : G_MUTE}">${yo == null ? '—' : pctTxt(yo)}</text>`;
+    });
+    return g + '</svg>';
+  }
+
+  /** 전년 동월 대비 증감률 — 가운데 0 기준 좌우 막대. 1년 전 건수가 적으면(10건 미만) 회색 */
+  function yoySvg(m, r, i) {
+    const rows = GUS.map(g => { const v = trade(m, g, i), y = trade(m, g, i - 12); return { g, v, y, d: pct(v, y) }; });
+    const ok = rows.filter(x => x.d != null).sort((a, b) => b.d - a.d);
+    const na = rows.filter(x => x.d == null);
+    const cap = Math.min(200, Math.max(10, ...ok.map(x => Math.abs(x.d))));
+    const rowH = 15.5, T = 4, W = 340, nameW = 56, valW = 46, cx = nameW + (W - nameW - valW) / 2, half = (W - nameW - valW) / 2 - 2;
+    const all = ok.concat(na), H = T + all.length * rowH + 4;
+    let g = `<svg class="iss-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="자치구별 전년 동월 대비 증감률"><line x1="${cx}" x2="${cx}" y1="${T}" y2="${H - 4}" stroke="#c9d0db"/>`;
+    all.forEach((x, k) => {
+      const yy = T + k * rowH, sel = x.g === r;
+      if (sel) g += `<rect x="0" y="${yy - 1}" width="${W}" height="${rowH}" fill="#fff3f1"/>`;
+      g += `<text x="0" y="${yy + 11}" font-size="10.5" font-weight="${sel ? 800 : 500}" fill="${G_INK}">${x.g}</text>`;
+      if (x.d == null) { g += `<text x="${W}" y="${yy + 11}" text-anchor="end" font-size="9.5" fill="${G_MUTE}">비교 불가</text>`; return; }
+      const thin = (x.y || 0) < 10;
+      const w = Math.min(Math.abs(x.d), cap) / cap * half;
+      const col = thin ? '#c9d0db' : x.d >= 0 ? G_UP : G_DOWN;
+      g += `<rect x="${(x.d >= 0 ? cx : cx - w).toFixed(1)}" y="${yy + 2.5}" width="${Math.max(1, w).toFixed(1)}" height="${rowH - 5}" rx="2" fill="${col}"/>`;
+      g += `<text x="${W}" y="${yy + 11}" text-anchor="end" font-size="9.5" font-weight="700" fill="${thin ? G_MUTE : col}">${pctTxt(x.d)}${Math.abs(x.d) > cap ? '↗' : ''}</text>`;
+    });
+    return g + '</svg>';
+  }
+
+  function verdictOf(yoy3, mom) {
+    if (yoy3 == null) return '';
+    const lvl = yoy3 >= 10 ? '1년 전보다 <b class="iss-up">거래가 활발</b>합니다' : yoy3 <= -10 ? '1년 전보다 <b class="iss-down">거래가 줄었</b>습니다' : '1년 전과 <b>비슷한 수준</b>입니다';
+    const mo = mom == null ? '' : mom >= 10 ? ', 최근 한 달은 늘어나는 흐름' : mom <= -10 ? ', 최근 한 달은 줄어드는 흐름' : ', 최근 한 달은 큰 변화 없음';
+    return `최근 3개월 거래를 1년 전 같은 기간과 비교하면 ${lvl}${mo}.`;
+  }
+
+  function chartBlock(kind, r, i) {
+    const m = st.m;
+    if (m === 'nrg' && !MK) return '';
+    const name = (kind === 'client' ? MK_NAME : MK_NAME_A)[m];
+    const v = trade(m, r, i), mom = pct(v, trade(m, r, i - 1)), yoy = pct(v, trade(m, r, i - 12));
+    const s3 = sumOf(m, r, i - 2, i), s3y = i >= 14 ? sumOf(m, r, i - 14, i - 12) : null;
+    const yoy3 = pct(s3, s3y);
+    const place = r || '서울';
+    const prov = provisional(i) ? ' <span class="iss-cap">(기준 달이 신고 진행 중이라 실제보다 낮게 나옵니다)</span>' : '';
+    return `<div class="iss-chart"><h2>${name} 매매 거래량 흐름 <small>${place} · ${ymLabel(i)}까지 13개월</small></h2>
+      <div class="iss-kpi"><span>${ymLabel(i)} <b>${fmt(v)}</b>건</span><span>전월 대비 ${up(mom) || '—'}</span><span>전년 동월 대비 ${up(yoy) || '—'}</span><span>최근 3개월 전년비 ${up(yoy3) || '—'}</span></div>
+      <p class="iss-verdict">${verdictOf(yoy3, mom)}${prov}</p>
+      ${trendSvg(m, r, i)}</div>
+      <div class="iss-two iss-chart"><div><h3>자치구별 거래량 순위 (${ymLabel(i)})</h3>${rankSvg(m, r, i)}
+        <p class="iss-cap">막대=거래 건수, 오른쪽=전년 동월 대비. 구 이름 옆 ▲▼는 지난달 대비 순위 변화.</p></div>
+      <div><h3>자치구별 전년 동월 대비 증감</h3>${yoySvg(m, r, i)}
+        <p class="iss-cap">1년 전 같은 달과 비교해 이사철 같은 계절 요인을 덜어 냈습니다. 서울 전체와 다르게 한 구만 튀면 대학가·기업 이전·대단지 입주 같은 지역 요인을 확인해 보세요. 회색=1년 전 10건 미만이라 비율이 크게 흔들리는 구.</p></div></div>`;
+  }
+
   function clientHtml(r, i) {
     const S = { apt: summary('apt', r, i), non: summary('non', r, i), nrg: summary('nrg', r, i) };
     const lead = [];
@@ -3369,6 +3532,7 @@ body.iss-mode #heroV2{display:none}
 
     return headHtml('client', r, i) +
       `<div class="iss-lead"><b>이번 달 한눈에</b><ul>${lead.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      ${chartBlock('client', r, i)}
       <h2>시장별 거래</h2><div class="iss-cards">${mcard('apt')}${mcard('non')}${mcard('nrg')}</div>
       <h2>최근 1년 흐름</h2>${trendTable(r, i, 12, true)}
       <h2>알아두면 좋은 말</h2><dl class="iss-gloss">
@@ -3468,8 +3632,8 @@ body.iss-mode #heroV2{display:none}
     const lows = (REP.apt?.lows || []).filter(h => !r || h.district === r).slice(0, 6);
     const hl = (arr) => arr.length ? `<table class="iss-t"><thead><tr><th>단지</th><th>전용</th><th>거래가</th><th>직전</th><th>변동</th></tr></thead><tbody>${arr.map(h => `<tr><td>${esc(h.name)}<br><span style="color:#6b7383;font-size:10.5px">${esc(h.district)} ${esc(h.umd)} · ${esc(String(h.date).slice(4, 6))}.${esc(String(h.date).slice(6))}</span></td><td>${h.size}㎡</td><td>${eok(h.amount)}</td><td>${eok(h.prev)}</td><td>${up(h.pct)}</td></tr>`).join('')}</tbody></table>` : '<p style="color:#6b7383">해당 없음</p>';
 
-    return headHtml('agent', r, i) +
-      `<h2>핵심 지표 비교 (${ymLabel(i)} vs 전월 · 전년 동월)</h2><table class="iss-t">${th}<tbody>${main}</tbody></table>
+    return headHtml('agent', r, i) + chartBlock('agent', r, i) +
+      `<h2 class="iss-pb">핵심 지표 비교 (${ymLabel(i)} vs 전월 · 전년 동월)</h2><table class="iss-t">${th}<tbody>${main}</tbody></table>
       <div class="iss-two"><div><h3>비아파트 유형별</h3><table class="iss-t"><thead><tr><th>유형</th><th>매매</th><th>전월비</th><th>전년비</th><th>전월세</th><th>월세%</th><th>월세 전년비</th></tr></thead><tbody>${subRows}</tbody></table></div>
       <div><h3>상업용 용도별</h3>${useRows ? `<table class="iss-t"><thead><tr><th>용도</th><th>건수</th><th>비중</th><th>전년 동월</th></tr></thead><tbody>${useRows}</tbody></table>` : '<p style="color:#6b7383">자료 준비 중</p>'}
       <h3>주택 매매 거래 신호</h3><table class="iss-t"><tbody><tr><td>직거래 비중</td><td>${(share(dir, tot) || 0).toFixed(1)}%</td></tr><tr><td>해제(취소) 신고</td><td>${fmt(can)}건</td></tr></tbody></table></div></div>
@@ -3505,6 +3669,7 @@ body.iss-mode #heroV2{display:none}
     const ON = ['bg-indigo-600', 'text-white'], OFF = ['text-slate-600', 'hover:text-slate-900'];
     const paint = (x, active) => { x.classList.remove(...ON, ...OFF); x.classList.add(...(active ? ON : OFF)); };
     if (on) {
+      document.body.classList.remove('rep-mode');
       $('dashView').classList.add('hidden');
       $('reportView').classList.add('hidden');
       for (const id of ['btnWeek', 'btnMonth', 'btnReport']) paint($(id), false);
@@ -3518,7 +3683,68 @@ body.iss-mode #heroV2{display:none}
   }
   const origSet = window.setViewMode;
   if (typeof origSet === 'function') {
-    window.setViewMode = function (mode) { setIssue(false); return origSet.apply(this, arguments); };
+    window.setViewMode = function (mode) {
+      setIssue(false);
+      document.body.classList.toggle('rep-mode', mode === 'report');
+      return origSet.apply(this, arguments);
+    };
+  }
+
+
+  // ══════════════════════════════════════════════════════
+  //  시장 선택 바 (2026-12-15) — 맨 위에서 고른 시장을 헤드라인·시장별 현황·발급 그래프가 따른다.
+  //  아파트는 기존 헤드라인(주간/월간) 그대로. 비아파트·상업용은 월 단위 자료라 고른 달로 헤드라인을 쓴다.
+  // ══════════════════════════════════════════════════════
+  function heroCat() {
+    document.body.classList.toggle('cat-apt', st.m === 'apt');
+    if (st.m === 'apt' || !$('v2Headline')) return;
+    const i = st.i, m = st.m;
+    const v = trade(m, '', i), mom = pct(v, trade(m, '', i - 1)), yoy = pct(v, trade(m, '', i - 12));
+    const top = GUS.map(g => [g, trade(m, g, i) ?? -1]).sort((a, b) => b[1] - a[1])[0];
+    const span = x => x == null ? '' : `<span class="hl-accent hl-num">${pctTxt(x)}</span>`;
+    $('v2Kicker').innerHTML = `${ymLabel(i)} · 월간` + (provisional(i) ? ' <span class="v2-provtag">신고 진행 중</span>' : '');
+    const rest = [];
+    if (mom != null) rest.push(`전월 대비 ${span(mom)}`);
+    if (yoy != null) rest.push(`전년 대비 ${span(yoy)}`);
+    if (top && top[1] > 0) rest.push(`거래 1위 <span class="hl-accent">${top[0]}</span>`);
+    $('v2Headline').innerHTML = `${ymLabel(i)} 서울 ${MK_NAME_A[m]} <span class="hl-num">${fmt(v)}</span>건` + (rest.length ? '<br>' + rest.join(' · ') : '');
+    $('v2Sub').textContent = [`데이터 수집일 ${D.generatedAt || '—'}`, `${MK_NAME_A[m]}은 월 단위로 집계합니다(계약월 기준)`,
+      provisional(i) ? '선택한 달은 신고 진행 중 — 실제보다 낮게 나온다' : (CONF.rule || null), '직거래 포함 · 취소된 계약 제외'].filter(Boolean).join(' · ');
+    const chip = (lab, val) => `${fmt(val)}건`;
+    const c = $('v2ChipApt').closest('.v2-chip'), n = $('v2ChipNon').closest('.v2-chip'), h = $('v2ChipHigh').closest('.v2-chip');
+    $('v2ChipApt').textContent = chip('아파트', trade('apt', '', i));
+    $('v2ChipNon').textContent = chip('비아파트', trade('non', '', i));
+    if (h) h.hidden = !MK;
+    $('v2ChipHighLab').textContent = '상업용';
+    $('v2ChipHigh').textContent = chip('상업용', trade('nrg', '', i));
+    [c, n, h].forEach((el, j) => el && el.classList.toggle('v2-chip--on', ['apt', 'non', 'nrg'][j] === m));
+  }
+
+  function setCat(m, keepUrl) {
+    if (!/^(apt|non|nrg)$/.test(m)) return;
+    const was = st.m;
+    st.m = m;
+    document.querySelectorAll('#mkCat button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.m === m)));
+    renderMkt();
+    if (m === 'apt' && was !== 'apt' && typeof window.renderAll === 'function') window.renderAll();
+    if (!$('issueView').classList.contains('hidden')) renderIssue();
+    if (!keepUrl && history.replaceState) {
+      const q = new URLSearchParams(location.search); q.set('mk', m);
+      history.replaceState(null, '', `${location.pathname}?${q}${location.hash}`);
+    }
+  }
+
+  function initCat() {
+    const bar = $('mkCat');
+    if (!bar) return;
+    bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setCat(b.dataset.m)));
+    // 아파트로 돌아올 때 기존 헤드라인이 다시 그려지도록, 기존 renderAll 뒤에 시장 헤드라인을 덧씌운다.
+    if (typeof window.renderAll === 'function') {
+      const _ra = window.renderAll;
+      window.renderAll = function () { const out = _ra.apply(this, arguments); heroCat(); return out; };
+    }
+    document.body.classList.toggle('rep-mode', !$('reportView').classList.contains('hidden'));
+    document.body.classList.add('cat-apt');
   }
 
   function initIssue() {
@@ -3535,12 +3761,13 @@ body.iss-mode #heroV2{display:none}
     if (qr && GUS.includes(qr)) { is.r = qr; $('issRegion').value = qr; }
     if (qi >= 0) { is.i = qi; $('issMonth').value = String(qi); }
     if (/^(client|agent)$/.test(q.get('issue') || '')) { is.k = q.get('issue'); setIssue(true); }
-    if (/^(apt|non|nrg)$/.test(q.get('mk') || '')) { st.m = q.get('mk'); if (qr && GUS.includes(qr)) { st.r = qr; $('mkRegion').value = qr; } renderMkt(); }
+    if (/^(apt|non|nrg)$/.test(q.get('mk') || '')) { if (qr && GUS.includes(qr)) { st.r = qr; $('mkRegion').value = qr; } setCat(q.get('mk'), true); }
   }
 
   // 외부에서 검사할 수 있게 계산기만 노출한다(verify 용).
   window.__MK__ = { summary, trade, rent, nrg, confIdx };
 
+  initCat();
   initMkt();
   initIssue();
 })();
