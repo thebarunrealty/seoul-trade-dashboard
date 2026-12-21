@@ -1,12 +1,11 @@
 // 자동 생성 파일 — 직접 수정하지 마세요. dashboard/ingest.mjs 의 inject()가 씁니다.
-// 생성: 2026-12-15
+// 생성: 2026-12-21
 window.__DASHBOARD_DATA__ = {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-21",
   "source": "rtms",
   "periods": {
     "week": [
-      "2026-09-21~2026-09-27",
       "2026-09-28~2026-10-04",
       "2026-10-05~2026-10-11",
       "2026-10-12~2026-10-18",
@@ -17,7 +16,8 @@ window.__DASHBOARD_DATA__ = {
       "2026-11-16~2026-11-22",
       "2026-11-23~2026-11-29",
       "2026-11-30~2026-12-06",
-      "2026-12-07~2026-12-13"
+      "2026-12-07~2026-12-13",
+      "2026-12-14~2026-12-20"
     ],
     "month": [
       "2022-01",
@@ -1282,7 +1282,7 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 3
         },
         {
-          "apt": 27,
+          "apt": 25,
           "nonApt": 63,
           "nonAptBy": [
             23,
@@ -1291,71 +1291,55 @@ window.__DASHBOARD_DATA__ = {
           ],
           "room": {
             "studio": 25,
-            "two": 25,
+            "two": 23,
             "three": 23
           },
           "price": {
             "under3": 13,
-            "under6": 30,
-            "over6": 20
+            "under6": 29,
+            "over6": 21
           },
           "direct": 6,
-          "cancelled": 2
+          "cancelled": 4
         },
         {
-          "apt": 19,
-          "nonApt": 50,
+          "apt": 21,
+          "nonApt": 58,
           "nonAptBy": [
-            21,
-            8,
-            21
+            26,
+            12,
+            20
           ],
           "room": {
             "studio": 17,
-            "two": 21,
-            "three": 23
+            "two": 22,
+            "three": 28
           },
           "price": {
             "under3": 13,
-            "under6": 24,
-            "over6": 13
+            "under6": 27,
+            "over6": 18
           },
           "direct": 4,
-          "cancelled": 2
+          "cancelled": 3
         }
       ],
       "week": [
         {
           "apt": 6,
-          "nonApt": 8,
-          "room": {
-            "studio": 1,
-            "two": 3,
-            "three": 7
-          },
-          "price": {
-            "under3": 1,
-            "under6": 3,
-            "over6": 4
-          },
-          "direct": 0,
-          "cancelled": 1
-        },
-        {
-          "apt": 6,
-          "nonApt": 14,
+          "nonApt": 13,
           "room": {
             "studio": 7,
-            "two": 5,
+            "two": 4,
             "three": 2
           },
           "price": {
             "under3": 4,
-            "under6": 5,
+            "under6": 4,
             "over6": 5
           },
           "direct": 4,
-          "cancelled": 2
+          "cancelled": 3
         },
         {
           "apt": 6,
@@ -1374,12 +1358,12 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 7,
+          "apt": 5,
           "nonApt": 19,
           "room": {
             "studio": 6,
-            "two": 7,
-            "three": 7
+            "two": 6,
+            "three": 6
           },
           "price": {
             "under3": 3,
@@ -1387,20 +1371,20 @@ window.__DASHBOARD_DATA__ = {
             "over6": 8
           },
           "direct": 2,
-          "cancelled": 1
+          "cancelled": 2
         },
         {
           "apt": 7,
-          "nonApt": 14,
+          "nonApt": 15,
           "room": {
             "studio": 6,
             "two": 8,
-            "three": 2
+            "three": 3
           },
           "price": {
             "under3": 3,
             "under6": 8,
-            "over6": 3
+            "over6": 4
           },
           "direct": 1,
           "cancelled": 0
@@ -1423,7 +1407,7 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 5,
-          "nonApt": 10,
+          "nonApt": 11,
           "room": {
             "studio": 4,
             "two": 3,
@@ -1432,22 +1416,22 @@ window.__DASHBOARD_DATA__ = {
           "price": {
             "under3": 4,
             "under6": 4,
-            "over6": 2
+            "over6": 3
           },
           "direct": 1,
           "cancelled": 0
         },
         {
           "apt": 10,
-          "nonApt": 17,
+          "nonApt": 18,
           "room": {
             "studio": 4,
             "two": 9,
-            "three": 11
+            "three": 12
           },
           "price": {
             "under3": 2,
-            "under6": 8,
+            "under6": 9,
             "over6": 7
           },
           "direct": 1,
@@ -1455,31 +1439,31 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 4,
-          "nonApt": 14,
+          "nonApt": 17,
           "room": {
             "studio": 6,
-            "two": 4,
-            "three": 5
+            "two": 3,
+            "three": 6
           },
           "price": {
             "under3": 4,
             "under6": 7,
-            "over6": 3
+            "over6": 6
           },
           "direct": 1,
-          "cancelled": 1
+          "cancelled": 2
         },
         {
-          "apt": 0,
-          "nonApt": 9,
+          "apt": 2,
+          "nonApt": 11,
           "room": {
             "studio": 3,
-            "two": 5,
-            "three": 1
+            "two": 7,
+            "three": 3
           },
           "price": {
             "under3": 3,
-            "under6": 5,
+            "under6": 7,
             "over6": 1
           },
           "direct": 1,
@@ -1487,34 +1471,50 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 3,
-          "nonApt": 5,
+          "nonApt": 9,
           "room": {
-            "studio": 2,
-            "two": 3,
-            "three": 2
+            "studio": 3,
+            "two": 4,
+            "three": 4
           },
           "price": {
             "under3": 1,
-            "under6": 4,
-            "over6": 0
+            "under6": 7,
+            "over6": 1
           },
           "direct": 0,
           "cancelled": 0
         },
         {
-          "apt": 0,
-          "nonApt": 7,
+          "apt": 1,
+          "nonApt": 11,
           "room": {
-            "studio": 3,
-            "two": 3,
+            "studio": 4,
+            "two": 5,
+            "three": 1
+          },
+          "price": {
+            "under3": 5,
+            "under6": 3,
+            "over6": 3
+          },
+          "direct": 3,
+          "cancelled": 0
+        },
+        {
+          "apt": 0,
+          "nonApt": 4,
+          "room": {
+            "studio": 4,
+            "two": 0,
             "three": 0
           },
           "price": {
             "under3": 4,
-            "under6": 2,
-            "over6": 1
+            "under6": 0,
+            "over6": 0
           },
-          "direct": 2,
+          "direct": 0,
           "cancelled": 0
         }
       ]
@@ -2740,21 +2740,21 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 39,
-          "nonApt": 34,
+          "apt": 44,
+          "nonApt": 39,
           "nonAptBy": [
-            14,
-            3,
-            17
+            16,
+            4,
+            19
           ],
           "room": {
-            "studio": 29,
-            "two": 23,
-            "three": 18
+            "studio": 33,
+            "two": 25,
+            "three": 21
           },
           "price": {
-            "under3": 10,
-            "under6": 16,
+            "under3": 14,
+            "under6": 17,
             "over6": 8
           },
           "direct": 4,
@@ -2762,22 +2762,6 @@ window.__DASHBOARD_DATA__ = {
         }
       ],
       "week": [
-        {
-          "apt": 10,
-          "nonApt": 5,
-          "room": {
-            "studio": 3,
-            "two": 3,
-            "three": 6
-          },
-          "price": {
-            "under3": 1,
-            "under6": 1,
-            "over6": 3
-          },
-          "direct": 0,
-          "cancelled": 0
-        },
         {
           "apt": 8,
           "nonApt": 6,
@@ -2891,31 +2875,31 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 12,
-          "nonApt": 3,
+          "apt": 14,
+          "nonApt": 5,
           "room": {
-            "studio": 3,
-            "two": 5,
-            "three": 6
+            "studio": 4,
+            "two": 7,
+            "three": 7
           },
           "price": {
-            "under3": 0,
-            "under6": 1,
+            "under3": 1,
+            "under6": 2,
             "over6": 2
           },
           "direct": 1,
           "cancelled": 2
         },
         {
-          "apt": 6,
-          "nonApt": 9,
+          "apt": 9,
+          "nonApt": 12,
           "room": {
-            "studio": 10,
+            "studio": 13,
             "two": 4,
-            "three": 1
+            "three": 3
           },
           "price": {
-            "under3": 4,
+            "under3": 7,
             "under6": 5,
             "over6": 0
           },
@@ -2923,10 +2907,10 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 1,
+          "apt": 2,
           "nonApt": 2,
           "room": {
-            "studio": 1,
+            "studio": 2,
             "two": 2,
             "three": 0
           },
@@ -2939,16 +2923,32 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 1,
-          "nonApt": 2,
+          "apt": 2,
+          "nonApt": 3,
           "room": {
-            "studio": 1,
+            "studio": 3,
             "two": 1,
             "three": 1
           },
           "price": {
-            "under3": 1,
+            "under3": 2,
             "under6": 1,
+            "over6": 0
+          },
+          "direct": 0,
+          "cancelled": 1
+        },
+        {
+          "apt": 0,
+          "nonApt": 2,
+          "room": {
+            "studio": 2,
+            "two": 0,
+            "three": 0
+          },
+          "price": {
+            "under3": 2,
+            "under6": 0,
             "over6": 0
           },
           "direct": 0,
@@ -4156,65 +4156,49 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 4
         },
         {
-          "apt": 57,
-          "nonApt": 82,
+          "apt": 56,
+          "nonApt": 84,
           "nonAptBy": [
-            46,
-            14,
+            47,
+            15,
             22
           ],
           "room": {
             "studio": 42,
-            "two": 34,
-            "three": 49
+            "two": 33,
+            "three": 50
           },
           "price": {
             "under3": 7,
             "under6": 22,
-            "over6": 53
+            "over6": 55
           },
           "direct": 6,
-          "cancelled": 3
+          "cancelled": 5
         },
         {
-          "apt": 40,
-          "nonApt": 47,
+          "apt": 44,
+          "nonApt": 50,
           "nonAptBy": [
-            27,
+            30,
             6,
             14
           ],
           "room": {
-            "studio": 26,
-            "two": 22,
-            "three": 33
+            "studio": 28,
+            "two": 23,
+            "three": 37
           },
           "price": {
             "under3": 4,
-            "under6": 13,
-            "over6": 30
+            "under6": 15,
+            "over6": 31
           },
           "direct": 8,
           "cancelled": 1
         }
       ],
       "week": [
-        {
-          "apt": 5,
-          "nonApt": 8,
-          "room": {
-            "studio": 4,
-            "two": 2,
-            "three": 6
-          },
-          "price": {
-            "under3": 0,
-            "under6": 2,
-            "over6": 6
-          },
-          "direct": 2,
-          "cancelled": 0
-        },
         {
           "apt": 14,
           "nonApt": 27,
@@ -4233,16 +4217,16 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 5,
-          "nonApt": 16,
+          "nonApt": 17,
           "room": {
             "studio": 11,
             "two": 6,
-            "three": 4
+            "three": 5
           },
           "price": {
             "under3": 1,
             "under6": 6,
-            "over6": 9
+            "over6": 10
           },
           "direct": 0,
           "cancelled": 1
@@ -4261,23 +4245,23 @@ window.__DASHBOARD_DATA__ = {
             "over6": 15
           },
           "direct": 1,
-          "cancelled": 1
+          "cancelled": 2
         },
         {
-          "apt": 15,
-          "nonApt": 11,
+          "apt": 14,
+          "nonApt": 12,
           "room": {
             "studio": 7,
-            "two": 5,
+            "two": 4,
             "three": 13
           },
           "price": {
             "under3": 1,
             "under6": 3,
-            "over6": 7
+            "over6": 8
           },
           "direct": 3,
-          "cancelled": 0
+          "cancelled": 1
         },
         {
           "apt": 16,
@@ -4328,67 +4312,83 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 4,
-          "nonApt": 6,
+          "apt": 5,
+          "nonApt": 7,
           "room": {
-            "studio": 4,
+            "studio": 5,
             "two": 3,
-            "three": 2
+            "three": 3
           },
           "price": {
             "under3": 0,
-            "under6": 3,
+            "under6": 4,
             "over6": 3
           },
           "direct": 0,
           "cancelled": 0
         },
         {
-          "apt": 3,
-          "nonApt": 4,
+          "apt": 6,
+          "nonApt": 6,
           "room": {
-            "studio": 1,
-            "two": 2,
-            "three": 3
+            "studio": 2,
+            "two": 3,
+            "three": 6
           },
           "price": {
             "under3": 0,
-            "under6": 0,
-            "over6": 4
+            "under6": 1,
+            "over6": 5
           },
           "direct": 0,
           "cancelled": 0
         },
         {
-          "apt": 3,
-          "nonApt": 4,
+          "apt": 4,
+          "nonApt": 8,
           "room": {
-            "studio": 3,
-            "two": 1,
-            "three": 3
+            "studio": 5,
+            "two": 3,
+            "three": 4
           },
           "price": {
-            "under3": 1,
-            "under6": 2,
-            "over6": 1
+            "under3": 2,
+            "under6": 3,
+            "over6": 3
           },
-          "direct": 1,
+          "direct": 2,
           "cancelled": 0
         },
         {
           "apt": 0,
-          "nonApt": 8,
+          "nonApt": 10,
           "room": {
-            "studio": 7,
-            "two": 1,
+            "studio": 8,
+            "two": 2,
             "three": 0
           },
           "price": {
             "under3": 3,
-            "under6": 4,
+            "under6": 6,
             "over6": 1
           },
-          "direct": 6,
+          "direct": 7,
+          "cancelled": 0
+        },
+        {
+          "apt": 0,
+          "nonApt": 0,
+          "room": {
+            "studio": 0,
+            "two": 0,
+            "three": 0
+          },
+          "price": {
+            "under3": 0,
+            "under6": 0,
+            "over6": 0
+          },
+          "direct": 0,
           "cancelled": 0
         }
       ]
@@ -5614,44 +5614,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 128,
-          "nonApt": 31,
+          "apt": 133,
+          "nonApt": 34,
           "nonAptBy": [
-            15,
-            7,
+            17,
+            8,
             9
           ],
           "room": {
-            "studio": 79,
-            "two": 36,
-            "three": 37
+            "studio": 81,
+            "two": 38,
+            "three": 40
           },
           "price": {
             "under3": 8,
-            "under6": 12,
-            "over6": 11
+            "under6": 14,
+            "over6": 12
           },
-          "direct": 67,
+          "direct": 69,
           "cancelled": 3
         }
       ],
       "week": [
-        {
-          "apt": 8,
-          "nonApt": 8,
-          "room": {
-            "studio": 6,
-            "two": 5,
-            "three": 4
-          },
-          "price": {
-            "under3": 5,
-            "under6": 1,
-            "over6": 2
-          },
-          "direct": 3,
-          "cancelled": 0
-        },
         {
           "apt": 21,
           "nonApt": 12,
@@ -5750,7 +5734,7 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 23,
-          "nonApt": 11,
+          "nonApt": 12,
           "room": {
             "studio": 8,
             "two": 13,
@@ -5759,73 +5743,89 @@ window.__DASHBOARD_DATA__ = {
           "price": {
             "under3": 2,
             "under6": 6,
-            "over6": 3
+            "over6": 4
           },
-          "direct": 1,
+          "direct": 2,
           "cancelled": 1
         },
         {
-          "apt": 16,
-          "nonApt": 9,
+          "apt": 18,
+          "nonApt": 10,
           "room": {
-            "studio": 3,
+            "studio": 4,
             "two": 9,
-            "three": 9
+            "three": 11
           },
           "price": {
             "under3": 3,
-            "under6": 2,
+            "under6": 3,
             "over6": 4
           },
-          "direct": 3,
+          "direct": 4,
           "cancelled": 0
         },
         {
-          "apt": 6,
-          "nonApt": 1,
+          "apt": 8,
+          "nonApt": 2,
           "room": {
-            "studio": 0,
-            "two": 3,
-            "three": 4
+            "studio": 1,
+            "two": 4,
+            "three": 5
           },
           "price": {
             "under3": 0,
-            "under6": 1,
+            "under6": 2,
             "over6": 0
           },
           "direct": 0,
           "cancelled": 0
         },
         {
-          "apt": 66,
-          "nonApt": 4,
+          "apt": 68,
+          "nonApt": 3,
           "room": {
-            "studio": 67,
-            "two": 2,
-            "three": 1
+            "studio": 66,
+            "two": 3,
+            "three": 2
           },
           "price": {
-            "under3": 3,
+            "under3": 2,
             "under6": 1,
             "over6": 0
           },
-          "direct": 64,
+          "direct": 63,
+          "cancelled": 1
+        },
+        {
+          "apt": 3,
+          "nonApt": 10,
+          "room": {
+            "studio": 6,
+            "two": 2,
+            "three": 2
+          },
+          "price": {
+            "under3": 5,
+            "under6": 0,
+            "over6": 5
+          },
+          "direct": 0,
           "cancelled": 0
         },
         {
           "apt": 1,
-          "nonApt": 5,
+          "nonApt": 2,
           "room": {
-            "studio": 4,
+            "studio": 0,
             "two": 0,
-            "three": 0
+            "three": 1
           },
           "price": {
-            "under3": 3,
+            "under3": 0,
             "under6": 0,
             "over6": 2
           },
-          "direct": 0,
+          "direct": 2,
           "cancelled": 0
         }
       ]
@@ -7051,44 +7051,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 6
         },
         {
-          "apt": 36,
-          "nonApt": 83,
+          "apt": 37,
+          "nonApt": 90,
           "nonAptBy": [
-            59,
-            11,
+            61,
+            16,
             13
           ],
           "room": {
-            "studio": 45,
-            "two": 32,
+            "studio": 46,
+            "two": 34,
             "three": 31
           },
           "price": {
             "under3": 18,
             "under6": 38,
-            "over6": 27
+            "over6": 34
           },
           "direct": 15,
           "cancelled": 1
         }
       ],
       "week": [
-        {
-          "apt": 8,
-          "nonApt": 25,
-          "room": {
-            "studio": 11,
-            "two": 13,
-            "three": 7
-          },
-          "price": {
-            "under3": 6,
-            "under6": 13,
-            "over6": 6
-          },
-          "direct": 3,
-          "cancelled": 0
-        },
         {
           "apt": 12,
           "nonApt": 44,
@@ -7186,80 +7170,96 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 11,
-          "nonApt": 21,
+          "apt": 10,
+          "nonApt": 22,
           "room": {
             "studio": 10,
             "two": 12,
-            "three": 9
+            "three": 8
           },
           "price": {
             "under3": 3,
             "under6": 9,
-            "over6": 9
+            "over6": 10
           },
-          "direct": 3,
+          "direct": 2,
           "cancelled": 1
         },
         {
-          "apt": 8,
-          "nonApt": 22,
+          "apt": 10,
+          "nonApt": 24,
           "room": {
             "studio": 13,
-            "two": 5,
-            "three": 10
+            "two": 6,
+            "three": 11
           },
           "price": {
             "under3": 5,
             "under6": 9,
-            "over6": 8
+            "over6": 10
           },
           "direct": 4,
           "cancelled": 0
         },
         {
           "apt": 2,
-          "nonApt": 11,
+          "nonApt": 14,
           "room": {
             "studio": 7,
-            "two": 2,
+            "two": 3,
             "three": 2
           },
           "price": {
             "under3": 4,
             "under6": 6,
-            "over6": 1
+            "over6": 4
           },
-          "direct": 3,
+          "direct": 4,
           "cancelled": 0
         },
         {
           "apt": 3,
-          "nonApt": 8,
+          "nonApt": 10,
           "room": {
-            "studio": 7,
+            "studio": 9,
             "two": 2,
             "three": 2
           },
           "price": {
             "under3": 4,
-            "under6": 3,
-            "over6": 1
+            "under6": 4,
+            "over6": 2
           },
           "direct": 3,
+          "cancelled": 0
+        },
+        {
+          "apt": 1,
+          "nonApt": 6,
+          "room": {
+            "studio": 4,
+            "two": 2,
+            "three": 1
+          },
+          "price": {
+            "under3": 3,
+            "under6": 1,
+            "over6": 2
+          },
+          "direct": 2,
           "cancelled": 0
         },
         {
           "apt": 0,
           "nonApt": 2,
           "room": {
-            "studio": 1,
-            "two": 1,
+            "studio": 2,
+            "two": 0,
             "three": 0
           },
           "price": {
-            "under3": 2,
-            "under6": 0,
+            "under3": 1,
+            "under6": 1,
             "over6": 0
           },
           "direct": 0,
@@ -8468,64 +8468,48 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 470,
-          "nonApt": 128,
+          "nonApt": 127,
           "nonAptBy": [
-            68,
+            67,
             18,
             42
           ],
           "room": {
-            "studio": 416,
+            "studio": 415,
             "two": 75,
             "three": 89
           },
           "price": {
             "under3": 62,
-            "under6": 48,
+            "under6": 47,
             "over6": 18
           },
           "direct": 340,
-          "cancelled": 13
+          "cancelled": 15
         },
         {
-          "apt": 151,
-          "nonApt": 84,
+          "apt": 164,
+          "nonApt": 88,
           "nonAptBy": [
-            40,
-            14,
+            42,
+            16,
             30
           ],
           "room": {
-            "studio": 57,
-            "two": 75,
-            "three": 89
+            "studio": 60,
+            "two": 77,
+            "three": 99
           },
           "price": {
-            "under3": 39,
+            "under3": 40,
             "under6": 31,
-            "over6": 14
+            "over6": 17
           },
           "direct": 14,
-          "cancelled": 6
+          "cancelled": 7
         }
       ],
       "week": [
-        {
-          "apt": 16,
-          "nonApt": 13,
-          "room": {
-            "studio": 7,
-            "two": 4,
-            "three": 13
-          },
-          "price": {
-            "under3": 4,
-            "under6": 4,
-            "over6": 5
-          },
-          "direct": 2,
-          "cancelled": 1
-        },
         {
           "apt": 30,
           "nonApt": 27,
@@ -8559,10 +8543,10 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 32,
+          "apt": 31,
           "nonApt": 44,
           "room": {
-            "studio": 38,
+            "studio": 37,
             "two": 17,
             "three": 16
           },
@@ -8572,11 +8556,11 @@ window.__DASHBOARD_DATA__ = {
             "over6": 4
           },
           "direct": 15,
-          "cancelled": 3
+          "cancelled": 4
         },
         {
-          "apt": 41,
-          "nonApt": 30,
+          "apt": 42,
+          "nonApt": 29,
           "room": {
             "studio": 23,
             "two": 21,
@@ -8584,11 +8568,11 @@ window.__DASHBOARD_DATA__ = {
           },
           "price": {
             "under3": 14,
-            "under6": 11,
+            "under6": 10,
             "over6": 5
           },
           "direct": 3,
-          "cancelled": 4
+          "cancelled": 5
         },
         {
           "apt": 40,
@@ -8607,11 +8591,11 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 5
         },
         {
-          "apt": 39,
+          "apt": 38,
           "nonApt": 33,
           "room": {
             "studio": 19,
-            "two": 27,
+            "two": 26,
             "three": 22
           },
           "price": {
@@ -8620,7 +8604,7 @@ window.__DASHBOARD_DATA__ = {
             "over6": 7
           },
           "direct": 5,
-          "cancelled": 2
+          "cancelled": 3
         },
         {
           "apt": 36,
@@ -8639,67 +8623,83 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 26,
-          "nonApt": 17,
+          "apt": 30,
+          "nonApt": 19,
           "room": {
-            "studio": 13,
+            "studio": 14,
             "two": 9,
-            "three": 18
+            "three": 22
           },
           "price": {
             "under3": 7,
             "under6": 6,
-            "over6": 4
+            "over6": 6
           },
           "direct": 2,
           "cancelled": 0
         },
         {
-          "apt": 47,
-          "nonApt": 15,
+          "apt": 56,
+          "nonApt": 16,
           "room": {
-            "studio": 12,
-            "two": 21,
-            "three": 25
+            "studio": 13,
+            "two": 24,
+            "three": 30
           },
           "price": {
             "under3": 10,
             "under6": 3,
-            "over6": 2
+            "over6": 3
           },
           "direct": 4,
           "cancelled": 1
         },
         {
-          "apt": 18,
-          "nonApt": 16,
+          "apt": 25,
+          "nonApt": 21,
           "room": {
-            "studio": 10,
-            "two": 9,
-            "three": 13
+            "studio": 14,
+            "two": 13,
+            "three": 16
           },
           "price": {
-            "under3": 9,
-            "under6": 5,
-            "over6": 2
+            "under3": 11,
+            "under6": 7,
+            "over6": 3
           },
           "direct": 5,
-          "cancelled": 4
+          "cancelled": 5
         },
         {
-          "apt": 6,
-          "nonApt": 6,
+          "apt": 12,
+          "nonApt": 10,
           "room": {
-            "studio": 5,
-            "two": 3,
+            "studio": 8,
+            "two": 8,
+            "three": 4
+          },
+          "price": {
+            "under3": 4,
+            "under6": 5,
+            "over6": 1
+          },
+          "direct": 2,
+          "cancelled": 0
+        },
+        {
+          "apt": 3,
+          "nonApt": 4,
+          "room": {
+            "studio": 3,
+            "two": 1,
             "three": 3
           },
           "price": {
             "under3": 2,
-            "under6": 4,
+            "under6": 2,
             "over6": 0
           },
-          "direct": 1,
+          "direct": 2,
           "cancelled": 0
         }
       ]
@@ -9905,19 +9905,19 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 150,
-          "nonApt": 186,
+          "nonApt": 187,
           "nonAptBy": [
-            162,
+            163,
             21,
             3
           ],
           "room": {
             "studio": 97,
-            "two": 126,
+            "two": 127,
             "three": 92
           },
           "price": {
-            "under3": 65,
+            "under3": 66,
             "under6": 98,
             "over6": 23
           },
@@ -9925,44 +9925,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 10
         },
         {
-          "apt": 114,
-          "nonApt": 125,
+          "apt": 117,
+          "nonApt": 137,
           "nonAptBy": [
-            101,
-            11,
-            13
+            109,
+            12,
+            16
           ],
           "room": {
-            "studio": 79,
-            "two": 86,
-            "three": 63
+            "studio": 83,
+            "two": 94,
+            "three": 65
           },
           "price": {
-            "under3": 44,
-            "under6": 72,
-            "over6": 9
+            "under3": 47,
+            "under6": 76,
+            "over6": 14
           },
-          "direct": 21,
-          "cancelled": 3
+          "direct": 22,
+          "cancelled": 4
         }
       ],
       "week": [
-        {
-          "apt": 12,
-          "nonApt": 23,
-          "room": {
-            "studio": 12,
-            "two": 10,
-            "three": 11
-          },
-          "price": {
-            "under3": 11,
-            "under6": 11,
-            "over6": 1
-          },
-          "direct": 5,
-          "cancelled": 2
-        },
         {
           "apt": 52,
           "nonApt": 40,
@@ -9997,14 +9981,14 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 19,
-          "nonApt": 56,
+          "nonApt": 57,
           "room": {
             "studio": 17,
-            "two": 34,
+            "two": 35,
             "three": 18
           },
           "price": {
-            "under3": 16,
+            "under3": 17,
             "under6": 33,
             "over6": 7
           },
@@ -10044,12 +10028,12 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 3
         },
         {
-          "apt": 39,
+          "apt": 38,
           "nonApt": 26,
           "room": {
             "studio": 20,
             "two": 22,
-            "three": 19
+            "three": 18
           },
           "price": {
             "under3": 7,
@@ -10057,18 +10041,18 @@ window.__DASHBOARD_DATA__ = {
             "over6": 1
           },
           "direct": 5,
-          "cancelled": 0
+          "cancelled": 1
         },
         {
-          "apt": 27,
-          "nonApt": 37,
+          "apt": 28,
+          "nonApt": 38,
           "room": {
-            "studio": 14,
+            "studio": 16,
             "two": 27,
             "three": 20
           },
           "price": {
-            "under3": 9,
+            "under3": 10,
             "under6": 24,
             "over6": 4
           },
@@ -10077,67 +10061,83 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 18,
-          "nonApt": 39,
+          "nonApt": 47,
           "room": {
-            "studio": 27,
-            "two": 18,
-            "three": 10
+            "studio": 28,
+            "two": 22,
+            "three": 13
           },
           "price": {
-            "under3": 19,
-            "under6": 18,
-            "over6": 2
+            "under3": 21,
+            "under6": 20,
+            "over6": 6
           },
-          "direct": 5,
+          "direct": 6,
           "cancelled": 1
         },
         {
-          "apt": 29,
-          "nonApt": 21,
+          "apt": 31,
+          "nonApt": 23,
           "room": {
-            "studio": 17,
-            "two": 18,
+            "studio": 18,
+            "two": 20,
             "three": 13
           },
           "price": {
             "under3": 8,
-            "under6": 11,
-            "over6": 2
+            "under6": 12,
+            "over6": 3
           },
           "direct": 3,
           "cancelled": 1
         },
         {
-          "apt": 14,
-          "nonApt": 10,
+          "apt": 15,
+          "nonApt": 15,
           "room": {
-            "studio": 8,
-            "two": 6,
+            "studio": 9,
+            "two": 11,
             "three": 10
           },
           "price": {
-            "under3": 3,
-            "under6": 7,
+            "under3": 5,
+            "under6": 10,
             "over6": 0
           },
-          "direct": 5,
+          "direct": 6,
           "cancelled": 0
         },
         {
-          "apt": 5,
-          "nonApt": 7,
+          "apt": 6,
+          "nonApt": 10,
           "room": {
-            "studio": 5,
+            "studio": 9,
             "two": 4,
             "three": 3
           },
           "price": {
-            "under3": 2,
-            "under6": 5,
+            "under3": 4,
+            "under6": 6,
             "over6": 0
           },
           "direct": 3,
           "cancelled": 1
+        },
+        {
+          "apt": 0,
+          "nonApt": 1,
+          "room": {
+            "studio": 1,
+            "two": 0,
+            "three": 0
+          },
+          "price": {
+            "under3": 1,
+            "under6": 0,
+            "over6": 0
+          },
+          "direct": 0,
+          "cancelled": 0
         }
       ]
     },
@@ -11362,44 +11362,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 9
         },
         {
-          "apt": 180,
-          "nonApt": 77,
+          "apt": 191,
+          "nonApt": 84,
           "nonAptBy": [
-            68,
+            75,
             7,
             2
           ],
           "room": {
-            "studio": 64,
-            "two": 94,
-            "three": 92
+            "studio": 67,
+            "two": 105,
+            "three": 96
           },
           "price": {
-            "under3": 33,
-            "under6": 24,
+            "under3": 35,
+            "under6": 29,
             "over6": 20
           },
-          "direct": 42,
+          "direct": 43,
           "cancelled": 3
         }
       ],
       "week": [
-        {
-          "apt": 17,
-          "nonApt": 18,
-          "room": {
-            "studio": 8,
-            "two": 13,
-            "three": 9
-          },
-          "price": {
-            "under3": 9,
-            "under6": 4,
-            "over6": 5
-          },
-          "direct": 5,
-          "cancelled": 1
-        },
         {
           "apt": 48,
           "nonApt": 24,
@@ -11498,82 +11482,98 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 46,
-          "nonApt": 23,
+          "nonApt": 24,
           "room": {
             "studio": 14,
-            "two": 31,
+            "two": 32,
             "three": 23
           },
           "price": {
             "under3": 11,
-            "under6": 9,
+            "under6": 10,
             "over6": 3
           },
           "direct": 4,
           "cancelled": 2
         },
         {
-          "apt": 39,
-          "nonApt": 20,
+          "apt": 44,
+          "nonApt": 22,
           "room": {
-            "studio": 7,
-            "two": 26,
-            "three": 25
+            "studio": 8,
+            "two": 30,
+            "three": 27
           },
           "price": {
             "under3": 6,
-            "under6": 10,
+            "under6": 12,
             "over6": 4
           },
           "direct": 3,
           "cancelled": 1
         },
         {
-          "apt": 14,
-          "nonApt": 14,
+          "apt": 20,
+          "nonApt": 17,
           "room": {
-            "studio": 5,
-            "two": 9,
-            "three": 13
+            "studio": 6,
+            "two": 15,
+            "three": 15
           },
           "price": {
-            "under3": 8,
-            "under6": 2,
+            "under3": 10,
+            "under6": 3,
             "over6": 4
           },
           "direct": 1,
           "cancelled": 0
         },
         {
-          "apt": 34,
-          "nonApt": 11,
+          "apt": 38,
+          "nonApt": 14,
           "room": {
-            "studio": 23,
-            "two": 11,
-            "three": 8
+            "studio": 26,
+            "two": 13,
+            "three": 10
           },
           "price": {
-            "under3": 3,
-            "under6": 6,
+            "under3": 4,
+            "under6": 8,
             "over6": 2
           },
-          "direct": 24,
+          "direct": 26,
           "cancelled": 0
         },
         {
-          "apt": 9,
-          "nonApt": 9,
+          "apt": 14,
+          "nonApt": 14,
           "room": {
-            "studio": 3,
-            "two": 8,
-            "three": 6
+            "studio": 6,
+            "two": 11,
+            "three": 10
           },
           "price": {
-            "under3": 3,
-            "under6": 4,
-            "over6": 2
+            "under3": 4,
+            "under6": 7,
+            "over6": 3
           },
-          "direct": 2,
+          "direct": 4,
+          "cancelled": 0
+        },
+        {
+          "apt": 3,
+          "nonApt": 2,
+          "room": {
+            "studio": 1,
+            "two": 2,
+            "three": 2
+          },
+          "price": {
+            "under3": 1,
+            "under6": 1,
+            "over6": 0
+          },
+          "direct": 1,
           "cancelled": 0
         }
       ]
@@ -12799,44 +12799,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 9
         },
         {
-          "apt": 88,
-          "nonApt": 117,
+          "apt": 91,
+          "nonApt": 127,
           "nonAptBy": [
-            102,
-            13,
-            2
+            109,
+            15,
+            3
           ],
           "room": {
-            "studio": 39,
-            "two": 98,
-            "three": 55
+            "studio": 40,
+            "two": 107,
+            "three": 56
           },
           "price": {
-            "under3": 64,
-            "under6": 45,
-            "over6": 8
+            "under3": 71,
+            "under6": 46,
+            "over6": 10
           },
-          "direct": 44,
+          "direct": 45,
           "cancelled": 2
         }
       ],
       "week": [
-        {
-          "apt": 10,
-          "nonApt": 15,
-          "room": {
-            "studio": 4,
-            "two": 14,
-            "three": 7
-          },
-          "price": {
-            "under3": 13,
-            "under6": 2,
-            "over6": 0
-          },
-          "direct": 0,
-          "cancelled": 0
-        },
         {
           "apt": 16,
           "nonApt": 38,
@@ -12950,67 +12934,83 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 18,
-          "nonApt": 21,
+          "apt": 21,
+          "nonApt": 23,
           "room": {
             "studio": 6,
-            "two": 20,
+            "two": 24,
             "three": 11
           },
           "price": {
-            "under3": 12,
+            "under3": 13,
             "under6": 8,
-            "over6": 1
+            "over6": 2
           },
           "direct": 8,
           "cancelled": 0
         },
         {
           "apt": 23,
-          "nonApt": 21,
+          "nonApt": 28,
           "room": {
-            "studio": 13,
-            "two": 21,
-            "three": 10
+            "studio": 14,
+            "two": 25,
+            "three": 11
           },
           "price": {
-            "under3": 16,
-            "under6": 4,
-            "over6": 1
+            "under3": 21,
+            "under6": 5,
+            "over6": 2
           },
-          "direct": 6,
+          "direct": 7,
           "cancelled": 0
         },
         {
-          "apt": 8,
-          "nonApt": 26,
+          "apt": 10,
+          "nonApt": 33,
           "room": {
-            "studio": 13,
-            "two": 15,
+            "studio": 17,
+            "two": 20,
             "three": 6
           },
           "price": {
-            "under3": 23,
-            "under6": 3,
+            "under3": 28,
+            "under6": 5,
             "over6": 0
           },
           "direct": 12,
           "cancelled": 1
         },
         {
-          "apt": 6,
-          "nonApt": 4,
+          "apt": 8,
+          "nonApt": 9,
           "room": {
-            "studio": 3,
-            "two": 4,
-            "three": 3
+            "studio": 5,
+            "two": 8,
+            "three": 4
           },
           "price": {
-            "under3": 4,
-            "under6": 0,
+            "under3": 8,
+            "under6": 1,
             "over6": 0
           },
-          "direct": 2,
+          "direct": 3,
+          "cancelled": 0
+        },
+        {
+          "apt": 2,
+          "nonApt": 9,
+          "room": {
+            "studio": 3,
+            "two": 7,
+            "three": 1
+          },
+          "price": {
+            "under3": 6,
+            "under6": 3,
+            "over6": 0
+          },
+          "direct": 4,
           "cancelled": 0
         }
       ]
@@ -14236,44 +14236,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 7
         },
         {
-          "apt": 139,
-          "nonApt": 95,
+          "apt": 140,
+          "nonApt": 99,
           "nonAptBy": [
-            75,
+            79,
             8,
             12
           ],
           "room": {
             "studio": 42,
-            "two": 102,
-            "three": 82
+            "two": 105,
+            "three": 84
           },
           "price": {
-            "under3": 58,
+            "under3": 62,
             "under6": 31,
             "over6": 6
           },
-          "direct": 27,
+          "direct": 28,
           "cancelled": 4
         }
       ],
       "week": [
-        {
-          "apt": 35,
-          "nonApt": 7,
-          "room": {
-            "studio": 2,
-            "two": 14,
-            "three": 25
-          },
-          "price": {
-            "under3": 5,
-            "under6": 2,
-            "over6": 0
-          },
-          "direct": 2,
-          "cancelled": 1
-        },
         {
           "apt": 63,
           "nonApt": 32,
@@ -14358,9 +14342,9 @@ window.__DASHBOARD_DATA__ = {
           "apt": 44,
           "nonApt": 17,
           "room": {
-            "studio": 11,
+            "studio": 10,
             "two": 26,
-            "three": 24
+            "three": 25
           },
           "price": {
             "under3": 12,
@@ -14387,31 +14371,31 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 37,
-          "nonApt": 33,
+          "apt": 38,
+          "nonApt": 35,
           "room": {
             "studio": 14,
-            "two": 43,
-            "three": 13
+            "two": 45,
+            "three": 14
           },
           "price": {
-            "under3": 18,
+            "under3": 20,
             "under6": 14,
             "over6": 1
           },
-          "direct": 14,
+          "direct": 15,
           "cancelled": 0
         },
         {
           "apt": 24,
-          "nonApt": 20,
+          "nonApt": 22,
           "room": {
-            "studio": 7,
-            "two": 16,
+            "studio": 8,
+            "two": 17,
             "three": 17
           },
           "price": {
-            "under3": 15,
+            "under3": 17,
             "under6": 5,
             "over6": 0
           },
@@ -14419,15 +14403,15 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 14,
-          "nonApt": 4,
+          "apt": 17,
+          "nonApt": 5,
           "room": {
-            "studio": 1,
-            "two": 5,
-            "three": 10
+            "studio": 2,
+            "two": 7,
+            "three": 11
           },
           "price": {
-            "under3": 2,
+            "under3": 3,
             "under6": 1,
             "over6": 1
           },
@@ -14435,19 +14419,35 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 8,
-          "nonApt": 11,
+          "apt": 15,
+          "nonApt": 12,
           "room": {
             "studio": 9,
-            "two": 6,
-            "three": 4
+            "two": 12,
+            "three": 6
           },
           "price": {
-            "under3": 11,
+            "under3": 12,
             "under6": 0,
             "over6": 0
           },
           "direct": 3,
+          "cancelled": 0
+        },
+        {
+          "apt": 7,
+          "nonApt": 3,
+          "room": {
+            "studio": 2,
+            "two": 3,
+            "three": 5
+          },
+          "price": {
+            "under3": 3,
+            "under6": 0,
+            "over6": 0
+          },
+          "direct": 1,
           "cancelled": 0
         }
       ]
@@ -15652,7 +15652,7 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 15
         },
         {
-          "apt": 499,
+          "apt": 498,
           "nonApt": 84,
           "nonAptBy": [
             67,
@@ -15662,7 +15662,7 @@ window.__DASHBOARD_DATA__ = {
           "room": {
             "studio": 84,
             "two": 301,
-            "three": 192
+            "three": 191
           },
           "price": {
             "under3": 49,
@@ -15670,24 +15670,24 @@ window.__DASHBOARD_DATA__ = {
             "over6": 2
           },
           "direct": 22,
-          "cancelled": 11
+          "cancelled": 12
         },
         {
-          "apt": 395,
-          "nonApt": 37,
+          "apt": 428,
+          "nonApt": 39,
           "nonAptBy": [
-            23,
+            24,
             1,
-            13
+            14
           ],
           "room": {
-            "studio": 54,
-            "two": 238,
-            "three": 139
+            "studio": 56,
+            "two": 257,
+            "three": 153
           },
           "price": {
-            "under3": 27,
-            "under6": 6,
+            "under3": 28,
+            "under6": 7,
             "over6": 4
           },
           "direct": 12,
@@ -15695,22 +15695,6 @@ window.__DASHBOARD_DATA__ = {
         }
       ],
       "week": [
-        {
-          "apt": 61,
-          "nonApt": 8,
-          "room": {
-            "studio": 10,
-            "two": 34,
-            "three": 23
-          },
-          "price": {
-            "under3": 3,
-            "under6": 4,
-            "over6": 1
-          },
-          "direct": 0,
-          "cancelled": 3
-        },
         {
           "apt": 126,
           "nonApt": 23,
@@ -15744,12 +15728,12 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 129,
+          "apt": 128,
           "nonApt": 23,
           "room": {
             "studio": 25,
             "two": 81,
-            "three": 45
+            "three": 44
           },
           "price": {
             "under3": 15,
@@ -15757,7 +15741,7 @@ window.__DASHBOARD_DATA__ = {
             "over6": 0
           },
           "direct": 5,
-          "cancelled": 1
+          "cancelled": 2
         },
         {
           "apt": 96,
@@ -15824,31 +15808,31 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 3
         },
         {
-          "apt": 85,
-          "nonApt": 7,
+          "apt": 96,
+          "nonApt": 8,
           "room": {
             "studio": 14,
-            "two": 55,
-            "three": 23
+            "two": 62,
+            "three": 28
           },
           "price": {
             "under3": 6,
-            "under6": 0,
+            "under6": 1,
             "over6": 1
           },
           "direct": 3,
           "cancelled": 1
         },
         {
-          "apt": 59,
-          "nonApt": 5,
+          "apt": 79,
+          "nonApt": 6,
           "room": {
-            "studio": 4,
-            "two": 36,
-            "three": 24
+            "studio": 6,
+            "two": 47,
+            "three": 32
           },
           "price": {
-            "under3": 5,
+            "under3": 6,
             "under6": 0,
             "over6": 0
           },
@@ -15856,35 +15840,51 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 38,
+          "apt": 59,
           "nonApt": 6,
           "room": {
-            "studio": 10,
-            "two": 21,
-            "three": 13
+            "studio": 13,
+            "two": 36,
+            "three": 16
           },
           "price": {
             "under3": 4,
             "under6": 2,
             "over6": 0
           },
-          "direct": 0,
+          "direct": 1,
           "cancelled": 1
         },
         {
-          "apt": 6,
-          "nonApt": 1,
+          "apt": 23,
+          "nonApt": 2,
           "room": {
-            "studio": 2,
-            "two": 4,
-            "three": 1
+            "studio": 6,
+            "two": 14,
+            "three": 5
           },
           "price": {
-            "under3": 1,
+            "under3": 2,
             "under6": 0,
             "over6": 0
           },
           "direct": 1,
+          "cancelled": 0
+        },
+        {
+          "apt": 3,
+          "nonApt": 0,
+          "room": {
+            "studio": 0,
+            "two": 3,
+            "three": 0
+          },
+          "price": {
+            "under3": 0,
+            "under6": 0,
+            "over6": 0
+          },
+          "direct": 3,
           "cancelled": 0
         }
       ]
@@ -17089,65 +17089,49 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 16
         },
         {
-          "apt": 226,
-          "nonApt": 263,
+          "apt": 227,
+          "nonApt": 264,
           "nonAptBy": [
-            239,
+            240,
             6,
             18
           ],
           "room": {
             "studio": 119,
-            "two": 165,
+            "two": 167,
             "three": 199
           },
           "price": {
             "under3": 149,
-            "under6": 106,
+            "under6": 107,
             "over6": 8
           },
           "direct": 36,
           "cancelled": 18
         },
         {
-          "apt": 202,
-          "nonApt": 195,
+          "apt": 204,
+          "nonApt": 209,
           "nonAptBy": [
-            168,
-            2,
+            181,
+            3,
             25
           ],
           "room": {
-            "studio": 102,
-            "two": 137,
-            "three": 156
+            "studio": 104,
+            "two": 146,
+            "three": 160
           },
           "price": {
-            "under3": 98,
-            "under6": 93,
-            "over6": 4
+            "under3": 104,
+            "under6": 100,
+            "over6": 5
           },
           "direct": 32,
           "cancelled": 6
         }
       ],
       "week": [
-        {
-          "apt": 23,
-          "nonApt": 31,
-          "room": {
-            "studio": 12,
-            "two": 23,
-            "three": 19
-          },
-          "price": {
-            "under3": 16,
-            "under6": 15,
-            "over6": 0
-          },
-          "direct": 4,
-          "cancelled": 4
-        },
         {
           "apt": 46,
           "nonApt": 55,
@@ -17181,11 +17165,11 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 3
         },
         {
-          "apt": 54,
+          "apt": 55,
           "nonApt": 67,
           "room": {
             "studio": 33,
-            "two": 46,
+            "two": 47,
             "three": 41
           },
           "price": {
@@ -17198,15 +17182,15 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 48,
-          "nonApt": 46,
+          "nonApt": 47,
           "room": {
             "studio": 21,
-            "two": 23,
+            "two": 24,
             "three": 47
           },
           "price": {
             "under3": 27,
-            "under6": 17,
+            "under6": 18,
             "over6": 2
           },
           "direct": 6,
@@ -17229,15 +17213,15 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 8
         },
         {
-          "apt": 43,
-          "nonApt": 52,
+          "apt": 42,
+          "nonApt": 53,
           "room": {
             "studio": 24,
             "two": 36,
             "three": 35
           },
           "price": {
-            "under3": 24,
+            "under3": 25,
             "under6": 26,
             "over6": 2
           },
@@ -17261,67 +17245,83 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 56,
-          "nonApt": 44,
+          "apt": 57,
+          "nonApt": 49,
           "room": {
             "studio": 21,
-            "two": 34,
-            "three": 43
+            "two": 38,
+            "three": 45
           },
           "price": {
-            "under3": 23,
-            "under6": 19,
+            "under3": 24,
+            "under6": 23,
             "over6": 2
           },
           "direct": 7,
           "cancelled": 2
         },
         {
-          "apt": 35,
-          "nonApt": 44,
+          "apt": 37,
+          "nonApt": 52,
           "room": {
-            "studio": 25,
-            "two": 25,
-            "three": 29
+            "studio": 27,
+            "two": 30,
+            "three": 31
           },
           "price": {
-            "under3": 23,
-            "under6": 21,
-            "over6": 0
+            "under3": 27,
+            "under6": 24,
+            "over6": 1
           },
           "direct": 10,
           "cancelled": 0
         },
         {
-          "apt": 28,
-          "nonApt": 22,
+          "apt": 31,
+          "nonApt": 27,
           "room": {
-            "studio": 10,
-            "two": 15,
-            "three": 24
+            "studio": 12,
+            "two": 19,
+            "three": 26
           },
           "price": {
-            "under3": 11,
-            "under6": 11,
+            "under3": 13,
+            "under6": 14,
             "over6": 0
           },
           "direct": 3,
           "cancelled": 1
         },
         {
-          "apt": 8,
-          "nonApt": 14,
+          "apt": 14,
+          "nonApt": 21,
           "room": {
-            "studio": 10,
-            "two": 5,
-            "three": 7
+            "studio": 12,
+            "two": 9,
+            "three": 14
           },
           "price": {
-            "under3": 11,
+            "under3": 16,
+            "under6": 5,
+            "over6": 0
+          },
+          "direct": 5,
+          "cancelled": 0
+        },
+        {
+          "apt": 6,
+          "nonApt": 8,
+          "room": {
+            "studio": 4,
+            "two": 6,
+            "three": 4
+          },
+          "price": {
+            "under3": 5,
             "under6": 3,
             "over6": 0
           },
-          "direct": 4,
+          "direct": 3,
           "cancelled": 0
         }
       ]
@@ -18527,40 +18527,40 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 158,
-          "nonApt": 117,
+          "nonApt": 116,
           "nonAptBy": [
-            97,
+            96,
             6,
             14
           ],
           "room": {
             "studio": 50,
             "two": 95,
-            "three": 124
+            "three": 123
           },
           "price": {
             "under3": 56,
             "under6": 40,
-            "over6": 21
+            "over6": 20
           },
           "direct": 13,
-          "cancelled": 9
+          "cancelled": 10
         },
         {
-          "apt": 136,
-          "nonApt": 78,
+          "apt": 141,
+          "nonApt": 79,
           "nonAptBy": [
             55,
             7,
-            16
+            17
           ],
           "room": {
-            "studio": 35,
-            "two": 71,
-            "three": 101
+            "studio": 36,
+            "two": 73,
+            "three": 104
           },
           "price": {
-            "under3": 36,
+            "under3": 37,
             "under6": 30,
             "over6": 12
           },
@@ -18569,22 +18569,6 @@ window.__DASHBOARD_DATA__ = {
         }
       ],
       "week": [
-        {
-          "apt": 14,
-          "nonApt": 16,
-          "room": {
-            "studio": 4,
-            "two": 12,
-            "three": 13
-          },
-          "price": {
-            "under3": 6,
-            "under6": 6,
-            "over6": 4
-          },
-          "direct": 4,
-          "cancelled": 0
-        },
         {
           "apt": 23,
           "nonApt": 17,
@@ -18651,19 +18635,19 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 29,
-          "nonApt": 24,
+          "nonApt": 23,
           "room": {
             "studio": 9,
             "two": 18,
-            "three": 23
+            "three": 22
           },
           "price": {
             "under3": 11,
             "under6": 7,
-            "over6": 6
+            "over6": 5
           },
           "direct": 2,
-          "cancelled": 0
+          "cancelled": 1
         },
         {
           "apt": 36,
@@ -18698,11 +18682,11 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 40,
+          "apt": 41,
           "nonApt": 11,
           "room": {
             "studio": 6,
-            "two": 13,
+            "two": 14,
             "three": 31
           },
           "price": {
@@ -18714,15 +18698,15 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 23,
-          "nonApt": 16,
+          "apt": 27,
+          "nonApt": 17,
           "room": {
-            "studio": 8,
-            "two": 18,
-            "three": 13
+            "studio": 9,
+            "two": 19,
+            "three": 16
           },
           "price": {
-            "under3": 10,
+            "under3": 11,
             "under6": 5,
             "over6": 1
           },
@@ -18730,35 +18714,51 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 13,
-          "nonApt": 12,
+          "apt": 15,
+          "nonApt": 15,
           "room": {
             "studio": 5,
-            "two": 7,
-            "three": 11
+            "two": 10,
+            "three": 12
           },
           "price": {
-            "under3": 6,
-            "under6": 4,
-            "over6": 2
+            "under3": 7,
+            "under6": 5,
+            "over6": 3
           },
           "direct": 1,
           "cancelled": 0
         },
         {
-          "apt": 5,
-          "nonApt": 5,
+          "apt": 7,
+          "nonApt": 10,
           "room": {
-            "studio": 4,
-            "two": 3,
-            "three": 3
+            "studio": 6,
+            "two": 7,
+            "three": 4
           },
           "price": {
-            "under3": 5,
-            "under6": 0,
+            "under3": 9,
+            "under6": 1,
             "over6": 0
           },
           "direct": 0,
+          "cancelled": 0
+        },
+        {
+          "apt": 3,
+          "nonApt": 6,
+          "room": {
+            "studio": 2,
+            "two": 4,
+            "three": 3
+          },
+          "price": {
+            "under3": 4,
+            "under6": 2,
+            "over6": 0
+          },
+          "direct": 4,
           "cancelled": 0
         }
       ]
@@ -19964,64 +19964,48 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 124,
-          "nonApt": 139,
+          "nonApt": 140,
           "nonAptBy": [
-            79,
-            7,
+            81,
+            6,
             53
           ],
           "room": {
-            "studio": 87,
-            "two": 65,
+            "studio": 88,
+            "two": 66,
             "three": 104
           },
           "price": {
             "under3": 52,
-            "under6": 54,
+            "under6": 55,
             "over6": 33
           },
           "direct": 13,
-          "cancelled": 9
+          "cancelled": 10
         },
         {
-          "apt": 89,
-          "nonApt": 116,
+          "apt": 95,
+          "nonApt": 122,
           "nonAptBy": [
-            62,
-            10,
+            67,
+            11,
             44
           ],
           "room": {
-            "studio": 75,
-            "two": 67,
-            "three": 53
+            "studio": 77,
+            "two": 73,
+            "three": 56
           },
           "price": {
             "under3": 41,
-            "under6": 47,
-            "over6": 28
+            "under6": 50,
+            "over6": 31
           },
-          "direct": 20,
+          "direct": 22,
           "cancelled": 3
         }
       ],
       "week": [
-        {
-          "apt": 11,
-          "nonApt": 25,
-          "room": {
-            "studio": 19,
-            "two": 5,
-            "three": 10
-          },
-          "price": {
-            "under3": 11,
-            "under6": 10,
-            "over6": 4
-          },
-          "direct": 1,
-          "cancelled": 2
-        },
         {
           "apt": 24,
           "nonApt": 46,
@@ -20040,15 +20024,15 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 28,
-          "nonApt": 27,
+          "nonApt": 28,
           "room": {
             "studio": 15,
-            "two": 14,
+            "two": 15,
             "three": 26
           },
           "price": {
             "under3": 10,
-            "under6": 14,
+            "under6": 15,
             "over6": 3
           },
           "direct": 5,
@@ -20072,23 +20056,23 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 27,
-          "nonApt": 35,
+          "nonApt": 36,
           "room": {
-            "studio": 26,
+            "studio": 27,
             "two": 12,
             "three": 22
           },
           "price": {
             "under3": 14,
             "under6": 13,
-            "over6": 8
+            "over6": 9
           },
           "direct": 1,
           "cancelled": 0
         },
         {
           "apt": 25,
-          "nonApt": 19,
+          "nonApt": 18,
           "room": {
             "studio": 11,
             "two": 9,
@@ -20097,34 +20081,34 @@ window.__DASHBOARD_DATA__ = {
           "price": {
             "under3": 6,
             "under6": 9,
-            "over6": 4
+            "over6": 3
           },
           "direct": 3,
-          "cancelled": 3
+          "cancelled": 4
         },
         {
           "apt": 34,
-          "nonApt": 39,
+          "nonApt": 40,
           "room": {
-            "studio": 23,
+            "studio": 24,
             "two": 27,
             "three": 21
           },
           "price": {
             "under3": 13,
             "under6": 17,
-            "over6": 9
+            "over6": 10
           },
           "direct": 5,
           "cancelled": 1
         },
         {
-          "apt": 23,
+          "apt": 24,
           "nonApt": 34,
           "room": {
             "studio": 24,
             "two": 17,
-            "three": 14
+            "three": 15
           },
           "price": {
             "under3": 13,
@@ -20135,67 +20119,83 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 18,
-          "nonApt": 19,
+          "apt": 19,
+          "nonApt": 22,
           "room": {
-            "studio": 11,
-            "two": 15,
+            "studio": 12,
+            "two": 17,
             "three": 9
           },
           "price": {
             "under3": 8,
-            "under6": 5,
-            "over6": 6
+            "under6": 7,
+            "over6": 7
           },
           "direct": 4,
           "cancelled": 2
         },
         {
-          "apt": 12,
-          "nonApt": 19,
+          "apt": 16,
+          "nonApt": 21,
           "room": {
             "studio": 15,
-            "two": 6,
-            "three": 7
+            "two": 10,
+            "three": 9
           },
           "price": {
             "under3": 6,
-            "under6": 9,
-            "over6": 4
+            "under6": 10,
+            "over6": 5
           },
-          "direct": 4,
+          "direct": 6,
           "cancelled": 0
         },
         {
           "apt": 8,
-          "nonApt": 14,
+          "nonApt": 15,
           "room": {
-            "studio": 11,
+            "studio": 12,
             "two": 6,
             "three": 4
           },
           "price": {
             "under3": 8,
-            "under6": 5,
+            "under6": 6,
             "over6": 1
           },
           "direct": 1,
           "cancelled": 0
         },
         {
-          "apt": 3,
-          "nonApt": 5,
+          "apt": 14,
+          "nonApt": 6,
           "room": {
-            "studio": 4,
+            "studio": 15,
             "two": 2,
-            "three": 2
+            "three": 3
           },
           "price": {
             "under3": 3,
-            "under6": 1,
+            "under6": 2,
             "over6": 1
           },
-          "direct": 1,
+          "direct": 12,
+          "cancelled": 0
+        },
+        {
+          "apt": 1,
+          "nonApt": 5,
+          "room": {
+            "studio": 5,
+            "two": 1,
+            "three": 0
+          },
+          "price": {
+            "under3": 4,
+            "under6": 1,
+            "over6": 0
+          },
+          "direct": 2,
           "cancelled": 0
         }
       ]
@@ -21400,7 +21400,7 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 9
         },
         {
-          "apt": 146,
+          "apt": 148,
           "nonApt": 174,
           "nonAptBy": [
             134,
@@ -21410,70 +21410,54 @@ window.__DASHBOARD_DATA__ = {
           "room": {
             "studio": 76,
             "two": 105,
-            "three": 131
+            "three": 133
           },
           "price": {
-            "under3": 79,
+            "under3": 80,
             "under6": 69,
-            "over6": 26
+            "over6": 25
           },
           "direct": 19,
-          "cancelled": 8
+          "cancelled": 9
         },
         {
-          "apt": 127,
-          "nonApt": 117,
+          "apt": 130,
+          "nonApt": 125,
           "nonAptBy": [
-            97,
+            104,
             2,
-            18
+            19
           ],
           "room": {
-            "studio": 59,
-            "two": 79,
-            "three": 104
+            "studio": 63,
+            "two": 83,
+            "three": 107
           },
           "price": {
-            "under3": 65,
-            "under6": 41,
-            "over6": 11
+            "under3": 67,
+            "under6": 46,
+            "over6": 12
           },
-          "direct": 12,
-          "cancelled": 6
+          "direct": 13,
+          "cancelled": 7
         }
       ],
       "week": [
         {
-          "apt": 13,
-          "nonApt": 20,
-          "room": {
-            "studio": 7,
-            "two": 13,
-            "three": 13
-          },
-          "price": {
-            "under3": 11,
-            "under6": 7,
-            "over6": 2
-          },
-          "direct": 2,
-          "cancelled": 0
-        },
-        {
           "apt": 29,
-          "nonApt": 30,
+          "nonApt": 29,
           "room": {
-            "studio": 16,
+            "studio": 15,
             "two": 20,
             "three": 22
           },
           "price": {
             "under3": 14,
             "under6": 12,
-            "over6": 4
+            "over6": 3
           },
           "direct": 5,
-          "cancelled": 3
+          "cancelled": 4
         },
         {
           "apt": 26,
@@ -21509,14 +21493,14 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 38,
-          "nonApt": 42,
+          "nonApt": 43,
           "room": {
-            "studio": 23,
+            "studio": 24,
             "two": 24,
             "three": 33
           },
           "price": {
-            "under3": 17,
+            "under3": 18,
             "under6": 20,
             "over6": 5
           },
@@ -21524,12 +21508,12 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 49,
+          "apt": 51,
           "nonApt": 34,
           "room": {
             "studio": 17,
             "two": 22,
-            "three": 40
+            "three": 42
           },
           "price": {
             "under3": 19,
@@ -21572,64 +21556,80 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 25,
-          "nonApt": 23,
+          "apt": 27,
+          "nonApt": 25,
           "room": {
-            "studio": 9,
-            "two": 16,
-            "three": 22
+            "studio": 10,
+            "two": 17,
+            "three": 24
           },
           "price": {
             "under3": 10,
-            "under6": 12,
-            "over6": 1
-          },
-          "direct": 3,
-          "cancelled": 0
-        },
-        {
-          "apt": 25,
-          "nonApt": 23,
-          "room": {
-            "studio": 7,
-            "two": 20,
-            "three": 21
-          },
-          "price": {
-            "under3": 14,
-            "under6": 7,
+            "under6": 13,
             "over6": 2
           },
           "direct": 3,
+          "cancelled": 1
+        },
+        {
+          "apt": 26,
+          "nonApt": 27,
+          "room": {
+            "studio": 9,
+            "two": 22,
+            "three": 22
+          },
+          "price": {
+            "under3": 16,
+            "under6": 9,
+            "over6": 2
+          },
+          "direct": 4,
           "cancelled": 2
         },
         {
-          "apt": 11,
-          "nonApt": 14,
+          "apt": 17,
+          "nonApt": 17,
           "room": {
-            "studio": 10,
-            "two": 9,
-            "three": 6
+            "studio": 11,
+            "two": 13,
+            "three": 10
           },
           "price": {
             "under3": 12,
-            "under6": 2,
+            "under6": 5,
             "over6": 0
           },
           "direct": 3,
           "cancelled": 0
         },
         {
-          "apt": 7,
-          "nonApt": 5,
+          "apt": 16,
+          "nonApt": 7,
           "room": {
-            "studio": 3,
-            "two": 3,
-            "three": 6
+            "studio": 4,
+            "two": 8,
+            "three": 11
           },
           "price": {
-            "under3": 3,
+            "under3": 5,
             "under6": 2,
+            "over6": 0
+          },
+          "direct": 2,
+          "cancelled": 0
+        },
+        {
+          "apt": 5,
+          "nonApt": 5,
+          "room": {
+            "studio": 2,
+            "two": 4,
+            "three": 4
+          },
+          "price": {
+            "under3": 5,
+            "under6": 0,
             "over6": 0
           },
           "direct": 2,
@@ -22838,19 +22838,19 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 271,
-          "nonApt": 322,
+          "nonApt": 323,
           "nonAptBy": [
-            244,
+            245,
             12,
             66
           ],
           "room": {
-            "studio": 222,
+            "studio": 223,
             "two": 200,
             "three": 159
           },
           "price": {
-            "under3": 235,
+            "under3": 236,
             "under6": 69,
             "over6": 18
           },
@@ -22858,44 +22858,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 33
         },
         {
-          "apt": 258,
-          "nonApt": 248,
+          "apt": 275,
+          "nonApt": 270,
           "nonAptBy": [
-            160,
-            21,
-            67
+            179,
+            23,
+            68
           ],
           "room": {
-            "studio": 179,
-            "two": 164,
-            "three": 142
+            "studio": 189,
+            "two": 180,
+            "three": 153
           },
           "price": {
-            "under3": 186,
-            "under6": 41,
-            "over6": 21
+            "under3": 203,
+            "under6": 44,
+            "over6": 23
           },
-          "direct": 53,
-          "cancelled": 13
+          "direct": 65,
+          "cancelled": 14
         }
       ],
       "week": [
-        {
-          "apt": 45,
-          "nonApt": 35,
-          "room": {
-            "studio": 23,
-            "two": 35,
-            "three": 21
-          },
-          "price": {
-            "under3": 25,
-            "under6": 9,
-            "over6": 1
-          },
-          "direct": 5,
-          "cancelled": 3
-        },
         {
           "apt": 43,
           "nonApt": 71,
@@ -22962,14 +22946,14 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 68,
-          "nonApt": 67,
+          "nonApt": 68,
           "room": {
-            "studio": 42,
+            "studio": 43,
             "two": 48,
             "three": 43
           },
           "price": {
-            "under3": 45,
+            "under3": 46,
             "under6": 17,
             "over6": 5
           },
@@ -22977,11 +22961,11 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 8
         },
         {
-          "apt": 77,
+          "apt": 76,
           "nonApt": 64,
           "room": {
             "studio": 45,
-            "two": 48,
+            "two": 47,
             "three": 44
           },
           "price": {
@@ -22993,11 +22977,11 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 76,
+          "apt": 77,
           "nonApt": 63,
           "room": {
             "studio": 46,
-            "two": 50,
+            "two": 51,
             "three": 39
           },
           "price": {
@@ -23006,70 +22990,86 @@ window.__DASHBOARD_DATA__ = {
             "over6": 4
           },
           "direct": 14,
-          "cancelled": 4
+          "cancelled": 5
         },
         {
-          "apt": 52,
-          "nonApt": 65,
+          "apt": 57,
+          "nonApt": 72,
           "room": {
-            "studio": 51,
-            "two": 29,
-            "three": 28
+            "studio": 53,
+            "two": 33,
+            "three": 32
+          },
+          "price": {
+            "under3": 52,
+            "under6": 9,
+            "over6": 11
+          },
+          "direct": 16,
+          "cancelled": 2
+        },
+        {
+          "apt": 56,
+          "nonApt": 59,
+          "room": {
+            "studio": 37,
+            "two": 43,
+            "three": 31
           },
           "price": {
             "under3": 47,
-            "under6": 9,
-            "over6": 9
-          },
-          "direct": 14,
-          "cancelled": 2
-        },
-        {
-          "apt": 45,
-          "nonApt": 46,
-          "room": {
-            "studio": 30,
-            "two": 32,
-            "three": 25
-          },
-          "price": {
-            "under3": 37,
-            "under6": 5,
+            "under6": 8,
             "over6": 4
           },
-          "direct": 9,
+          "direct": 17,
           "cancelled": 2
         },
         {
-          "apt": 30,
-          "nonApt": 36,
+          "apt": 36,
+          "nonApt": 46,
           "room": {
-            "studio": 21,
-            "two": 15,
-            "three": 29
+            "studio": 26,
+            "two": 25,
+            "three": 30
           },
           "price": {
-            "under3": 25,
-            "under6": 9,
+            "under3": 35,
+            "under6": 10,
+            "over6": 1
+          },
+          "direct": 10,
+          "cancelled": 2
+        },
+        {
+          "apt": 19,
+          "nonApt": 50,
+          "room": {
+            "studio": 39,
+            "two": 12,
+            "three": 16
+          },
+          "price": {
+            "under3": 44,
+            "under6": 4,
             "over6": 2
           },
-          "direct": 5,
-          "cancelled": 1
+          "direct": 25,
+          "cancelled": 0
         },
         {
           "apt": 9,
-          "nonApt": 37,
+          "nonApt": 30,
           "room": {
-            "studio": 31,
-            "two": 6,
-            "three": 8
+            "studio": 9,
+            "two": 23,
+            "three": 4
           },
           "price": {
-            "under3": 33,
-            "under6": 3,
-            "over6": 1
+            "under3": 15,
+            "under6": 12,
+            "over6": 3
           },
-          "direct": 22,
+          "direct": 2,
           "cancelled": 0
         }
       ]
@@ -24274,42 +24274,42 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 5
         },
         {
-          "apt": 244,
-          "nonApt": 150,
+          "apt": 243,
+          "nonApt": 152,
           "nonAptBy": [
-            90,
+            92,
             14,
             46
           ],
           "room": {
             "studio": 94,
-            "two": 136,
+            "two": 137,
             "three": 150
           },
           "price": {
-            "under3": 96,
-            "under6": 43,
+            "under3": 97,
+            "under6": 44,
             "over6": 11
           },
           "direct": 17,
           "cancelled": 126
         },
         {
-          "apt": 163,
-          "nonApt": 101,
+          "apt": 167,
+          "nonApt": 105,
           "nonAptBy": [
-            70,
+            73,
             2,
-            29
+            30
           ],
           "room": {
-            "studio": 50,
-            "two": 122,
-            "three": 90
+            "studio": 54,
+            "two": 124,
+            "three": 92
           },
           "price": {
-            "under3": 70,
-            "under6": 31,
+            "under3": 72,
+            "under6": 33,
             "over6": 0
           },
           "direct": 7,
@@ -24318,26 +24318,10 @@ window.__DASHBOARD_DATA__ = {
       ],
       "week": [
         {
-          "apt": 38,
-          "nonApt": 24,
-          "room": {
-            "studio": 11,
-            "two": 23,
-            "three": 26
-          },
-          "price": {
-            "under3": 9,
-            "under6": 12,
-            "over6": 3
-          },
-          "direct": 8,
-          "cancelled": 1
-        },
-        {
-          "apt": 53,
+          "apt": 52,
           "nonApt": 37,
           "room": {
-            "studio": 29,
+            "studio": 28,
             "two": 25,
             "three": 33
           },
@@ -24351,14 +24335,14 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 48,
-          "nonApt": 33,
+          "nonApt": 34,
           "room": {
-            "studio": 21,
+            "studio": 22,
             "two": 34,
             "three": 24
           },
           "price": {
-            "under3": 19,
+            "under3": 20,
             "under6": 12,
             "over6": 2
           },
@@ -24399,15 +24383,15 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 58,
-          "nonApt": 28,
+          "nonApt": 29,
           "room": {
             "studio": 20,
-            "two": 31,
+            "two": 32,
             "three": 33
           },
           "price": {
             "under3": 19,
-            "under6": 8,
+            "under6": 9,
             "over6": 1
           },
           "direct": 2,
@@ -24430,10 +24414,10 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 46,
+          "apt": 47,
           "nonApt": 22,
           "room": {
-            "studio": 11,
+            "studio": 12,
             "two": 31,
             "three": 25
           },
@@ -24446,67 +24430,83 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 44,
-          "nonApt": 23,
+          "apt": 46,
+          "nonApt": 25,
           "room": {
-            "studio": 13,
-            "two": 30,
-            "three": 24
+            "studio": 14,
+            "two": 31,
+            "three": 26
           },
           "price": {
-            "under3": 15,
-            "under6": 8,
+            "under3": 16,
+            "under6": 9,
             "over6": 0
           },
           "direct": 2,
           "cancelled": 0
         },
         {
-          "apt": 30,
-          "nonApt": 22,
+          "apt": 31,
+          "nonApt": 24,
           "room": {
-            "studio": 11,
-            "two": 23,
+            "studio": 13,
+            "two": 24,
             "three": 18
           },
           "price": {
-            "under3": 15,
-            "under6": 7,
+            "under3": 16,
+            "under6": 8,
             "over6": 0
           },
           "direct": 1,
           "cancelled": 0
         },
         {
-          "apt": 26,
-          "nonApt": 15,
+          "apt": 29,
+          "nonApt": 17,
           "room": {
             "studio": 11,
-            "two": 14,
-            "three": 15
+            "two": 17,
+            "three": 17
           },
           "price": {
             "under3": 12,
-            "under6": 3,
+            "under6": 5,
             "over6": 0
           },
           "direct": 5,
           "cancelled": 0
         },
         {
-          "apt": 1,
-          "nonApt": 3,
+          "apt": 5,
+          "nonApt": 8,
           "room": {
-            "studio": 0,
-            "two": 3,
-            "three": 1
+            "studio": 4,
+            "two": 7,
+            "three": 2
           },
           "price": {
-            "under3": 2,
-            "under6": 1,
+            "under3": 5,
+            "under6": 3,
             "over6": 0
           },
           "direct": 2,
+          "cancelled": 0
+        },
+        {
+          "apt": 2,
+          "nonApt": 2,
+          "room": {
+            "studio": 1,
+            "two": 2,
+            "three": 0
+          },
+          "price": {
+            "under3": 1,
+            "under6": 1,
+            "over6": 0
+          },
+          "direct": 1,
           "cancelled": 0
         }
       ]
@@ -25711,42 +25711,42 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 3
         },
         {
-          "apt": 114,
-          "nonApt": 154,
+          "apt": 115,
+          "nonApt": 153,
           "nonAptBy": [
-            77,
+            76,
             6,
             71
           ],
           "room": {
-            "studio": 108,
-            "two": 90,
+            "studio": 107,
+            "two": 91,
             "three": 64
           },
           "price": {
-            "under3": 116,
+            "under3": 115,
             "under6": 35,
             "over6": 3
           },
           "direct": 86,
-          "cancelled": 3
+          "cancelled": 4
         },
         {
-          "apt": 83,
-          "nonApt": 83,
+          "apt": 84,
+          "nonApt": 85,
           "nonAptBy": [
-            62,
+            64,
             6,
             15
           ],
           "room": {
-            "studio": 46,
+            "studio": 48,
             "two": 65,
-            "three": 49
+            "three": 50
           },
           "price": {
-            "under3": 50,
-            "under6": 28,
+            "under3": 51,
+            "under6": 29,
             "over6": 5
           },
           "direct": 12,
@@ -25754,22 +25754,6 @@ window.__DASHBOARD_DATA__ = {
         }
       ],
       "week": [
-        {
-          "apt": 12,
-          "nonApt": 15,
-          "room": {
-            "studio": 6,
-            "two": 12,
-            "three": 9
-          },
-          "price": {
-            "under3": 9,
-            "under6": 6,
-            "over6": 0
-          },
-          "direct": 5,
-          "cancelled": 0
-        },
         {
           "apt": 29,
           "nonApt": 26,
@@ -25819,20 +25803,20 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 31,
-          "nonApt": 22,
+          "apt": 32,
+          "nonApt": 21,
           "room": {
-            "studio": 12,
-            "two": 29,
+            "studio": 11,
+            "two": 30,
             "three": 12
           },
           "price": {
-            "under3": 13,
+            "under3": 12,
             "under6": 9,
             "over6": 0
           },
           "direct": 6,
-          "cancelled": 0
+          "cancelled": 1
         },
         {
           "apt": 24,
@@ -25852,14 +25836,14 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 27,
-          "nonApt": 24,
+          "nonApt": 25,
           "room": {
-            "studio": 13,
+            "studio": 14,
             "two": 18,
             "three": 18
           },
           "price": {
-            "under3": 16,
+            "under3": 17,
             "under6": 7,
             "over6": 1
           },
@@ -25899,51 +25883,67 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 17,
-          "nonApt": 10,
+          "apt": 18,
+          "nonApt": 11,
           "room": {
-            "studio": 5,
+            "studio": 6,
             "two": 13,
-            "three": 9
+            "three": 10
           },
           "price": {
             "under3": 4,
-            "under6": 6,
+            "under6": 7,
             "over6": 0
           },
           "direct": 1,
           "cancelled": 2
         },
         {
-          "apt": 9,
-          "nonApt": 16,
+          "apt": 12,
+          "nonApt": 20,
           "room": {
-            "studio": 10,
-            "two": 9,
-            "three": 6
+            "studio": 13,
+            "two": 11,
+            "three": 7
           },
           "price": {
-            "under3": 9,
+            "under3": 12,
             "under6": 7,
-            "over6": 0
+            "over6": 1
           },
           "direct": 4,
+          "cancelled": 1
+        },
+        {
+          "apt": 140,
+          "nonApt": 67,
+          "room": {
+            "studio": 29,
+            "two": 170,
+            "three": 8
+          },
+          "price": {
+            "under3": 28,
+            "under6": 39,
+            "over6": 0
+          },
+          "direct": 26,
           "cancelled": 0
         },
         {
-          "apt": 131,
-          "nonApt": 61,
+          "apt": 0,
+          "nonApt": 1,
           "room": {
-            "studio": 25,
-            "two": 163,
-            "three": 4
+            "studio": 1,
+            "two": 0,
+            "three": 0
           },
           "price": {
-            "under3": 25,
-            "under6": 36,
+            "under3": 1,
+            "under6": 0,
             "over6": 0
           },
-          "direct": 23,
+          "direct": 0,
           "cancelled": 0
         }
       ]
@@ -27169,44 +27169,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 9
         },
         {
-          "apt": 121,
-          "nonApt": 135,
+          "apt": 124,
+          "nonApt": 137,
           "nonAptBy": [
-            45,
+            46,
             12,
-            78
+            79
           ],
           "room": {
-            "studio": 84,
-            "two": 66,
-            "three": 94
+            "studio": 85,
+            "two": 68,
+            "three": 96
           },
           "price": {
-            "under3": 42,
-            "under6": 66,
+            "under3": 43,
+            "under6": 67,
             "over6": 27
           },
           "direct": 26,
-          "cancelled": 7
+          "cancelled": 8
         }
       ],
       "week": [
-        {
-          "apt": 25,
-          "nonApt": 25,
-          "room": {
-            "studio": 21,
-            "two": 9,
-            "three": 18
-          },
-          "price": {
-            "under3": 8,
-            "under6": 12,
-            "over6": 5
-          },
-          "direct": 4,
-          "cancelled": 0
-        },
         {
           "apt": 21,
           "nonApt": 37,
@@ -27288,12 +27272,12 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 3
         },
         {
-          "apt": 49,
+          "apt": 48,
           "nonApt": 35,
           "room": {
             "studio": 27,
             "two": 23,
-            "three": 31
+            "three": 30
           },
           "price": {
             "under3": 14,
@@ -27301,7 +27285,7 @@ window.__DASHBOARD_DATA__ = {
             "over6": 4
           },
           "direct": 6,
-          "cancelled": 5
+          "cancelled": 6
         },
         {
           "apt": 26,
@@ -27320,12 +27304,12 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 24,
+          "apt": 27,
           "nonApt": 28,
           "room": {
             "studio": 15,
             "two": 13,
-            "three": 22
+            "three": 25
           },
           "price": {
             "under3": 11,
@@ -27336,11 +27320,11 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 21,
+          "apt": 22,
           "nonApt": 36,
           "room": {
             "studio": 26,
-            "two": 14,
+            "two": 15,
             "three": 16
           },
           "price": {
@@ -27352,35 +27336,51 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 14,
-          "nonApt": 17,
+          "apt": 19,
+          "nonApt": 21,
           "room": {
-            "studio": 10,
-            "two": 7,
-            "three": 13
+            "studio": 11,
+            "two": 12,
+            "three": 16
           },
           "price": {
-            "under3": 4,
-            "under6": 5,
-            "over6": 8
+            "under3": 5,
+            "under6": 7,
+            "over6": 9
           },
-          "direct": 5,
+          "direct": 4,
           "cancelled": 0
         },
         {
-          "apt": 9,
-          "nonApt": 8,
+          "apt": 14,
+          "nonApt": 9,
           "room": {
-            "studio": 6,
-            "two": 3,
-            "three": 8
+            "studio": 7,
+            "two": 5,
+            "three": 11
           },
           "price": {
             "under3": 4,
-            "under6": 1,
+            "under6": 2,
             "over6": 3
           },
           "direct": 3,
+          "cancelled": 0
+        },
+        {
+          "apt": 2,
+          "nonApt": 7,
+          "room": {
+            "studio": 6,
+            "two": 1,
+            "three": 2
+          },
+          "price": {
+            "under3": 5,
+            "under6": 2,
+            "over6": 0
+          },
+          "direct": 2,
           "cancelled": 0
         }
       ]
@@ -28585,65 +28585,49 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 5
         },
         {
-          "apt": 118,
-          "nonApt": 174,
+          "apt": 119,
+          "nonApt": 175,
           "nonAptBy": [
-            147,
+            148,
             21,
             6
           ],
           "room": {
             "studio": 72,
-            "two": 87,
-            "three": 112
+            "two": 88,
+            "three": 113
           },
           "price": {
             "under3": 36,
             "under6": 82,
-            "over6": 56
+            "over6": 57
           },
           "direct": 46,
           "cancelled": 10
         },
         {
-          "apt": 66,
-          "nonApt": 129,
+          "apt": 69,
+          "nonApt": 140,
           "nonAptBy": [
-            111,
-            14,
-            4
+            117,
+            18,
+            5
           ],
           "room": {
-            "studio": 58,
-            "two": 69,
-            "three": 54
+            "studio": 62,
+            "two": 72,
+            "three": 57
           },
           "price": {
-            "under3": 17,
-            "under6": 63,
-            "over6": 49
+            "under3": 18,
+            "under6": 65,
+            "over6": 57
           },
-          "direct": 49,
+          "direct": 55,
           "cancelled": 3
         }
       ],
       "week": [
-        {
-          "apt": 15,
-          "nonApt": 23,
-          "room": {
-            "studio": 9,
-            "two": 17,
-            "three": 11
-          },
-          "price": {
-            "under3": 6,
-            "under6": 9,
-            "over6": 8
-          },
-          "direct": 9,
-          "cancelled": 0
-        },
         {
           "apt": 23,
           "nonApt": 50,
@@ -28694,27 +28678,27 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 29,
-          "nonApt": 32,
+          "nonApt": 33,
           "room": {
             "studio": 10,
-            "two": 21,
+            "two": 22,
             "three": 23
           },
           "price": {
             "under3": 5,
             "under6": 13,
-            "over6": 14
+            "over6": 15
           },
           "direct": 7,
           "cancelled": 2
         },
         {
-          "apt": 33,
+          "apt": 34,
           "nonApt": 30,
           "room": {
             "studio": 9,
             "two": 19,
-            "three": 34
+            "three": 35
           },
           "price": {
             "under3": 6,
@@ -28757,65 +28741,81 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 11,
-          "nonApt": 60,
+          "apt": 13,
+          "nonApt": 69,
           "room": {
-            "studio": 33,
-            "two": 24,
-            "three": 11
+            "studio": 36,
+            "two": 26,
+            "three": 13
           },
           "price": {
             "under3": 7,
-            "under6": 34,
-            "over6": 19
+            "under6": 35,
+            "over6": 27
           },
-          "direct": 32,
+          "direct": 38,
           "cancelled": 0
         },
         {
-          "apt": 9,
-          "nonApt": 9,
+          "apt": 10,
+          "nonApt": 11,
           "room": {
-            "studio": 4,
-            "two": 4,
-            "three": 7
+            "studio": 5,
+            "two": 5,
+            "three": 8
           },
           "price": {
-            "under3": 3,
-            "under6": 2,
+            "under3": 4,
+            "under6": 3,
             "over6": 4
           },
           "direct": 3,
           "cancelled": 0
         },
         {
-          "apt": 3,
-          "nonApt": 12,
+          "apt": 7,
+          "nonApt": 14,
           "room": {
             "studio": 1,
-            "two": 9,
-            "three": 5
+            "two": 10,
+            "three": 10
           },
           "price": {
             "under3": 1,
-            "under6": 6,
+            "under6": 8,
             "over6": 5
           },
           "direct": 1,
           "cancelled": 0
         },
         {
-          "apt": 3,
-          "nonApt": 4,
+          "apt": 6,
+          "nonApt": 7,
           "room": {
-            "studio": 5,
-            "two": 1,
-            "three": 1
+            "studio": 7,
+            "two": 2,
+            "three": 4
           },
           "price": {
             "under3": 2,
-            "under6": 2,
-            "over6": 0
+            "under6": 4,
+            "over6": 1
+          },
+          "direct": 1,
+          "cancelled": 0
+        },
+        {
+          "apt": 1,
+          "nonApt": 6,
+          "room": {
+            "studio": 3,
+            "two": 2,
+            "three": 2
+          },
+          "price": {
+            "under3": 4,
+            "under6": 0,
+            "over6": 2
           },
           "direct": 1,
           "cancelled": 0
@@ -30023,19 +30023,19 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 159,
-          "nonApt": 213,
+          "nonApt": 214,
           "nonAptBy": [
-            176,
+            177,
             20,
             17
           ],
           "room": {
             "studio": 86,
-            "two": 146,
+            "two": 147,
             "three": 120
           },
           "price": {
-            "under3": 80,
+            "under3": 81,
             "under6": 107,
             "over6": 26
           },
@@ -30043,44 +30043,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 19
         },
         {
-          "apt": 101,
-          "nonApt": 157,
+          "apt": 106,
+          "nonApt": 165,
           "nonAptBy": [
-            131,
-            14,
-            12
+            137,
+            15,
+            13
           ],
           "room": {
-            "studio": 70,
-            "two": 88,
-            "three": 86
+            "studio": 73,
+            "two": 93,
+            "three": 90
           },
           "price": {
-            "under3": 62,
-            "under6": 68,
-            "over6": 27
+            "under3": 66,
+            "under6": 71,
+            "over6": 28
           },
           "direct": 28,
           "cancelled": 8
         }
       ],
       "week": [
-        {
-          "apt": 10,
-          "nonApt": 19,
-          "room": {
-            "studio": 8,
-            "two": 12,
-            "three": 7
-          },
-          "price": {
-            "under3": 12,
-            "under6": 5,
-            "over6": 2
-          },
-          "direct": 4,
-          "cancelled": 2
-        },
         {
           "apt": 35,
           "nonApt": 33,
@@ -30099,14 +30083,14 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 29,
-          "nonApt": 39,
+          "nonApt": 40,
           "room": {
             "studio": 14,
-            "two": 28,
+            "two": 29,
             "three": 21
           },
           "price": {
-            "under3": 11,
+            "under3": 12,
             "under6": 23,
             "over6": 5
           },
@@ -30194,68 +30178,84 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 1
         },
         {
-          "apt": 19,
-          "nonApt": 24,
+          "apt": 21,
+          "nonApt": 28,
           "room": {
-            "studio": 11,
-            "two": 14,
-            "three": 15
+            "studio": 14,
+            "two": 15,
+            "three": 16
           },
           "price": {
-            "under3": 9,
-            "under6": 12,
-            "over6": 3
+            "under3": 11,
+            "under6": 13,
+            "over6": 4
           },
           "direct": 3,
           "cancelled": 1
         },
         {
-          "apt": 17,
-          "nonApt": 24,
+          "apt": 20,
+          "nonApt": 27,
           "room": {
             "studio": 10,
-            "two": 15,
-            "three": 15
+            "two": 18,
+            "three": 18
           },
           "price": {
-            "under3": 8,
-            "under6": 13,
+            "under3": 10,
+            "under6": 14,
             "over6": 3
           },
           "direct": 3,
           "cancelled": 2
         },
         {
-          "apt": 20,
-          "nonApt": 30,
+          "apt": 23,
+          "nonApt": 33,
           "room": {
             "studio": 17,
-            "two": 18,
-            "three": 13
+            "two": 22,
+            "three": 15
           },
           "price": {
             "under3": 6,
-            "under6": 21,
+            "under6": 24,
             "over6": 3
           },
           "direct": 17,
           "cancelled": 1
         },
         {
-          "apt": 7,
-          "nonApt": 12,
+          "apt": 13,
+          "nonApt": 20,
           "room": {
-            "studio": 7,
-            "two": 6,
-            "three": 4
+            "studio": 12,
+            "two": 12,
+            "three": 7
           },
           "price": {
-            "under3": 6,
-            "under6": 4,
+            "under3": 12,
+            "under6": 6,
             "over6": 2
           },
           "direct": 3,
-          "cancelled": 2
+          "cancelled": 3
+        },
+        {
+          "apt": 6,
+          "nonApt": 4,
+          "room": {
+            "studio": 5,
+            "two": 3,
+            "three": 2
+          },
+          "price": {
+            "under3": 2,
+            "under6": 2,
+            "over6": 0
+          },
+          "direct": 0,
+          "cancelled": 0
         }
       ]
     },
@@ -31480,44 +31480,28 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 94,
-          "nonApt": 89,
+          "apt": 100,
+          "nonApt": 92,
           "nonAptBy": [
-            44,
-            6,
-            39
+            45,
+            7,
+            40
           ],
           "room": {
-            "studio": 64,
-            "two": 39,
-            "three": 74
+            "studio": 65,
+            "two": 42,
+            "three": 78
           },
           "price": {
-            "under3": 23,
-            "under6": 36,
-            "over6": 30
+            "under3": 24,
+            "under6": 37,
+            "over6": 31
           },
-          "direct": 12,
-          "cancelled": 5
+          "direct": 13,
+          "cancelled": 6
         }
       ],
       "week": [
-        {
-          "apt": 16,
-          "nonApt": 15,
-          "room": {
-            "studio": 10,
-            "two": 4,
-            "three": 16
-          },
-          "price": {
-            "under3": 3,
-            "under6": 6,
-            "over6": 6
-          },
-          "direct": 2,
-          "cancelled": 2
-        },
         {
           "apt": 25,
           "nonApt": 15,
@@ -31599,12 +31583,12 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 33,
+          "apt": 34,
           "nonApt": 30,
           "room": {
             "studio": 30,
             "two": 11,
-            "three": 22
+            "three": 23
           },
           "price": {
             "under3": 8,
@@ -31631,67 +31615,83 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 0
         },
         {
-          "apt": 16,
-          "nonApt": 23,
+          "apt": 21,
+          "nonApt": 24,
           "room": {
-            "studio": 13,
-            "two": 8,
-            "three": 15
+            "studio": 12,
+            "two": 10,
+            "three": 19
           },
           "price": {
             "under3": 6,
             "under6": 6,
-            "over6": 11
+            "over6": 12
           },
-          "direct": 4,
+          "direct": 5,
           "cancelled": 1
         },
         {
-          "apt": 12,
-          "nonApt": 15,
+          "apt": 11,
+          "nonApt": 17,
           "room": {
-            "studio": 9,
+            "studio": 11,
             "two": 8,
-            "three": 9
+            "three": 8
           },
           "price": {
-            "under3": 7,
-            "under6": 5,
+            "under3": 8,
+            "under6": 6,
             "over6": 3
           },
           "direct": 2,
-          "cancelled": 0
+          "cancelled": 1
         },
         {
-          "apt": 6,
-          "nonApt": 7,
+          "apt": 7,
+          "nonApt": 10,
           "room": {
             "studio": 4,
-            "two": 6,
-            "three": 3
+            "two": 9,
+            "three": 4
           },
           "price": {
             "under3": 1,
-            "under6": 5,
-            "over6": 1
+            "under6": 7,
+            "over6": 2
           },
           "direct": 3,
           "cancelled": 0
         },
         {
-          "apt": 1,
-          "nonApt": 4,
+          "apt": 3,
+          "nonApt": 6,
           "room": {
-            "studio": 2,
-            "two": 2,
+            "studio": 5,
+            "two": 3,
             "three": 1
           },
           "price": {
             "under3": 2,
-            "under6": 1,
+            "under6": 3,
             "over6": 1
           },
-          "direct": 0,
+          "direct": 1,
+          "cancelled": 0
+        },
+        {
+          "apt": 201,
+          "nonApt": 1,
+          "room": {
+            "studio": 0,
+            "two": 2,
+            "three": 200
+          },
+          "price": {
+            "under3": 0,
+            "under6": 1,
+            "over6": 0
+          },
+          "direct": 200,
           "cancelled": 0
         }
       ]
@@ -32899,9 +32899,9 @@ window.__DASHBOARD_DATA__ = {
           "apt": 165,
           "nonApt": 204,
           "nonAptBy": [
-            76,
+            75,
             2,
-            126
+            127
           ],
           "room": {
             "studio": 123,
@@ -32914,53 +32914,37 @@ window.__DASHBOARD_DATA__ = {
             "over6": 97
           },
           "direct": 83,
-          "cancelled": 11
+          "cancelled": 13
         },
         {
-          "apt": 141,
-          "nonApt": 102,
+          "apt": 154,
+          "nonApt": 106,
           "nonAptBy": [
-            52,
+            54,
             5,
-            45
+            47
           ],
           "room": {
-            "studio": 105,
-            "two": 43,
-            "three": 90
+            "studio": 110,
+            "two": 46,
+            "three": 99
           },
           "price": {
             "under3": 34,
-            "under6": 43,
-            "over6": 25
+            "under6": 46,
+            "over6": 26
           },
           "direct": 13,
-          "cancelled": 8
+          "cancelled": 10
         }
       ],
       "week": [
         {
-          "apt": 22,
-          "nonApt": 15,
-          "room": {
-            "studio": 13,
-            "two": 7,
-            "three": 16
-          },
-          "price": {
-            "under3": 4,
-            "under6": 5,
-            "over6": 6
-          },
-          "direct": 1,
-          "cancelled": 0
-        },
-        {
-          "apt": 41,
+          "apt": 42,
           "nonApt": 109,
           "room": {
             "studio": 41,
-            "two": 16,
+            "two": 17,
             "three": 92
           },
           "price": {
@@ -32988,8 +32972,8 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 3
         },
         {
-          "apt": 32,
-          "nonApt": 36,
+          "apt": 31,
+          "nonApt": 37,
           "room": {
             "studio": 27,
             "two": 14,
@@ -32998,10 +32982,10 @@ window.__DASHBOARD_DATA__ = {
           "price": {
             "under3": 14,
             "under6": 11,
-            "over6": 11
+            "over6": 12
           },
           "direct": 4,
-          "cancelled": 2
+          "cancelled": 3
         },
         {
           "apt": 38,
@@ -33021,35 +33005,35 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 44,
-          "nonApt": 36,
+          "nonApt": 35,
           "room": {
             "studio": 30,
-            "two": 13,
+            "two": 12,
             "three": 37
           },
           "price": {
             "under3": 12,
             "under6": 17,
-            "over6": 7
+            "over6": 6
           },
           "direct": 4,
-          "cancelled": 4
+          "cancelled": 5
         },
         {
-          "apt": 43,
-          "nonApt": 33,
+          "apt": 42,
+          "nonApt": 35,
           "room": {
-            "studio": 36,
-            "two": 10,
+            "studio": 38,
+            "two": 9,
             "three": 27
           },
           "price": {
             "under3": 9,
-            "under6": 13,
+            "under6": 15,
             "over6": 11
           },
           "direct": 3,
-          "cancelled": 2
+          "cancelled": 3
         },
         {
           "apt": 41,
@@ -33065,71 +33049,87 @@ window.__DASHBOARD_DATA__ = {
             "over6": 7
           },
           "direct": 6,
-          "cancelled": 0
+          "cancelled": 1
         },
         {
-          "apt": 30,
-          "nonApt": 16,
+          "apt": 36,
+          "nonApt": 17,
           "room": {
             "studio": 20,
-            "two": 4,
-            "three": 22
+            "two": 6,
+            "three": 27
           },
           "price": {
             "under3": 9,
             "under6": 2,
-            "over6": 5
+            "over6": 6
           },
           "direct": 1,
           "cancelled": 4
         },
         {
-          "apt": 22,
-          "nonApt": 18,
+          "apt": 30,
+          "nonApt": 19,
           "room": {
-            "studio": 18,
-            "two": 9,
-            "three": 13
+            "studio": 21,
+            "two": 11,
+            "three": 17
           },
           "price": {
             "under3": 4,
-            "under6": 12,
+            "under6": 13,
             "over6": 2
           },
           "direct": 3,
           "cancelled": 1
         },
         {
-          "apt": 12,
-          "nonApt": 9,
+          "apt": 14,
+          "nonApt": 19,
           "room": {
-            "studio": 11,
-            "two": 3,
-            "three": 7
+            "studio": 15,
+            "two": 7,
+            "three": 11
           },
           "price": {
-            "under3": 6,
-            "under6": 2,
-            "over6": 1
+            "under3": 8,
+            "under6": 4,
+            "over6": 7
           },
           "direct": 3,
           "cancelled": 1
         },
         {
-          "apt": 2,
-          "nonApt": 10,
+          "apt": 6,
+          "nonApt": 11,
           "room": {
-            "studio": 8,
+            "studio": 10,
             "two": 3,
-            "three": 1
+            "three": 4
           },
           "price": {
             "under3": 4,
-            "under6": 5,
+            "under6": 6,
             "over6": 1
           },
-          "direct": 1,
+          "direct": 2,
           "cancelled": 0
+        },
+        {
+          "apt": 2,
+          "nonApt": 3,
+          "room": {
+            "studio": 3,
+            "two": 1,
+            "three": 1
+          },
+          "price": {
+            "under3": 2,
+            "under6": 0,
+            "over6": 1
+          },
+          "direct": 0,
+          "cancelled": 1
         }
       ]
     },
@@ -34333,65 +34333,49 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 11
         },
         {
-          "apt": 251,
-          "nonApt": 324,
+          "apt": 245,
+          "nonApt": 321,
           "nonAptBy": [
-            225,
+            222,
             21,
             78
           ],
           "room": {
-            "studio": 171,
-            "two": 187,
-            "three": 196
+            "studio": 170,
+            "two": 186,
+            "three": 189
           },
           "price": {
             "under3": 95,
-            "under6": 144,
-            "over6": 85
+            "under6": 142,
+            "over6": 84
           },
-          "direct": 37,
-          "cancelled": 8
+          "direct": 36,
+          "cancelled": 14
         },
         {
-          "apt": 176,
-          "nonApt": 196,
+          "apt": 194,
+          "nonApt": 209,
           "nonAptBy": [
-            135,
-            8,
-            53
+            143,
+            10,
+            56
           ],
           "room": {
-            "studio": 111,
-            "two": 114,
-            "three": 139
+            "studio": 121,
+            "two": 121,
+            "three": 151
           },
           "price": {
-            "under3": 59,
-            "under6": 82,
-            "over6": 55
+            "under3": 62,
+            "under6": 89,
+            "over6": 58
           },
-          "direct": 17,
-          "cancelled": 3
+          "direct": 18,
+          "cancelled": 8
         }
       ],
       "week": [
-        {
-          "apt": 25,
-          "nonApt": 37,
-          "room": {
-            "studio": 24,
-            "two": 15,
-            "three": 19
-          },
-          "price": {
-            "under3": 7,
-            "under6": 19,
-            "over6": 11
-          },
-          "direct": 3,
-          "cancelled": 1
-        },
         {
           "apt": 36,
           "nonApt": 69,
@@ -34409,60 +34393,60 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 5
         },
         {
-          "apt": 46,
-          "nonApt": 74,
+          "apt": 45,
+          "nonApt": 73,
           "room": {
             "studio": 28,
-            "two": 45,
-            "three": 44
+            "two": 44,
+            "three": 43
           },
           "price": {
             "under3": 14,
-            "under6": 37,
+            "under6": 36,
             "over6": 23
           },
-          "direct": 4,
-          "cancelled": 1
+          "direct": 3,
+          "cancelled": 3
         },
         {
-          "apt": 52,
-          "nonApt": 69,
+          "apt": 49,
+          "nonApt": 68,
           "room": {
             "studio": 41,
             "two": 34,
-            "three": 39
+            "three": 35
           },
           "price": {
             "under3": 20,
             "under6": 29,
-            "over6": 20
+            "over6": 19
           },
           "direct": 8,
-          "cancelled": 2
+          "cancelled": 4
         },
         {
           "apt": 59,
-          "nonApt": 80,
+          "nonApt": 79,
           "room": {
-            "studio": 47,
+            "studio": 46,
             "two": 46,
             "three": 42
           },
           "price": {
             "under3": 26,
-            "under6": 41,
+            "under6": 40,
             "over6": 13
           },
           "direct": 11,
-          "cancelled": 2
+          "cancelled": 3
         },
         {
-          "apt": 77,
+          "apt": 75,
           "nonApt": 61,
           "room": {
             "studio": 33,
             "two": 45,
-            "three": 57
+            "three": 55
           },
           "price": {
             "under3": 19,
@@ -34470,7 +34454,7 @@ window.__DASHBOARD_DATA__ = {
             "over6": 16
           },
           "direct": 10,
-          "cancelled": 2
+          "cancelled": 3
         },
         {
           "apt": 52,
@@ -34486,15 +34470,15 @@ window.__DASHBOARD_DATA__ = {
             "over6": 27
           },
           "direct": 5,
-          "cancelled": 0
+          "cancelled": 2
         },
         {
-          "apt": 54,
+          "apt": 57,
           "nonApt": 51,
           "room": {
-            "studio": 31,
+            "studio": 32,
             "two": 33,
-            "three": 40
+            "three": 42
           },
           "price": {
             "under3": 16,
@@ -34502,70 +34486,86 @@ window.__DASHBOARD_DATA__ = {
             "over6": 10
           },
           "direct": 4,
+          "cancelled": 3
+        },
+        {
+          "apt": 42,
+          "nonApt": 48,
+          "room": {
+            "studio": 28,
+            "two": 33,
+            "three": 27
+          },
+          "price": {
+            "under3": 13,
+            "under6": 24,
+            "over6": 11
+          },
+          "direct": 1,
           "cancelled": 2
         },
         {
-          "apt": 34,
-          "nonApt": 43,
+          "apt": 35,
+          "nonApt": 32,
           "room": {
-            "studio": 24,
-            "two": 29,
-            "three": 23
+            "studio": 20,
+            "two": 20,
+            "three": 26
           },
           "price": {
             "under3": 12,
-            "under6": 21,
-            "over6": 10
+            "under6": 12,
+            "over6": 8
           },
-          "direct": 1,
+          "direct": 4,
           "cancelled": 1
         },
         {
           "apt": 29,
-          "nonApt": 25,
+          "nonApt": 26,
           "room": {
-            "studio": 16,
-            "two": 17,
-            "three": 21
+            "studio": 20,
+            "two": 15,
+            "three": 19
           },
           "price": {
-            "under3": 10,
+            "under3": 7,
+            "under6": 13,
+            "over6": 6
+          },
+          "direct": 3,
+          "cancelled": 0
+        },
+        {
+          "apt": 16,
+          "nonApt": 17,
+          "room": {
+            "studio": 9,
+            "two": 10,
+            "three": 14
+          },
+          "price": {
+            "under3": 7,
             "under6": 9,
-            "over6": 6
-          },
-          "direct": 3,
-          "cancelled": 0
-        },
-        {
-          "apt": 21,
-          "nonApt": 21,
-          "room": {
-            "studio": 15,
-            "two": 11,
-            "three": 15
-          },
-          "price": {
-            "under3": 5,
-            "under6": 10,
-            "over6": 6
-          },
-          "direct": 3,
-          "cancelled": 0
-        },
-        {
-          "apt": 0,
-          "nonApt": 3,
-          "room": {
-            "studio": 2,
-            "two": 1,
-            "three": 0
-          },
-          "price": {
-            "under3": 2,
-            "under6": 1,
-            "over6": 0
+            "over6": 1
           },
           "direct": 1,
+          "cancelled": 0
+        },
+        {
+          "apt": 4,
+          "nonApt": 10,
+          "room": {
+            "studio": 8,
+            "two": 2,
+            "three": 4
+          },
+          "price": {
+            "under3": 6,
+            "under6": 3,
+            "over6": 1
+          },
+          "direct": 3,
           "cancelled": 0
         }
       ]
@@ -35770,7 +35770,7 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 5
         },
         {
-          "apt": 212,
+          "apt": 210,
           "nonApt": 177,
           "nonAptBy": [
             140,
@@ -35778,9 +35778,9 @@ window.__DASHBOARD_DATA__ = {
             25
           ],
           "room": {
-            "studio": 99,
+            "studio": 98,
             "two": 119,
-            "three": 159
+            "three": 158
           },
           "price": {
             "under3": 51,
@@ -35791,49 +35791,33 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 4
         },
         {
-          "apt": 227,
-          "nonApt": 121,
+          "apt": 231,
+          "nonApt": 127,
           "nonAptBy": [
-            83,
-            10,
-            28
+            88,
+            12,
+            27
           ],
           "room": {
-            "studio": 134,
-            "two": 100,
-            "three": 104
+            "studio": 136,
+            "two": 103,
+            "three": 107
           },
           "price": {
-            "under3": 53,
-            "under6": 51,
-            "over6": 17
+            "under3": 54,
+            "under6": 54,
+            "over6": 19
           },
-          "direct": 75,
-          "cancelled": 7
+          "direct": 76,
+          "cancelled": 9
         }
       ],
       "week": [
         {
-          "apt": 25,
-          "nonApt": 15,
-          "room": {
-            "studio": 6,
-            "two": 13,
-            "three": 19
-          },
-          "price": {
-            "under3": 4,
-            "under6": 7,
-            "over6": 4
-          },
-          "direct": 2,
-          "cancelled": 0
-        },
-        {
-          "apt": 61,
+          "apt": 60,
           "nonApt": 35,
           "room": {
-            "studio": 14,
+            "studio": 13,
             "two": 33,
             "three": 47
           },
@@ -35862,12 +35846,12 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 2
         },
         {
-          "apt": 38,
+          "apt": 37,
           "nonApt": 53,
           "room": {
             "studio": 25,
             "two": 30,
-            "three": 29
+            "three": 28
           },
           "price": {
             "under3": 15,
@@ -35911,27 +35895,27 @@ window.__DASHBOARD_DATA__ = {
         },
         {
           "apt": 46,
-          "nonApt": 34,
+          "nonApt": 33,
           "room": {
-            "studio": 24,
+            "studio": 23,
             "two": 24,
             "three": 29
           },
           "price": {
-            "under3": 14,
+            "under3": 13,
             "under6": 16,
             "over6": 4
           },
           "direct": 6,
-          "cancelled": 0
+          "cancelled": 1
         },
         {
-          "apt": 57,
+          "apt": 59,
           "nonApt": 37,
           "room": {
             "studio": 26,
-            "two": 33,
-            "three": 34
+            "two": 34,
+            "three": 35
           },
           "price": {
             "under3": 21,
@@ -35942,59 +35926,75 @@ window.__DASHBOARD_DATA__ = {
           "cancelled": 4
         },
         {
-          "apt": 38,
-          "nonApt": 22,
+          "apt": 39,
+          "nonApt": 24,
           "room": {
-            "studio": 17,
-            "two": 22,
-            "three": 19
+            "studio": 18,
+            "two": 23,
+            "three": 20
           },
           "price": {
-            "under3": 12,
-            "under6": 8,
+            "under3": 13,
+            "under6": 9,
             "over6": 2
           },
           "direct": 4,
-          "cancelled": 2
+          "cancelled": 3
         },
         {
-          "apt": 79,
-          "nonApt": 26,
+          "apt": 80,
+          "nonApt": 30,
           "room": {
-            "studio": 65,
-            "two": 18,
+            "studio": 67,
+            "two": 19,
             "three": 18
           },
           "price": {
-            "under3": 4,
-            "under6": 14,
-            "over6": 8
+            "under3": 5,
+            "under6": 15,
+            "over6": 10
           },
-          "direct": 59,
+          "direct": 60,
           "cancelled": 1
         },
         {
-          "apt": 10,
-          "nonApt": 6,
+          "apt": 13,
+          "nonApt": 9,
           "room": {
             "studio": 6,
-            "two": 3,
-            "three": 7
+            "two": 4,
+            "three": 12
           },
           "price": {
             "under3": 4,
-            "under6": 2,
-            "over6": 0
+            "under6": 4,
+            "over6": 1
           },
-          "direct": 0,
+          "direct": 1,
           "cancelled": 0
         },
         {
-          "apt": 3,
+          "apt": 9,
+          "nonApt": 13,
+          "room": {
+            "studio": 8,
+            "two": 9,
+            "three": 5
+          },
+          "price": {
+            "under3": 8,
+            "under6": 4,
+            "over6": 1
+          },
+          "direct": 3,
+          "cancelled": 1
+        },
+        {
+          "apt": 2,
           "nonApt": 3,
           "room": {
-            "studio": 0,
-            "two": 4,
+            "studio": 2,
+            "two": 1,
             "three": 2
           },
           "price": {
@@ -36002,8 +36002,8 @@ window.__DASHBOARD_DATA__ = {
             "under6": 2,
             "over6": 0
           },
-          "direct": 1,
-          "cancelled": 1
+          "direct": 3,
+          "cancelled": 0
         }
       ]
     }
@@ -36572,22 +36572,22 @@ window.__DASHBOARD_DATA__ = {
             112
           ],
           [
-            18282,
-            8969,
-            9313,
-            8334,
-            68938,
-            25034,
-            128
+            18629,
+            9114,
+            9515,
+            8489,
+            68967,
+            24864,
+            127
           ],
           [
-            15464,
-            7516,
-            7948,
-            7240,
-            68893,
-            26790,
-            124
+            16206,
+            7770,
+            8436,
+            7529,
+            68939,
+            26550,
+            125
           ]
         ],
         "rh": [
@@ -37105,21 +37105,21 @@ window.__DASHBOARD_DATA__ = {
             57
           ],
           [
-            10657,
-            3966,
-            6691,
-            3309,
-            24081,
-            10180,
+            10828,
+            4025,
+            6803,
+            3387,
+            24100,
+            10169,
             55
           ],
           [
-            8375,
-            3135,
-            5240,
-            2832,
-            24061,
-            10316,
+            8804,
+            3255,
+            5549,
+            2954,
+            24076,
+            10173,
             54
           ]
         ],
@@ -37638,22 +37638,22 @@ window.__DASHBOARD_DATA__ = {
             56
           ],
           [
-            11387,
-            1829,
-            9558,
-            1493,
-            15348,
-            2938,
-            56
+            11546,
+            1861,
+            9685,
+            1564,
+            15432,
+            2955,
+            57
           ],
           [
-            8785,
-            1373,
-            7412,
-            1340,
-            15640,
-            3082,
-            56
+            9352,
+            1424,
+            7928,
+            1389,
+            15621,
+            3030,
+            57
           ]
         ],
         "offi": [
@@ -38171,21 +38171,21 @@ window.__DASHBOARD_DATA__ = {
             71
           ],
           [
-            7095,
-            1402,
-            5693,
-            1805,
-            27452,
-            6915,
-            69
+            7194,
+            1420,
+            5774,
+            1845,
+            27510,
+            6901,
+            70
           ],
           [
-            5760,
-            1171,
-            4589,
-            1663,
-            27296,
-            7386,
+            6141,
+            1215,
+            4926,
+            1805,
+            27284,
+            7206,
             68
           ]
         ]
@@ -38707,22 +38707,22 @@ window.__DASHBOARD_DATA__ = {
               127
             ],
             [
-              148,
-              58,
-              90,
-              52,
-              77826,
-              24230,
-              133
+              155,
+              62,
+              93,
+              55,
+              76383,
+              23549,
+              131
             ],
             [
-              131,
-              43,
-              88,
-              43,
-              69193,
-              21524,
-              137
+              139,
+              47,
+              92,
+              47,
+              69240,
+              20958,
+              135
             ]
           ],
           "rh": [
@@ -39240,22 +39240,22 @@ window.__DASHBOARD_DATA__ = {
               70
             ],
             [
-              134,
-              43,
-              91,
-              22,
-              27296,
-              8331,
+              136,
+              44,
+              92,
+              24,
+              26835,
+              8252,
               76
             ],
             [
-              117,
-              28,
-              89,
-              23,
-              23728,
-              8406,
-              68
+              124,
+              31,
+              93,
+              24,
+              23459,
+              8244,
+              69
             ]
           ],
           "sh": [
@@ -39773,22 +39773,22 @@ window.__DASHBOARD_DATA__ = {
               78
             ],
             [
-              162,
-              31,
-              131,
-              23,
-              21596,
-              3578,
-              71
+              166,
+              32,
+              134,
+              25,
+              21452,
+              3669,
+              70
             ],
             [
-              161,
+              178,
               30,
-              131,
-              23,
+              148,
+              25,
               22349,
-              3022,
-              60
+              3093,
+              61
             ]
           ],
           "offi": [
@@ -40306,22 +40306,22 @@ window.__DASHBOARD_DATA__ = {
               88
             ],
             [
-              134,
+              135,
               30,
-              104,
-              20,
+              105,
+              21,
               25675,
-              3518,
-              78
+              3580,
+              79
             ],
             [
-              115,
-              25,
-              90,
-              37,
-              23868,
-              4869,
-              67
+              122,
+              26,
+              96,
+              40,
+              23989,
+              4662,
+              70
             ]
           ]
         },
@@ -40841,22 +40841,22 @@ window.__DASHBOARD_DATA__ = {
               183
             ],
             [
-              274,
-              113,
-              161,
-              105,
-              71126,
-              18056,
-              159
+              286,
+              116,
+              170,
+              109,
+              72304,
+              18041,
+              166
             ],
             [
-              199,
-              91,
-              108,
-              88,
-              64431,
-              16372,
-              156
+              216,
+              98,
+              118,
+              94,
+              64506,
+              15701,
+              157
             ]
           ],
           "rh": [
@@ -41374,22 +41374,22 @@ window.__DASHBOARD_DATA__ = {
               58
             ],
             [
-              123,
+              124,
               52,
-              71,
-              30,
+              72,
+              31,
               25129,
               8979,
               56
             ],
             [
-              130,
-              56,
-              74,
-              39,
-              23782,
-              10726,
-              56
+              140,
+              57,
+              83,
+              40,
+              23891,
+              10219,
+              55
             ]
           ],
           "sh": [
@@ -41907,22 +41907,22 @@ window.__DASHBOARD_DATA__ = {
               62
             ],
             [
-              136,
-              25,
+              138,
+              27,
               111,
-              22,
-              17380,
+              23,
+              17722,
               2744,
               67
             ],
             [
-              100,
-              22,
-              78,
-              29,
-              20353,
-              2743,
-              74
+              106,
+              24,
+              82,
+              30,
+              19824,
+              2695,
+              73
             ]
           ],
           "offi": [
@@ -42440,22 +42440,22 @@ window.__DASHBOARD_DATA__ = {
               87
             ],
             [
-              186,
-              58,
+              187,
+              59,
               128,
-              55,
-              28600,
+              56,
+              28739,
               7599,
               80
             ],
             [
-              162,
+              170,
               60,
-              102,
-              74,
+              110,
+              77,
               25766,
-              9533,
-              80
+              9181,
+              82
             ]
           ]
         },
@@ -42975,21 +42975,21 @@ window.__DASHBOARD_DATA__ = {
               266
             ],
             [
-              464,
-              214,
-              250,
-              200,
-              88904,
-              26922,
-              227
+              476,
+              220,
+              256,
+              205,
+              88337,
+              27119,
+              233
             ],
             [
-              668,
-              168,
-              500,
-              204,
-              86242,
-              24851,
+              712,
+              176,
+              536,
+              214,
+              86376,
+              25546,
               147
             ]
           ],
@@ -43508,22 +43508,22 @@ window.__DASHBOARD_DATA__ = {
               121
             ],
             [
-              428,
-              292,
+              430,
+              294,
               136,
-              149,
-              25950,
+              151,
+              25914,
               9897,
               127
             ],
             [
-              332,
-              235,
-              97,
-              125,
-              27624,
-              10741,
-              114
+              345,
+              242,
+              103,
+              129,
+              27494,
+              10329,
+              113
             ]
           ],
           "sh": [
@@ -44041,22 +44041,22 @@ window.__DASHBOARD_DATA__ = {
               80
             ],
             [
-              274,
-              61,
-              213,
-              48,
-              16598,
-              3176,
+              276,
+              62,
+              214,
+              50,
+              16476,
+              3254,
               79
             ],
             [
-              173,
-              37,
-              136,
-              37,
-              17136,
-              3251,
-              74
+              185,
+              38,
+              147,
+              38,
+              17028,
+              3071,
+              73
             ]
           ],
           "offi": [
@@ -44574,21 +44574,21 @@ window.__DASHBOARD_DATA__ = {
               117
             ],
             [
-              160,
-              67,
-              93,
-              51,
-              35980,
-              10153,
-              105
+              164,
+              69,
+              95,
+              53,
+              36691,
+              10224,
+              106
             ],
             [
-              127,
-              48,
-              79,
-              41,
-              34239,
-              10602,
+              135,
+              52,
+              83,
+              44,
+              34568,
+              11010,
               98
             ]
           ]
@@ -45109,22 +45109,22 @@ window.__DASHBOARD_DATA__ = {
               210
             ],
             [
-              680,
-              338,
-              342,
-              321,
-              82683,
-              29606,
-              203
+              688,
+              339,
+              349,
+              326,
+              82684,
+              29632,
+              202
             ],
             [
-              529,
-              276,
-              253,
-              241,
-              79733,
-              31634,
-              204
+              562,
+              293,
+              269,
+              254,
+              78826,
+              31775,
+              213
             ]
           ],
           "rh": [
@@ -45642,22 +45642,22 @@ window.__DASHBOARD_DATA__ = {
               67
             ],
             [
-              166,
-              93,
-              73,
-              49,
-              23379,
-              11482,
-              45
+              172,
+              95,
+              77,
+              51,
+              23497,
+              11839,
+              44
             ],
             [
-              146,
-              64,
-              82,
-              47,
-              21269,
-              9877,
-              52
+              152,
+              67,
+              85,
+              48,
+              21470,
+              9634,
+              54
             ]
           ],
           "sh": [
@@ -46175,22 +46175,22 @@ window.__DASHBOARD_DATA__ = {
               55
             ],
             [
-              353,
-              85,
-              268,
-              58,
-              15630,
-              3391,
+              356,
+              86,
+              270,
+              60,
+              15565,
+              3385,
               60
             ],
             [
-              268,
-              56,
-              212,
+              277,
+              57,
+              220,
               45,
-              17523,
-              3262,
-              56
+              17461,
+              3231,
+              57
             ]
           ],
           "offi": [
@@ -46708,22 +46708,22 @@ window.__DASHBOARD_DATA__ = {
               61
             ],
             [
-              146,
-              34,
-              112,
-              36,
-              24759,
-              6212,
+              148,
+              35,
+              113,
+              37,
+              24552,
+              6193,
               73
             ],
             [
-              140,
-              33,
-              107,
+              147,
+              34,
+              113,
               53,
-              24007,
-              7459,
-              60
+              24025,
+              7169,
+              61
             ]
           ]
         },
@@ -47243,21 +47243,21 @@ window.__DASHBOARD_DATA__ = {
               119
             ],
             [
-              372,
+              385,
+              195,
+              190,
               184,
-              188,
-              179,
-              80514,
-              33593,
-              130
+              80244,
+              33332,
+              129
             ],
             [
-              307,
+              319,
+              163,
               156,
-              151,
-              152,
-              77797,
-              31895,
+              159,
+              78092,
+              31777,
               152
             ]
           ],
@@ -47776,21 +47776,21 @@ window.__DASHBOARD_DATA__ = {
               53
             ],
             [
-              627,
-              283,
-              344,
-              227,
-              26950,
-              12613,
-              52
+              631,
+              284,
+              347,
+              229,
+              26938,
+              12591,
+              51
             ],
             [
-              519,
-              242,
-              277,
-              180,
-              28796,
-              12309,
+              549,
+              255,
+              294,
+              188,
+              28806,
+              11985,
               49
             ]
           ],
@@ -48309,21 +48309,21 @@ window.__DASHBOARD_DATA__ = {
               58
             ],
             [
-              944,
-              127,
-              817,
-              155,
-              16865,
-              3522,
+              955,
+              128,
+              827,
+              159,
+              16792,
+              3525,
               58
             ],
             [
-              750,
-              117,
-              633,
-              141,
-              18064,
-              3642,
+              792,
+              120,
+              672,
+              144,
+              18195,
+              3601,
               57
             ]
           ],
@@ -48842,22 +48842,22 @@ window.__DASHBOARD_DATA__ = {
               80
             ],
             [
-              211,
+              216,
               28,
-              183,
-              54,
+              188,
+              56,
               31629,
-              6189,
-              70
+              6081,
+              72
             ],
             [
-              180,
-              21,
-              159,
-              47,
-              22529,
-              6008,
-              69
+              192,
+              22,
+              170,
+              56,
+              21733,
+              5873,
+              67
             ]
           ]
         },
@@ -49377,22 +49377,22 @@ window.__DASHBOARD_DATA__ = {
               102
             ],
             [
-              590,
-              284,
-              306,
-              250,
-              56085,
-              18442,
-              113
+              599,
+              285,
+              314,
+              254,
+              56164,
+              18396,
+              112
             ],
             [
-              564,
-              307,
-              257,
-              229,
-              57723,
-              19158,
-              98
+              590,
+              320,
+              270,
+              241,
+              57542,
+              18618,
+              99
             ]
           ],
           "rh": [
@@ -49910,22 +49910,22 @@ window.__DASHBOARD_DATA__ = {
               55
             ],
             [
-              206,
-              103,
-              103,
-              59,
-              23642,
-              11897,
+              210,
+              105,
+              105,
+              60,
+              23791,
+              12012,
               53
             ],
             [
-              189,
-              97,
-              92,
-              49,
-              23525,
-              10533,
-              56
+              199,
+              99,
+              100,
+              53,
+              23494,
+              10173,
+              55
             ]
           ],
           "sh": [
@@ -50443,22 +50443,22 @@ window.__DASHBOARD_DATA__ = {
               54
             ],
             [
-              408,
-              66,
-              342,
-              34,
-              13172,
-              2291,
+              416,
+              67,
+              349,
+              35,
+              13379,
+              2287,
               56
             ],
             [
-              432,
-              64,
-              368,
-              48,
-              15347,
-              2274,
-              53
+              466,
+              67,
+              399,
+              51,
+              15600,
+              2225,
+              54
             ]
           ],
           "offi": [
@@ -50976,21 +50976,21 @@ window.__DASHBOARD_DATA__ = {
               83
             ],
             [
-              410,
-              67,
-              343,
-              80,
-              25974,
-              4981,
+              416,
+              69,
+              347,
+              82,
+              25677,
+              4954,
               76
             ],
             [
-              379,
-              84,
-              295,
-              92,
-              26931,
-              4869,
+              404,
+              85,
+              319,
+              100,
+              26814,
+              4816,
               77
             ]
           ]
@@ -51511,22 +51511,22 @@ window.__DASHBOARD_DATA__ = {
               34
             ],
             [
-              695,
-              150,
-              545,
-              144,
-              45202,
-              9732,
-              52
+              705,
+              152,
+              553,
+              153,
+              44938,
+              9695,
+              51
             ],
             [
-              349,
-              119,
-              230,
-              163,
-              43796,
-              11853,
-              51
+              374,
+              129,
+              245,
+              178,
+              43313,
+              11724,
+              50
             ]
           ],
           "rh": [
@@ -52044,22 +52044,22 @@ window.__DASHBOARD_DATA__ = {
               42
             ],
             [
-              360,
-              115,
-              245,
-              94,
-              24293,
-              9846,
-              48
+              363,
+              116,
+              247,
+              97,
+              24256,
+              9815,
+              49
             ],
             [
-              290,
-              103,
-              187,
-              102,
-              22284,
-              11653,
-              48
+              302,
+              107,
+              195,
+              106,
+              22442,
+              11478,
+              49
             ]
           ],
           "sh": [
@@ -52577,21 +52577,21 @@ window.__DASHBOARD_DATA__ = {
               48
             ],
             [
-              598,
-              114,
-              484,
-              92,
-              13353,
-              3480,
+              608,
+              116,
+              492,
+              98,
+              13416,
+              3477,
               49
             ],
             [
-              470,
-              92,
-              378,
-              93,
-              13140,
-              3044,
+              490,
+              94,
+              396,
+              95,
+              13254,
+              2998,
               48
             ]
           ],
@@ -53119,13 +53119,13 @@ window.__DASHBOARD_DATA__ = {
               61
             ],
             [
-              115,
-              31,
-              84,
-              30,
-              23614,
-              6740,
-              60
+              127,
+              34,
+              93,
+              38,
+              23248,
+              6770,
+              57
             ]
           ]
         },
@@ -53645,21 +53645,21 @@ window.__DASHBOARD_DATA__ = {
               103
             ],
             [
-              568,
-              317,
-              251,
-              278,
-              59977,
-              22753,
+              581,
+              326,
+              255,
+              284,
+              59785,
+              22768,
               117
             ],
             [
-              517,
-              274,
-              243,
-              236,
-              59715,
-              23903,
+              538,
+              277,
+              261,
+              240,
+              59779,
+              23508,
               120
             ]
           ],
@@ -54178,22 +54178,22 @@ window.__DASHBOARD_DATA__ = {
               49
             ],
             [
-              287,
-              127,
-              160,
-              82,
-              21219,
-              7759,
+              300,
+              130,
+              170,
+              88,
+              21425,
+              7712,
               50
             ],
             [
-              259,
-              113,
-              146,
-              85,
-              20972,
-              8343,
-              57
+              271,
+              118,
+              153,
+              90,
+              20900,
+              8610,
+              63
             ]
           ],
           "sh": [
@@ -54711,21 +54711,21 @@ window.__DASHBOARD_DATA__ = {
               54
             ],
             [
-              501,
-              100,
-              401,
-              49,
-              13421,
-              2966,
+              506,
+              101,
+              405,
+              51,
+              13585,
+              2960,
               52
             ],
             [
-              445,
+              480,
+              65,
+              415,
               63,
-              382,
-              59,
-              13803,
-              2524,
+              14040,
+              2488,
               56
             ]
           ],
@@ -55253,13 +55253,13 @@ window.__DASHBOARD_DATA__ = {
               60
             ],
             [
-              60,
+              63,
               12,
-              48,
-              27,
+              51,
+              28,
               22296,
-              10099,
-              70
+              9938,
+              69
             ]
           ]
         },
@@ -55779,22 +55779,22 @@ window.__DASHBOARD_DATA__ = {
               92
             ],
             [
-              217,
+              221,
               116,
-              101,
-              99,
+              105,
+              102,
               50303,
-              14670,
-              101
+              14298,
+              98
             ],
             [
-              182,
-              101,
-              81,
-              83,
-              47553,
-              14104,
-              103
+              190,
+              105,
+              85,
+              85,
+              48060,
+              13781,
+              102
             ]
           ],
           "rh": [
@@ -56312,22 +56312,22 @@ window.__DASHBOARD_DATA__ = {
               45
             ],
             [
-              269,
+              270,
               119,
-              150,
-              68,
+              151,
+              69,
               17076,
-              6872,
+              6850,
               46
             ],
             [
-              210,
-              84,
-              126,
+              214,
+              85,
+              129,
               56,
-              17232,
-              5659,
-              46
+              17124,
+              5605,
+              47
             ]
           ],
           "sh": [
@@ -56845,21 +56845,21 @@ window.__DASHBOARD_DATA__ = {
               45
             ],
             [
-              363,
-              64,
-              299,
-              38,
-              10962,
-              1978,
+              371,
+              66,
+              305,
+              43,
+              11031,
+              1994,
               47
             ],
             [
-              306,
-              53,
-              253,
-              39,
-              11378,
-              1776,
+              327,
+              57,
+              270,
+              40,
+              11336,
+              1741,
               47
             ]
           ],
@@ -57387,13 +57387,13 @@ window.__DASHBOARD_DATA__ = {
               79
             ],
             [
-              44,
+              50,
               8,
-              36,
-              5,
+              42,
+              6,
               19638,
-              3681,
-              84
+              3310,
+              85
             ]
           ]
         },
@@ -57913,22 +57913,22 @@ window.__DASHBOARD_DATA__ = {
               81
             ],
             [
-              449,
-              247,
-              202,
-              216,
-              33923,
-              10910,
+              452,
+              248,
+              204,
+              218,
+              33963,
+              10994,
               81
             ],
             [
-              319,
-              163,
-              156,
-              143,
-              37890,
-              11338,
-              81
+              331,
+              165,
+              166,
+              150,
+              37769,
+              10944,
+              82
             ]
           ],
           "rh": [
@@ -58446,22 +58446,22 @@ window.__DASHBOARD_DATA__ = {
               39
             ],
             [
-              171,
-              50,
-              121,
-              43,
-              15879,
-              6116,
+              179,
+              52,
+              127,
+              46,
+              16009,
+              5934,
               41
             ],
             [
-              156,
-              35,
-              121,
-              69,
-              16019,
-              8061,
-              35
+              164,
+              36,
+              128,
+              71,
+              16268,
+              7890,
+              37
             ]
           ],
           "sh": [
@@ -58979,22 +58979,22 @@ window.__DASHBOARD_DATA__ = {
               44
             ],
             [
-              228,
+              233,
               34,
-              194,
-              24,
+              199,
+              27,
               9279,
-              2268,
+              2251,
               41
             ],
             [
-              148,
-              29,
-              119,
-              24,
-              11259,
-              2432,
-              48
+              164,
+              31,
+              133,
+              26,
+              10726,
+              2279,
+              47
             ]
           ],
           "offi": [
@@ -59512,12 +59512,12 @@ window.__DASHBOARD_DATA__ = {
               71
             ],
             [
-              118,
-              32,
-              86,
-              28,
-              22091,
-              3904,
+              120,
+              33,
+              87,
+              29,
+              21846,
+              3865,
               72
             ],
             [
@@ -60047,21 +60047,21 @@ window.__DASHBOARD_DATA__ = {
               79
             ],
             [
-              1390,
-              736,
-              654,
-              762,
-              36359,
-              10087,
+              1412,
+              743,
+              669,
+              775,
+              36322,
+              10098,
               82
             ],
             [
-              1090,
+              1133,
+              575,
               558,
-              532,
-              548,
-              39081,
-              12381,
+              565,
+              39051,
+              12264,
               80
             ]
           ],
@@ -60580,22 +60580,22 @@ window.__DASHBOARD_DATA__ = {
               43
             ],
             [
-              108,
+              109,
               34,
-              74,
-              29,
+              75,
+              31,
               16976,
-              5628,
+              5597,
               45
             ],
             [
-              88,
-              29,
-              59,
+              96,
               30,
-              14453,
-              6099,
-              38
+              66,
+              33,
+              14671,
+              5906,
+              39
             ]
           ],
           "sh": [
@@ -61113,22 +61113,22 @@ window.__DASHBOARD_DATA__ = {
               47
             ],
             [
-              163,
+              168,
               34,
-              129,
-              22,
+              134,
+              24,
               12391,
-              2273,
+              2224,
               46
             ],
             [
-              148,
+              157,
               19,
-              129,
+              138,
               22,
               13079,
-              2005,
-              45
+              1980,
+              46
             ]
           ],
           "offi": [
@@ -61655,13 +61655,13 @@ window.__DASHBOARD_DATA__ = {
               56
             ],
             [
-              15,
+              18,
               3,
-              12,
-              1,
+              15,
+              2,
               15367,
-              5917,
-              57
+              4933,
+              60
             ]
           ]
         },
@@ -62181,21 +62181,21 @@ window.__DASHBOARD_DATA__ = {
               62
             ],
             [
-              519,
-              271,
-              248,
-              216,
-              54178,
-              17438,
-              85
+              530,
+              279,
+              251,
+              223,
+              53879,
+              17281,
+              86
             ],
             [
-              589,
-              375,
-              214,
-              209,
-              51015,
-              16748,
+              605,
+              382,
+              223,
+              211,
+              50759,
+              17045,
               95
             ]
           ],
@@ -62714,21 +62714,21 @@ window.__DASHBOARD_DATA__ = {
               46
             ],
             [
-              626,
-              247,
-              379,
-              206,
-              19430,
-              9290,
+              636,
+              252,
+              384,
+              212,
+              19422,
+              9281,
               47
             ],
             [
-              475,
-              176,
-              299,
-              144,
-              18565,
-              9335,
+              496,
+              182,
+              314,
+              149,
+              18554,
+              9182,
               44
             ]
           ],
@@ -63247,22 +63247,22 @@ window.__DASHBOARD_DATA__ = {
               49
             ],
             [
-              441,
+              449,
+              71,
+              378,
               70,
-              371,
-              66,
-              15267,
-              2953,
+              15348,
+              2960,
               52
             ],
             [
-              315,
-              48,
-              267,
-              67,
-              13751,
-              2986,
-              52
+              338,
+              50,
+              288,
+              70,
+              13661,
+              2973,
+              53
             ]
           ],
           "offi": [
@@ -63780,21 +63780,21 @@ window.__DASHBOARD_DATA__ = {
               51
             ],
             [
-              226,
+              229,
               50,
-              176,
-              77,
+              179,
+              79,
               22346,
-              3963,
+              4025,
               52
             ],
             [
-              178,
-              35,
-              143,
+              193,
               39,
-              18228,
-              3689,
+              154,
+              47,
+              18801,
+              3693,
               54
             ]
           ]
@@ -64315,21 +64315,21 @@ window.__DASHBOARD_DATA__ = {
               116
             ],
             [
-              519,
-              271,
-              248,
-              223,
-              62776,
-              24000,
-              132
+              530,
+              277,
+              253,
+              227,
+              62686,
+              23780,
+              133
             ],
             [
-              473,
-              240,
-              233,
-              208,
-              62027,
-              21711,
+              493,
+              245,
+              248,
+              212,
+              61938,
+              21743,
               122
             ]
           ],
@@ -64848,21 +64848,21 @@ window.__DASHBOARD_DATA__ = {
               54
             ],
             [
-              304,
+              307,
               116,
-              188,
-              91,
+              191,
+              93,
               17594,
-              7658,
+              7627,
               55
             ],
             [
-              221,
-              77,
-              144,
-              59,
-              21791,
-              6343,
+              235,
+              79,
+              156,
+              61,
+              21752,
+              6259,
               55
             ]
           ],
@@ -65381,21 +65381,21 @@ window.__DASHBOARD_DATA__ = {
               59
             ],
             [
-              407,
-              55,
-              352,
-              41,
-              13689,
-              2442,
+              412,
+              56,
+              356,
+              43,
+              13498,
+              2434,
               60
             ],
             [
-              341,
+              370,
+              36,
+              334,
               34,
-              307,
-              30,
-              16394,
-              1836,
+              15983,
+              1934,
               62
             ]
           ],
@@ -65914,22 +65914,22 @@ window.__DASHBOARD_DATA__ = {
               79
             ],
             [
-              102,
-              14,
-              88,
-              29,
-              24879,
-              5368,
-              75
+              107,
+              15,
+              92,
+              31,
+              24973,
+              5207,
+              74
             ],
             [
-              90,
+              102,
               6,
-              84,
-              18,
+              96,
+              19,
               19733,
-              4467,
-              85
+              4248,
+              87
             ]
           ]
         },
@@ -66449,22 +66449,22 @@ window.__DASHBOARD_DATA__ = {
               133
             ],
             [
-              1186,
-              460,
-              726,
-              388,
-              77885,
-              20337,
+              1205,
+              467,
+              738,
+              396,
+              77471,
+              20366,
               114
             ],
             [
-              772,
-              327,
-              445,
-              283,
-              73682,
-              24082,
-              127
+              800,
+              333,
+              467,
+              291,
+              73382,
+              23877,
+              129
             ]
           ],
           "rh": [
@@ -66982,22 +66982,22 @@ window.__DASHBOARD_DATA__ = {
               63
             ],
             [
-              616,
-              277,
-              339,
-              206,
-              23519,
-              9181,
+              624,
+              280,
+              344,
+              208,
+              23530,
+              9264,
               61
             ],
             [
-              490,
-              210,
-              280,
-              153,
-              23068,
-              8212,
-              61
+              518,
+              218,
+              300,
+              160,
+              23004,
+              8028,
+              63
             ]
           ],
           "sh": [
@@ -67515,21 +67515,21 @@ window.__DASHBOARD_DATA__ = {
               76
             ],
             [
-              453,
-              62,
-              391,
-              62,
-              17569,
-              2970,
+              464,
+              64,
+              400,
+              67,
+              17535,
+              3091,
               74
             ],
             [
-              380,
-              62,
-              318,
+              405,
+              65,
+              340,
               70,
-              17801,
-              3151,
+              17850,
+              3146,
               74
             ]
           ],
@@ -68048,22 +68048,22 @@ window.__DASHBOARD_DATA__ = {
               73
             ],
             [
-              412,
-              46,
-              366,
-              125,
-              24925,
-              4974,
+              419,
+              47,
+              372,
+              128,
+              25672,
+              4951,
               70
             ],
             [
-              379,
+              404,
               46,
-              333,
-              108,
+              358,
+              113,
               24042,
-              4769,
-              74
+              4707,
+              75
             ]
           ]
         },
@@ -68583,21 +68583,21 @@ window.__DASHBOARD_DATA__ = {
               100
             ],
             [
-              849,
-              495,
-              354,
-              456,
-              63045,
-              32444,
-              107
+              861,
+              501,
+              360,
+              463,
+              63194,
+              32045,
+              106
             ],
             [
-              750,
-              448,
-              302,
-              353,
-              67070,
-              32310,
+              781,
+              461,
+              320,
+              367,
+              67385,
+              31870,
               113
             ]
           ],
@@ -69116,22 +69116,22 @@ window.__DASHBOARD_DATA__ = {
               47
             ],
             [
-              488,
-              204,
-              284,
-              135,
-              19928,
-              9125,
+              497,
+              206,
+              291,
+              138,
+              19942,
+              9079,
               50
             ],
             [
-              383,
-              176,
-              207,
-              121,
-              19927,
-              9806,
-              48
+              405,
+              183,
+              222,
+              127,
+              19785,
+              9638,
+              49
             ]
           ],
           "sh": [
@@ -69649,21 +69649,21 @@ window.__DASHBOARD_DATA__ = {
               53
             ],
             [
-              283,
-              55,
-              228,
-              58,
-              13720,
-              2437,
+              289,
+              59,
+              230,
+              62,
+              13501,
+              2434,
               54
             ],
             [
-              175,
-              42,
-              133,
-              23,
-              15274,
-              3720,
+              183,
+              44,
+              139,
+              25,
+              15080,
+              3653,
               47
             ]
           ],
@@ -70182,22 +70182,22 @@ window.__DASHBOARD_DATA__ = {
               125
             ],
             [
-              134,
-              44,
-              90,
-              50,
-              47243,
-              21148,
-              120
+              137,
+              45,
+              92,
+              51,
+              46805,
+              20830,
+              123
             ],
             [
-              119,
-              39,
-              80,
-              43,
-              67003,
-              21385,
-              112
+              124,
+              40,
+              84,
+              44,
+              68678,
+              20462,
+              111
             ]
           ]
         },
@@ -70717,22 +70717,22 @@ window.__DASHBOARD_DATA__ = {
               89
             ],
             [
-              1125,
-              680,
-              445,
-              565,
-              50976,
-              16361,
-              85
+              1172,
+              689,
+              483,
+              572,
+              50895,
+              15935,
+              81
             ],
             [
-              1173,
-              517,
-              656,
-              704,
-              48859,
-              15133,
-              57
+              1214,
+              535,
+              679,
+              717,
+              48953,
+              15207,
+              58
             ]
           ],
           "rh": [
@@ -71250,21 +71250,21 @@ window.__DASHBOARD_DATA__ = {
               46
             ],
             [
-              805,
-              228,
-              577,
-              208,
-              18719,
-              9876,
+              817,
+              233,
+              584,
+              212,
+              18737,
+              9866,
               46
             ],
             [
-              572,
-              156,
-              416,
-              154,
-              18190,
-              9779,
+              593,
+              161,
+              432,
+              160,
+              18175,
+              9839,
               48
             ]
           ],
@@ -71783,22 +71783,22 @@ window.__DASHBOARD_DATA__ = {
               52
             ],
             [
-              388,
-              63,
-              325,
-              43,
-              14315,
-              2246,
+              391,
+              64,
+              327,
+              44,
+              14232,
+              2237,
               50
             ],
             [
-              237,
+              249,
               35,
-              202,
+              214,
               30,
               13377,
-              2203,
-              55
+              2215,
+              56
             ]
           ],
           "offi": [
@@ -72316,21 +72316,21 @@ window.__DASHBOARD_DATA__ = {
               59
             ],
             [
-              1126,
+              1136,
               193,
-              933,
-              317,
+              943,
+              321,
               22168,
-              6406,
+              6423,
               56
             ],
             [
-              878,
-              141,
-              737,
-              302,
-              23086,
-              6472,
+              934,
+              147,
+              787,
+              330,
+              23215,
+              6388,
               56
             ]
           ]
@@ -72851,21 +72851,21 @@ window.__DASHBOARD_DATA__ = {
               59
             ],
             [
-              719,
-              266,
-              453,
-              281,
-              44531,
-              13107,
+              732,
+              270,
+              462,
+              289,
+              44537,
+              13130,
               68
             ],
             [
-              583,
-              227,
-              356,
-              247,
-              45835,
-              12873,
+              616,
+              237,
+              379,
+              262,
+              45692,
+              12741,
               63
             ]
           ],
@@ -73384,21 +73384,21 @@ window.__DASHBOARD_DATA__ = {
               45
             ],
             [
-              283,
-              97,
-              186,
+              290,
+              100,
+              190,
               67,
-              16507,
-              6480,
+              16268,
+              6554,
               44
             ],
             [
-              244,
-              77,
-              167,
-              88,
-              16924,
-              6274,
+              253,
+              79,
+              174,
+              91,
+              17166,
+              6310,
               42
             ]
           ],
@@ -73917,21 +73917,21 @@ window.__DASHBOARD_DATA__ = {
               43
             ],
             [
-              436,
-              74,
-              362,
-              37,
-              11239,
-              1425,
+              442,
+              75,
+              367,
+              39,
+              11155,
+              1417,
               44
             ],
             [
-              301,
-              52,
-              249,
-              35,
-              9963,
-              1694,
+              319,
+              54,
+              265,
+              38,
+              9919,
+              1654,
               45
             ]
           ],
@@ -74450,22 +74450,22 @@ window.__DASHBOARD_DATA__ = {
               64
             ],
             [
-              364,
+              367,
+              61,
+              306,
               60,
-              304,
-              59,
-              21896,
-              4671,
-              69
+              21786,
+              4724,
+              68
             ],
             [
-              275,
-              64,
-              211,
-              46,
-              23732,
-              5412,
-              65
+              296,
+              65,
+              231,
+              52,
+              23754,
+              5359,
+              64
             ]
           ]
         },
@@ -74985,22 +74985,22 @@ window.__DASHBOARD_DATA__ = {
               61
             ],
             [
-              240,
-              97,
-              143,
-              83,
-              44171,
-              9431,
+              245,
+              100,
+              145,
+              87,
+              44215,
+              9386,
               70
             ],
             [
-              165,
-              78,
-              87,
-              63,
-              46270,
-              10613,
-              66
+              175,
+              84,
+              91,
+              67,
+              46428,
+              10437,
+              67
             ]
           ],
           "rh": [
@@ -75518,22 +75518,22 @@ window.__DASHBOARD_DATA__ = {
               51
             ],
             [
-              242,
-              78,
-              164,
-              66,
-              18704,
-              9888,
+              244,
+              79,
+              165,
+              67,
+              18720,
+              9859,
               53
             ],
             [
-              179,
-              57,
-              122,
-              57,
-              19590,
-              9375,
-              42
+              191,
+              59,
+              132,
+              58,
+              19621,
+              8979,
+              44
             ]
           ],
           "sh": [
@@ -76051,21 +76051,21 @@ window.__DASHBOARD_DATA__ = {
               46
             ],
             [
-              366,
+              367,
               56,
-              310,
-              42,
+              311,
+              43,
               11259,
-              1678,
+              1676,
               45
             ],
             [
-              228,
+              241,
               45,
-              183,
+              196,
               35,
               11298,
-              2240,
+              2194,
               47
             ]
           ],
@@ -76584,21 +76584,21 @@ window.__DASHBOARD_DATA__ = {
               57
             ],
             [
-              406,
-              98,
-              308,
-              112,
-              20249,
-              6133,
+              408,
+              99,
+              309,
+              113,
+              20288,
+              6051,
               61
             ],
             [
-              360,
-              95,
-              265,
-              105,
-              20753,
-              6986,
+              378,
+              96,
+              282,
+              109,
+              20696,
+              6946,
               54
             ]
           ]
@@ -77119,22 +77119,22 @@ window.__DASHBOARD_DATA__ = {
               64
             ],
             [
-              820,
-              392,
-              428,
-              381,
-              69182,
-              22869,
+              836,
+              398,
+              438,
+              386,
+              69295,
+              22727,
               99
             ],
             [
-              585,
-              295,
-              290,
-              272,
-              70092,
-              24490,
-              102
+              611,
+              305,
+              306,
+              280,
+              70035,
+              23842,
+              104
             ]
           ],
           "rh": [
@@ -77652,22 +77652,22 @@ window.__DASHBOARD_DATA__ = {
               42
             ],
             [
-              316,
+              319,
               103,
-              213,
+              216,
               109,
               23454,
-              12133,
+              12214,
               49
             ],
             [
-              273,
-              75,
-              198,
-              98,
-              21708,
-              13549,
-              42
+              287,
+              80,
+              207,
+              100,
+              21574,
+              13148,
+              44
             ]
           ],
           "sh": [
@@ -78185,21 +78185,21 @@ window.__DASHBOARD_DATA__ = {
               50
             ],
             [
-              529,
-              90,
-              439,
-              55,
-              13285,
-              1968,
+              535,
+              91,
+              444,
+              56,
+              13380,
+              1966,
               50
             ],
             [
-              397,
-              64,
-              333,
-              41,
-              13696,
-              2203,
+              419,
+              68,
+              351,
+              42,
+              13255,
+              2160,
               49
             ]
           ],
@@ -78718,22 +78718,22 @@ window.__DASHBOARD_DATA__ = {
               69
             ],
             [
-              844,
-              238,
-              606,
-              231,
-              31922,
-              9337,
-              66
+              857,
+              239,
+              618,
+              235,
+              31937,
+              9308,
+              67
             ],
             [
-              697,
-              173,
-              524,
-              217,
-              30523,
-              10195,
-              63
+              730,
+              180,
+              550,
+              225,
+              30355,
+              9944,
+              64
             ]
           ]
         },
@@ -79253,22 +79253,22 @@ window.__DASHBOARD_DATA__ = {
               98
             ],
             [
-              716,
-              401,
-              315,
-              297,
-              69625,
-              28090,
-              123
+              739,
+              407,
+              332,
+              310,
+              69554,
+              27570,
+              118
             ],
             [
-              498,
-              255,
-              243,
-              227,
-              72624,
-              30334,
-              114
+              565,
+              266,
+              299,
+              239,
+              72122,
+              27287,
+              103
             ]
           ],
           "rh": [
@@ -79786,21 +79786,21 @@ window.__DASHBOARD_DATA__ = {
               55
             ],
             [
-              414,
-              167,
-              247,
-              112,
-              25363,
-              11807,
+              422,
+              172,
+              250,
+              116,
+              25330,
+              11726,
               50
             ],
             [
-              348,
-              139,
-              209,
-              104,
-              26184,
-              9973,
+              366,
+              142,
+              224,
+              107,
+              26148,
+              9952,
               56
             ]
           ],
@@ -80319,21 +80319,21 @@ window.__DASHBOARD_DATA__ = {
               52
             ],
             [
-              774,
-              117,
-              657,
-              72,
-              15487,
-              2884,
+              784,
+              120,
+              664,
+              75,
+              15616,
+              2895,
               53
             ],
             [
-              605,
-              81,
-              524,
-              50,
-              16273,
-              3056,
+              643,
+              83,
+              560,
+              53,
+              16321,
+              2970,
               55
             ]
           ],
@@ -80861,13 +80861,13 @@ window.__DASHBOARD_DATA__ = {
               58
             ],
             [
-              44,
+              51,
               15,
-              29,
-              7,
+              36,
+              11,
               21280,
-              5548,
-              68
+              5897,
+              67
             ]
           ]
         },
@@ -81387,22 +81387,22 @@ window.__DASHBOARD_DATA__ = {
               105
             ],
             [
-              442,
-              152,
-              290,
-              217,
-              55568,
-              18979,
-              74
+              448,
+              155,
+              293,
+              219,
+              55370,
+              18847,
+              75
             ],
             [
-              400,
-              154,
-              246,
-              148,
-              54679,
-              15694,
-              94
+              432,
+              161,
+              271,
+              163,
+              54494,
+              15406,
+              91
             ]
           ],
           "rh": [
@@ -81920,22 +81920,22 @@ window.__DASHBOARD_DATA__ = {
               53
             ],
             [
-              462,
+              472,
               83,
-              379,
-              79,
+              389,
+              81,
               19501,
-              10682,
+              10652,
               45
             ],
             [
-              328,
-              83,
-              245,
-              88,
-              18797,
-              9981,
-              50
+              353,
+              86,
+              267,
+              97,
+              18885,
+              9789,
+              51
             ]
           ],
           "sh": [
@@ -82453,21 +82453,21 @@ window.__DASHBOARD_DATA__ = {
               54
             ],
             [
-              1378,
+              1386,
               141,
-              1237,
-              83,
+              1245,
+              86,
               14728,
-              2556,
+              2567,
               54
             ],
             [
-              1061,
-              105,
-              956,
-              76,
-              13285,
-              2460,
+              1143,
+              110,
+              1033,
+              78,
+              12945,
+              2442,
               52
             ]
           ],
@@ -82986,22 +82986,22 @@ window.__DASHBOARD_DATA__ = {
               59
             ],
             [
-              345,
+              349,
               23,
-              322,
+              326,
               26,
               16464,
-              7181,
+              7149,
               54
             ],
             [
-              293,
+              314,
               20,
-              273,
-              50,
+              294,
+              57,
               18120,
-              6330,
-              61
+              6185,
+              62
             ]
           ]
         },
@@ -83521,22 +83521,22 @@ window.__DASHBOARD_DATA__ = {
               214
             ],
             [
-              1144,
-              676,
-              468,
-              510,
-              102701,
-              47098,
+              1156,
+              684,
+              472,
+              517,
+              102726,
+              46955,
               233
             ],
             [
-              914,
-              438,
-              476,
-              461,
-              110738,
-              50963,
-              208
+              964,
+              457,
+              507,
+              485,
+              111441,
+              50490,
+              215
             ]
           ],
           "rh": [
@@ -84054,22 +84054,22 @@ window.__DASHBOARD_DATA__ = {
               84
             ],
             [
-              607,
-              257,
-              350,
-              184,
-              35581,
-              12632,
+              614,
+              260,
+              354,
+              186,
+              35551,
+              12718,
               76
             ],
             [
-              411,
-              185,
-              226,
-              130,
-              32973,
-              13421,
-              74
+              436,
+              193,
+              243,
+              139,
+              32994,
+              13218,
+              75
             ]
           ],
           "sh": [
@@ -84587,21 +84587,21 @@ window.__DASHBOARD_DATA__ = {
               76
             ],
             [
-              337,
-              39,
-              298,
-              64,
-              29335,
-              5489,
-              74
+              348,
+              40,
+              308,
+              67,
+              30177,
+              5585,
+              76
             ],
             [
-              223,
-              41,
-              182,
-              51,
-              25997,
-              6407,
+              238,
+              44,
+              194,
+              53,
+              26225,
+              6225,
               71
             ]
           ],
@@ -85120,22 +85120,22 @@ window.__DASHBOARD_DATA__ = {
               96
             ],
             [
-              199,
-              40,
-              159,
-              40,
-              29018,
-              5982,
-              89
+              204,
+              41,
+              163,
+              43,
+              28973,
+              5985,
+              88
             ],
             [
-              145,
-              37,
-              108,
-              38,
-              27598,
-              8617,
-              86
+              157,
+              41,
+              116,
+              42,
+              26717,
+              8099,
+              87
             ]
           ]
         },
@@ -85655,22 +85655,22 @@ window.__DASHBOARD_DATA__ = {
               173
             ],
             [
-              1472,
-              678,
-              794,
-              685,
-              104041,
-              42058,
-              201
+              1495,
+              688,
+              807,
+              696,
+              104442,
+              41789,
+              199
             ],
             [
-              1225,
-              548,
-              677,
-              627,
-              104261,
-              44611,
-              192
+              1271,
+              567,
+              704,
+              649,
+              104794,
+              44197,
+              198
             ]
           ],
           "rh": [
@@ -86188,21 +86188,21 @@ window.__DASHBOARD_DATA__ = {
               92
             ],
             [
-              596,
-              199,
-              397,
-              154,
-              33320,
-              10618,
+              605,
+              203,
+              402,
+              162,
+              33377,
+              10572,
               88
             ],
             [
-              438,
-              145,
-              293,
-              123,
-              34626,
-              10255,
+              467,
+              153,
+              314,
+              132,
+              34485,
+              10327,
               84
             ]
           ],
@@ -86721,21 +86721,21 @@ window.__DASHBOARD_DATA__ = {
               87
             ],
             [
-              474,
-              68,
-              406,
-              61,
-              24762,
-              4531,
+              484,
+              71,
+              413,
+              66,
+              25853,
+              4601,
               83
             ],
             [
-              407,
-              46,
-              361,
-              72,
-              25034,
-              5189,
+              431,
+              49,
+              382,
+              75,
+              25297,
+              5093,
               86
             ]
           ],
@@ -87254,22 +87254,22 @@ window.__DASHBOARD_DATA__ = {
               85
             ],
             [
-              312,
-              56,
-              256,
-              69,
-              30096,
-              8428,
+              315,
+              57,
+              258,
+              70,
+              30743,
+              8371,
               83
             ],
             [
-              204,
-              32,
-              172,
-              49,
-              25684,
-              8286,
-              80
+              232,
+              36,
+              196,
+              63,
+              25617,
+              7827,
+              81
             ]
           ]
         },
@@ -87789,21 +87789,21 @@ window.__DASHBOARD_DATA__ = {
               164
             ],
             [
-              1513,
-              771,
-              742,
-              830,
-              85198,
-              38679,
+              1536,
+              788,
+              748,
+              837,
+              85270,
+              38709,
               176
             ],
             [
-              1379,
-              723,
-              656,
-              723,
-              84357,
-              43890,
+              1425,
+              736,
+              689,
+              746,
+              84521,
+              43531,
               166
             ]
           ],
@@ -88322,21 +88322,21 @@ window.__DASHBOARD_DATA__ = {
               52
             ],
             [
-              1421,
-              426,
-              995,
-              599,
-              26112,
-              11043,
+              1445,
+              434,
+              1011,
+              612,
+              26234,
+              11036,
               54
             ],
             [
-              1087,
-              348,
-              739,
-              499,
-              25960,
-              12148,
+              1142,
+              362,
+              780,
+              521,
+              26059,
+              12028,
               51
             ]
           ],
@@ -88855,22 +88855,22 @@ window.__DASHBOARD_DATA__ = {
               56
             ],
             [
-              443,
-              97,
-              346,
-              122,
-              16866,
-              4193,
+              450,
+              99,
+              351,
+              126,
+              16833,
+              4205,
               59
             ],
             [
-              282,
-              50,
-              232,
-              87,
-              15083,
-              5878,
-              56
+              299,
+              51,
+              248,
+              90,
+              14993,
+              5604,
+              57
             ]
           ],
           "offi": [
@@ -89388,21 +89388,21 @@ window.__DASHBOARD_DATA__ = {
               75
             ],
             [
-              586,
-              91,
-              495,
-              191,
-              32311,
-              9171,
+              601,
+              94,
+              507,
+              197,
+              32069,
+              9158,
               83
             ],
             [
-              471,
-              82,
-              389,
-              163,
-              32646,
-              10302,
+              493,
+              85,
+              408,
+              171,
+              32135,
+              10208,
               76
             ]
           ]
@@ -89923,22 +89923,22 @@ window.__DASHBOARD_DATA__ = {
               111
             ],
             [
-              1171,
+              1184,
+              609,
+              575,
               602,
-              569,
-              596,
-              70783,
-              32640,
-              129
+              70985,
+              32600,
+              128
             ],
             [
-              1103,
-              635,
-              468,
-              585,
-              73341,
-              31887,
-              124
+              1150,
+              653,
+              497,
+              613,
+              73354,
+              32486,
+              127
             ]
           ],
           "rh": [
@@ -90456,22 +90456,22 @@ window.__DASHBOARD_DATA__ = {
               44
             ],
             [
-              598,
-              173,
-              425,
-              241,
-              25439,
-              11214,
+              612,
+              179,
+              433,
+              247,
+              25567,
+              11168,
               48
             ],
             [
-              490,
-              145,
-              345,
-              209,
-              25527,
-              12518,
-              45
+              506,
+              151,
+              355,
+              214,
+              25525,
+              12363,
+              46
             ]
           ],
           "sh": [
@@ -90989,22 +90989,22 @@ window.__DASHBOARD_DATA__ = {
               54
             ],
             [
-              548,
+              552,
               101,
-              447,
-              122,
+              451,
+              125,
               17177,
-              3529,
+              3534,
               52
             ],
             [
-              432,
-              86,
-              346,
-              113,
-              15928,
-              4678,
-              53
+              452,
+              88,
+              364,
+              117,
+              16014,
+              4664,
+              54
             ]
           ],
           "offi": [
@@ -91522,21 +91522,21 @@ window.__DASHBOARD_DATA__ = {
               69
             ],
             [
-              284,
+              289,
               55,
-              229,
-              65,
+              234,
+              67,
               28393,
-              7016,
+              6954,
               71
             ],
             [
-              217,
-              42,
-              175,
-              51,
-              31051,
-              7655,
+              232,
+              44,
+              188,
+              58,
+              31017,
+              7372,
               72
             ]
           ]
@@ -92401,34 +92401,34 @@ window.__DASHBOARD_DATA__ = {
           37
         ],
         [
-          821,
-          684,
+          820,
+          683,
           137,
           28000,
           420000,
           387,
-          413,
-          16,
-          464,
+          412,
+          18,
+          463,
           129,
           156,
           32,
           40
         ],
         [
-          673,
-          533,
-          140,
-          38500,
-          326500,
-          297,
-          324,
-          14,
-          384,
-          118,
-          101,
+          704,
+          550,
+          154,
+          38400,
+          332500,
+          311,
+          335,
+          16,
+          406,
+          119,
+          108,
           46,
-          24
+          25
         ]
       ],
       "byDistrict": {
@@ -93304,17 +93304,17 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
-            41,
+            44,
             21,
-            20,
+            23,
             95499,
-            321500,
-            22,
-            29,
+            335000,
+            23,
+            30,
+            1,
+            34,
             0,
-            32,
-            0,
-            2,
+            3,
             2,
             5
           ]
@@ -94191,17 +94191,17 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
-            83,
-            68,
-            15,
-            29769,
+            87,
+            70,
+            17,
+            29485,
             225000,
-            34,
+            38,
             53,
             1,
-            35,
+            36,
             3,
-            16,
+            19,
             29,
             0
           ]
@@ -95078,16 +95078,16 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
-            32,
-            27,
-            5,
+            36,
+            29,
+            7,
             42000,
-            172566,
-            6,
-            9,
+            330000,
+            7,
+            12,
             1,
-            25,
-            0,
+            28,
+            1,
             7,
             0,
             0
@@ -95965,15 +95965,15 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
-            17,
+            18,
             12,
-            5,
+            6,
             44250,
-            460000,
-            3,
-            5,
+            533500,
+            4,
+            6,
             1,
-            14,
+            15,
             0,
             1,
             0,
@@ -96852,17 +96852,17 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
+            24,
             22,
-            20,
             2,
             15000,
             347000,
             4,
-            3,
+            4,
             0,
             7,
             8,
-            6,
+            8,
             0,
             1
           ]
@@ -97739,15 +97739,15 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
-            20,
+            21,
             13,
-            7,
+            8,
             6300,
-            120000,
+            137500,
             10,
             6,
             0,
-            18,
+            19,
             0,
             2,
             0,
@@ -98611,30 +98611,30 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
-            9,
             8,
+            7,
             1,
-            20050,
+            11100,
             940000,
             2,
             1,
-            0,
-            8,
+            1,
+            7,
             1,
             0,
             0,
             0
           ],
           [
-            11,
+            12,
             8,
-            3,
-            17450,
-            250000,
             4,
-            2,
+            17450,
+            310000,
+            4,
+            3,
             0,
-            10,
+            11,
             0,
             1,
             0,
@@ -99513,17 +99513,17 @@ window.__DASHBOARD_DATA__ = {
             3
           ],
           [
-            12,
-            4,
+            13,
+            5,
             8,
-            27500,
+            36000,
             146250,
             2,
             4,
             0,
             11,
             0,
-            1,
+            2,
             0,
             0
           ]
@@ -103046,30 +103046,30 @@ window.__DASHBOARD_DATA__ = {
             1
           ],
           [
-            28,
-            21,
-            7,
-            17500,
-            636971,
-            8,
-            10,
-            0,
+            27,
             20,
+            7,
+            18000,
+            636971,
+            7,
+            9,
+            1,
+            19,
             2,
             5,
             0,
             1
           ],
           [
-            11,
-            9,
-            2,
-            8715,
-            245000,
-            2,
-            3,
-            0,
+            12,
             10,
+            2,
+            9407,
+            245000,
+            3,
+            4,
+            0,
+            11,
             0,
             1,
             0,
@@ -103948,15 +103948,15 @@ window.__DASHBOARD_DATA__ = {
             1
           ],
           [
-            10,
-            6,
+            11,
+            7,
             4,
-            18363,
+            18000,
             129000,
-            3,
+            4,
             1,
             0,
-            8,
+            9,
             2,
             0,
             0,
@@ -105722,15 +105722,15 @@ window.__DASHBOARD_DATA__ = {
             1
           ],
           [
+            10,
             9,
-            8,
             1,
-            66500,
+            82000,
             190000,
-            5,
+            6,
             4,
             0,
-            8,
+            9,
             1,
             0,
             0,
@@ -106612,13 +106612,13 @@ window.__DASHBOARD_DATA__ = {
             36,
             29,
             7,
-            21000,
+            20000,
             552204,
             11,
-            9,
-            1,
-            25,
-            4,
+            8,
+            2,
+            26,
+            3,
             1,
             3,
             3
@@ -107496,15 +107496,15 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
-            37,
+            38,
             33,
-            4,
+            5,
             12000,
-            110565,
+            192000,
             11,
             11,
             0,
-            13,
+            14,
             5,
             19,
             0,
@@ -108368,15 +108368,15 @@ window.__DASHBOARD_DATA__ = {
             1
           ],
           [
+            14,
             13,
-            12,
             1,
             18800,
             110630,
-            5,
+            6,
             3,
             0,
-            9,
+            10,
             2,
             2,
             0,
@@ -109270,16 +109270,16 @@ window.__DASHBOARD_DATA__ = {
             1
           ],
           [
-            35,
-            30,
+            37,
+            32,
             5,
-            177000,
+            123900,
             475000,
-            19,
-            21,
+            20,
+            22,
             0,
-            16,
-            18,
+            17,
+            19,
             1,
             0,
             0
@@ -110157,19 +110157,19 @@ window.__DASHBOARD_DATA__ = {
             2
           ],
           [
-            9,
+            11,
+            8,
+            3,
+            21460,
+            1420000,
+            7,
+            0,
+            1,
             8,
             1,
-            21460,
-            116657,
-            6,
-            0,
-            1,
-            7,
-            1,
             0,
             0,
-            1
+            2
           ]
         ],
         "관악구": [
@@ -112818,15 +112818,15 @@ window.__DASHBOARD_DATA__ = {
             13
           ],
           [
-            126,
-            114,
-            12,
-            151280,
-            1195000,
-            93,
-            102,
+            130,
+            117,
+            13,
+            150000,
+            970000,
+            94,
+            104,
             2,
-            45,
+            49,
             55,
             24,
             1,
@@ -113705,15 +113705,15 @@ window.__DASHBOARD_DATA__ = {
             0
           ],
           [
-            17,
-            12,
+            19,
+            14,
             5,
             44000,
             450000,
-            2,
-            6,
+            3,
+            7,
             0,
-            9,
+            11,
             1,
             3,
             0,
@@ -114614,9 +114614,9 @@ window.__DASHBOARD_DATA__ = {
     "meta": {
       "baselineFrom": "20240101",
       "baselineLabel": "2024년 1월 이후 누적",
-      "target": "최근 신고분(12/9 이후)",
+      "target": "최근 신고분(12/15 이후)",
       "targetNote": "이번 주 첫 수집 직전 캐시 대비 새로 들어온 거래. 국토부는 신고일을 제공하지 않아 캐시 대조로 구한다",
-      "targetCount": 1125,
+      "targetCount": 798,
       "excludes": [
         "취소된 계약 제외",
         "직거래 제외",
@@ -114635,355 +114635,355 @@ window.__DASHBOARD_DATA__ = {
       "sourceZone": "서울 열린데이터광장 정비사업 현황",
       "lagNote": "신고 기한은 계약 후 30일이지만 그보다 늦게 들어오는 거래도 있다",
       "deltaLimit": "재수집 범위가 최근 3개월이라 신고 지연이 그보다 긴 거래는 잡히지 않는다",
-      "targetWeek": "2026-12-14"
+      "targetWeek": "2026-12-21"
     },
     "apt": {
-      "target": 667,
-      "baseline": 168768,
+      "target": 423,
+      "baseline": 169164,
       "counts": {
-        "high": 136,
-        "low": 10
+        "high": 112,
+        "low": 11
       },
       "highs": [
         {
-          "name": "서초현대",
-          "umd": "서초동",
-          "district": "서초구",
-          "size": 59,
-          "area": 59.4,
-          "floor": 10,
-          "amount": 196000,
-          "date": "20261128",
-          "prev": 137000,
-          "gap": 59000,
-          "pct": 43.1
-        },
-        {
-          "name": "송파파밀리에더퍼스트",
-          "umd": "송파동",
-          "district": "송파구",
-          "size": 84,
-          "area": 84.8357,
-          "floor": 6,
-          "amount": 187000,
-          "date": "20261205",
-          "prev": 135000,
-          "gap": 52000,
-          "pct": 38.5
-        },
-        {
-          "name": "이문삼성래미안아파트",
-          "umd": "이문동",
-          "district": "동대문구",
-          "size": 84,
-          "area": 84.954,
-          "floor": 11,
-          "amount": 122000,
-          "date": "20261124",
-          "prev": 90000,
-          "gap": 32000,
-          "pct": 35.6
-        },
-        {
-          "name": "롯데캐슬",
-          "umd": "신정동",
-          "district": "양천구",
-          "size": 114,
-          "area": 114.96,
-          "floor": 9,
-          "amount": 216000,
-          "date": "20261119",
-          "prev": 185000,
-          "gap": 31000,
-          "pct": 16.8
-        },
-        {
-          "name": "주공19단지(창동리버타운)",
-          "umd": "창동",
-          "district": "도봉구",
-          "size": 66,
-          "area": 66.56,
-          "floor": 10,
-          "amount": 105000,
-          "date": "20261128",
-          "prev": 74500,
-          "gap": 30000,
-          "pct": 40
-        },
-        {
-          "name": "방배1차현대홈타운",
-          "umd": "방배동",
-          "district": "서초구",
-          "size": 134,
-          "area": 134.76,
-          "floor": 10,
-          "amount": 309000,
-          "date": "20261114",
-          "prev": 279000,
-          "gap": 30000,
-          "pct": 10.8
-        },
-        {
-          "name": "타워팰리스1",
-          "umd": "도곡동",
-          "district": "강남구",
-          "size": 244,
-          "area": 244.66,
-          "floor": 48,
-          "amount": 930000,
-          "date": "20261118",
-          "prev": 900000,
-          "gap": 30000,
-          "pct": 3.3
-        },
-        {
-          "name": "남해오네뜨",
-          "umd": "사당동",
-          "district": "동작구",
-          "size": 84,
-          "area": 84.978,
-          "floor": 13,
-          "amount": 117000,
-          "date": "20261114",
-          "prev": 91000,
-          "gap": 26000,
-          "pct": 28.6
-        },
-        {
-          "name": "대성유니드",
-          "umd": "사당동",
-          "district": "동작구",
-          "size": 84,
-          "area": 84.93,
-          "floor": 3,
-          "amount": 146000,
-          "date": "20261127",
-          "prev": 124500,
-          "gap": 22000,
-          "pct": 17.7
-        },
-        {
-          "name": "대원칸타빌",
-          "umd": "목동",
-          "district": "양천구",
-          "size": 107,
-          "area": 107.268,
+          "name": "대우트럼프월드Ⅰ",
+          "umd": "여의도동",
+          "district": "영등포구",
+          "size": 178,
+          "area": 178.5,
           "floor": 8,
-          "amount": 182000,
-          "date": "20261201",
-          "prev": 161000,
-          "gap": 21000,
+          "amount": 388000,
+          "date": "20261207",
+          "prev": 350000,
+          "gap": 38000,
+          "pct": 10.9
+        },
+        {
+          "name": "서울숲힐스테이트",
+          "umd": "성수동2가",
+          "district": "성동구",
+          "size": 84,
+          "area": 84.78,
+          "floor": 12,
+          "amount": 285000,
+          "date": "20261126",
+          "prev": 255000,
+          "gap": 30000,
+          "pct": 11.8
+        },
+        {
+          "name": "현대",
+          "umd": "잠실동",
+          "district": "송파구",
+          "size": 71,
+          "area": 71.82,
+          "floor": 5,
+          "amount": 207000,
+          "date": "20261211",
+          "prev": 178000,
+          "gap": 29000,
+          "pct": 16.3
+        },
+        {
+          "name": "포스코더샵",
+          "umd": "상도동",
+          "district": "동작구",
+          "size": 161,
+          "area": 161.481,
+          "floor": 7,
+          "amount": 215000,
+          "date": "20261118",
+          "prev": 200000,
+          "gap": 15000,
+          "pct": 7.5
+        },
+        {
+          "name": "포레나송파",
+          "umd": "거여동",
+          "district": "송파구",
+          "size": 80,
+          "area": 80.69,
+          "floor": 10,
+          "amount": 203000,
+          "date": "20261119",
+          "prev": 188000,
+          "gap": 15000,
+          "pct": 8
+        },
+        {
+          "name": "북서울자이폴라리스",
+          "umd": "미아동",
+          "district": "강북구",
+          "size": 59,
+          "area": 59.9701,
+          "floor": 17,
+          "amount": 113000,
+          "date": "20261118",
+          "prev": 99000,
+          "gap": 14000,
+          "pct": 14.1
+        },
+        {
+          "name": "우성1차",
+          "umd": "신대방동",
+          "district": "동작구",
+          "size": 157,
+          "area": 157.07,
+          "floor": 18,
+          "amount": 186500,
+          "date": "20261204",
+          "prev": 172000,
+          "gap": 14000,
+          "pct": 8.1
+        },
+        {
+          "name": "관음삼성",
+          "umd": "염창동",
+          "district": "강서구",
+          "size": 59,
+          "area": 59.96,
+          "floor": 4,
+          "amount": 113000,
+          "date": "20261121",
+          "prev": 100000,
+          "gap": 13000,
           "pct": 13
+        },
+        {
+          "name": "힐스테이트 강동 리버뷰",
+          "umd": "암사동",
+          "district": "강동구",
+          "size": 84,
+          "area": 84.9921,
+          "floor": 26,
+          "amount": 186000,
+          "date": "20261202",
+          "prev": 173300,
+          "gap": 13000,
+          "pct": 7.5
+        },
+        {
+          "name": "대우디오슈페리움1단지",
+          "umd": "봉천동",
+          "district": "관악구",
+          "size": 78,
+          "area": 78.4,
+          "floor": 5,
+          "amount": 95500,
+          "date": "20261212",
+          "prev": 84000,
+          "gap": 12000,
+          "pct": 14.3
         }
       ],
       "lows": [
         {
-          "name": "메이플자이",
-          "umd": "잠원동",
-          "district": "서초구",
-          "size": 124,
-          "area": 124.4237,
-          "floor": 4,
-          "amount": 597000,
-          "date": "20261111",
-          "prev": 675000,
-          "gap": 78000,
-          "pct": -11.6
-        },
-        {
-          "name": "원진아뜨리에",
-          "umd": "방이동",
+          "name": "문정래미안",
+          "umd": "문정동",
           "district": "송파구",
-          "size": 125,
-          "area": 125.92,
-          "floor": 5,
-          "amount": 100000,
+          "size": 84,
+          "area": 84.96,
+          "floor": 1,
+          "amount": 131000,
           "date": "20261201",
-          "prev": 135000,
-          "gap": 35000,
-          "pct": -25.9
+          "prev": 137000,
+          "gap": 6000,
+          "pct": -4.4
         },
         {
-          "name": "롯데2",
-          "umd": "내발산동",
-          "district": "강서구",
+          "name": "신우아파트",
+          "umd": "불광동",
+          "district": "은평구",
           "size": 59,
-          "area": 59.893,
-          "floor": 2,
-          "amount": 70500,
-          "date": "20261130",
-          "prev": 74000,
+          "area": 59.97,
+          "floor": 7,
+          "amount": 51000,
+          "date": "20261202",
+          "prev": 54500,
           "gap": 4000,
-          "pct": -5.4
+          "pct": -7.3
         },
         {
-          "name": "수명산타워빌",
-          "umd": "신월동",
-          "district": "양천구",
-          "size": 79,
-          "area": 79.81,
-          "floor": 2,
-          "amount": 50000,
-          "date": "20261207",
-          "prev": 52500,
-          "gap": 3000,
-          "pct": -5.7
+          "name": "웰라이빌",
+          "umd": "화곡동",
+          "district": "강서구",
+          "size": 84,
+          "area": 84.98,
+          "floor": 13,
+          "amount": 49000,
+          "date": "20261210",
+          "prev": 53000,
+          "gap": 4000,
+          "pct": -7.5
         },
         {
-          "name": "베라체캠퍼스",
-          "umd": "회기동",
-          "district": "동대문구",
-          "size": 22,
-          "area": 22.866,
-          "floor": 8,
-          "amount": 22000,
-          "date": "20261209",
-          "prev": 23800,
-          "gap": 2000,
-          "pct": -8.3
-        },
-        {
-          "name": "신설동역자이르네",
-          "umd": "신설동",
-          "district": "동대문구",
-          "size": 45,
-          "area": 45.943,
+          "name": "대우디오빌플러스",
+          "umd": "역삼동",
+          "district": "강남구",
+          "size": 34,
+          "area": 34.41,
           "floor": 3,
-          "amount": 76000,
-          "date": "20261127",
-          "prev": 78000,
+          "amount": 26000,
+          "date": "20261211",
+          "prev": 29500,
+          "gap": 4000,
+          "pct": -13.3
+        },
+        {
+          "name": "세진빌딩",
+          "umd": "이문동",
+          "district": "동대문구",
+          "size": 11,
+          "area": 11.48,
+          "floor": 10,
+          "amount": 17250,
+          "date": "20261207",
+          "prev": 20000,
+          "gap": 3000,
+          "pct": -15
+        },
+        {
+          "name": "대림e편한세상",
+          "umd": "등촌동",
+          "district": "강서구",
+          "size": 96,
+          "area": 96.73,
+          "floor": 1,
+          "amount": 109000,
+          "date": "20261122",
+          "prev": 111000,
           "gap": 2000,
+          "pct": -1.8
+        },
+        {
+          "name": "닷컴힐즈(1653-3)",
+          "umd": "봉천동",
+          "district": "관악구",
+          "size": 49,
+          "area": 49.01,
+          "floor": 4,
+          "amount": 73000,
+          "date": "20261209",
+          "prev": 75000,
+          "gap": 2000,
+          "pct": -2.7
+        },
+        {
+          "name": "등촌퀸즈포디엄삼익",
+          "umd": "등촌동",
+          "district": "강서구",
+          "size": 44,
+          "area": 44.8,
+          "floor": 3,
+          "amount": 38000,
+          "date": "20261111",
+          "prev": 38500,
+          "gap": 1000,
           "pct": -2.6
         },
         {
-          "name": "대림e-편한세상2",
-          "umd": "구산동",
-          "district": "은평구",
-          "size": 110,
-          "area": 110.415,
-          "floor": 11,
-          "amount": 72000,
-          "date": "20261126",
-          "prev": 72800,
+          "name": "은하",
+          "umd": "화곡동",
+          "district": "강서구",
+          "size": 79,
+          "area": 79,
+          "floor": 3,
+          "amount": 43000,
+          "date": "20261214",
+          "prev": 44000,
           "gap": 1000,
-          "pct": -1.4
+          "pct": -2.3
         },
         {
-          "name": "연희에스엠",
-          "umd": "연희동",
-          "district": "서대문구",
-          "size": 68,
-          "area": 68.06,
-          "floor": 2,
-          "amount": 53000,
+          "name": "썬앤빌",
+          "umd": "오류동",
+          "district": "구로구",
+          "size": 14,
+          "area": 14.064,
+          "floor": 10,
+          "amount": 6200,
           "date": "20261113",
-          "prev": 54000,
+          "prev": 7000,
           "gap": 1000,
-          "pct": -1.9
-        },
-        {
-          "name": "신촌포스빌",
-          "umd": "노고산동",
-          "district": "마포구",
-          "size": 29,
-          "area": 29.03,
-          "floor": 8,
-          "amount": 22650,
-          "date": "20261121",
-          "prev": 24000,
-          "gap": 1000,
-          "pct": -4.2
-        },
-        {
-          "name": "방배아크로타워",
-          "umd": "방배동",
-          "district": "서초구",
-          "size": 60,
-          "area": 60.12,
-          "floor": 4,
-          "amount": 83500,
-          "date": "20261205",
-          "prev": 84000,
-          "gap": 1000,
-          "pct": -1.2
+          "pct": -14.3
         }
       ]
     },
     "rank": {
-      "baseline": 168768,
+      "baseline": 169164,
       "district": [
         {
           "label": "노원구",
-          "count": 15346
+          "count": 15412
         },
         {
           "label": "송파구",
-          "count": 10933
+          "count": 10966
         },
         {
           "label": "강서구",
-          "count": 10254
+          "count": 10292
         },
         {
           "label": "성북구",
-          "count": 9650
+          "count": 9672
         },
         {
           "label": "강동구",
-          "count": 9312
+          "count": 9323
         }
       ],
       "umd": [
         {
           "label": "상계동",
-          "count": 6123,
+          "count": 6147,
           "sub": "노원구"
         },
         {
           "label": "봉천동",
-          "count": 3385,
+          "count": 3399,
           "sub": "관악구"
         },
         {
           "label": "신정동",
-          "count": 3304,
+          "count": 3308,
           "sub": "양천구"
         },
         {
           "label": "중계동",
-          "count": 3202,
+          "count": 3218,
           "sub": "노원구"
         },
         {
           "label": "구로동",
-          "count": 2985,
+          "count": 2988,
           "sub": "구로구"
         }
       ],
       "complex": [
         {
           "label": "헬리오시티",
-          "count": 788,
+          "count": 791,
           "sub": "송파구 가락동"
         },
         {
           "label": "파크리오",
-          "count": 734,
+          "count": 737,
           "sub": "송파구 신천동"
         },
         {
           "label": "에스케이북한산시티",
-          "count": 579,
+          "count": 581,
           "sub": "강북구 미아동"
         },
         {
           "label": "고덕그라시움",
-          "count": 554,
+          "count": 555,
           "sub": "강동구 고덕동"
         },
         {
           "label": "리센츠",
-          "count": 551,
+          "count": 552,
           "sub": "송파구 잠실동"
         }
       ]
@@ -114991,287 +114991,261 @@ window.__DASHBOARD_DATA__ = {
     "nonApt": {
       "rh": {
         "label": "연립·다세대",
-        "volume": 74838,
-        "target": 314,
+        "volume": 75122,
+        "target": 296,
         "counts": {
-          "high": 64,
-          "low": 16
+          "high": 54,
+          "low": 13
         },
         "highs": [
           {
-            "name": "하나에버빌",
-            "umd": "방배동",
-            "district": "서초구",
-            "size": 42,
-            "area": 42.1,
-            "floor": 4,
-            "amount": 109000,
-            "date": "20261110",
-            "prev": 60000,
-            "gap": 49000,
-            "pct": 81.7
-          },
-          {
-            "name": "명문뉴캐슬(934-25)",
-            "umd": "신정동",
-            "district": "양천구",
-            "size": 72,
-            "area": 72.82,
-            "floor": 2,
-            "amount": 74000,
-            "date": "20261123",
-            "prev": 35000,
-            "gap": 39000,
-            "pct": 111.4
-          },
-          {
-            "name": "제니스빌",
-            "umd": "홍제동",
-            "district": "서대문구",
-            "size": 48,
-            "area": 48.5,
-            "floor": 6,
-            "amount": 65000,
-            "date": "20261205",
-            "prev": 41000,
-            "gap": 24000,
-            "pct": 58.5
-          },
-          {
-            "name": "삼성쉐르빌(881-36)",
-            "umd": "화곡동",
-            "district": "강서구",
-            "size": 39,
-            "area": 39.67,
+            "name": "남지빌라",
+            "umd": "금호동3가",
+            "district": "성동구",
+            "size": 65,
+            "area": 65.7,
             "floor": 3,
-            "amount": 52000,
-            "date": "20261114",
-            "prev": 35000,
-            "gap": 17000,
-            "pct": 48.6
+            "amount": 173000,
+            "date": "20261211",
+            "prev": 80000,
+            "gap": 93000,
+            "pct": 116.3
           },
           {
-            "name": "신일빌라",
-            "umd": "독산동",
-            "district": "금천구",
-            "size": 70,
-            "area": 70.56,
+            "name": "동방그린빌라",
+            "umd": "장위동",
+            "district": "성북구",
+            "size": 48,
+            "area": 48,
+            "floor": 1,
+            "amount": 63000,
+            "date": "20261211",
+            "prev": 35000,
+            "gap": 28000,
+            "pct": 80
+          },
+          {
+            "name": "모두가(39-774)",
+            "umd": "용두동",
+            "district": "동대문구",
+            "size": 28,
+            "area": 28.18,
+            "floor": 2,
+            "amount": 63700,
+            "date": "20261122",
+            "prev": 40500,
+            "gap": 24000,
+            "pct": 60
+          },
+          {
+            "name": "현대빌라",
+            "umd": "장위동",
+            "district": "성북구",
+            "size": 53,
+            "area": 53.1,
+            "floor": 3,
+            "amount": 54000,
+            "date": "20261121",
+            "prev": 34800,
+            "gap": 19000,
+            "pct": 54.3
+          },
+          {
+            "name": "다원씨앤아이",
+            "umd": "상도동",
+            "district": "동작구",
+            "size": 29,
+            "area": 29.175,
             "floor": 4,
-            "amount": 49000,
-            "date": "20261205",
-            "prev": 32500,
-            "gap": 16000,
-            "pct": 48.5
+            "amount": 76500,
+            "date": "20261211",
+            "prev": 58500,
+            "gap": 19000,
+            "pct": 32.8
           }
         ],
         "lows": [
           {
-            "name": "청우그린빌라3차",
-            "umd": "거여동",
-            "district": "송파구",
-            "size": 32,
-            "area": 32.46,
-            "floor": -1,
-            "amount": 12000,
-            "date": "20261121",
-            "prev": 26000,
-            "gap": 14000,
-            "pct": -53.8
-          },
-          {
-            "name": "무지개빌라(B)",
-            "umd": "군자동",
-            "district": "광진구",
-            "size": 40,
-            "area": 40.11,
-            "floor": -1,
-            "amount": 28400,
-            "date": "20261210",
-            "prev": 39500,
-            "gap": 12000,
-            "pct": -30
-          },
-          {
-            "name": "우진빌라",
-            "umd": "상계동",
-            "district": "노원구",
-            "size": 51,
-            "area": 51.48,
-            "floor": -1,
-            "amount": 9500,
-            "date": "20261116",
-            "prev": 20000,
-            "gap": 11000,
-            "pct": -55
-          },
-          {
-            "name": "예인아트빌라",
-            "umd": "화곡동",
-            "district": "강서구",
-            "size": 59,
-            "area": 59.9,
-            "floor": -1,
-            "amount": 15000,
-            "date": "20261210",
-            "prev": 26500,
-            "gap": 11000,
-            "pct": -42.3
-          },
-          {
-            "name": "임창빌라(A동)",
-            "umd": "북가좌동",
-            "district": "서대문구",
-            "size": 36,
-            "area": 36.78,
-            "floor": -1,
-            "amount": 13500,
-            "date": "20261116",
-            "prev": 20700,
+            "name": "세명(291-233)",
+            "umd": "수유동",
+            "district": "강북구",
+            "size": 44,
+            "area": 44.02,
+            "floor": 4,
+            "amount": 20800,
+            "date": "20261215",
+            "prev": 27500,
             "gap": 7000,
-            "pct": -33.3
+            "pct": -25
+          },
+          {
+            "name": "(584-7)",
+            "umd": "응암동",
+            "district": "은평구",
+            "size": 41,
+            "area": 41.5,
+            "floor": -1,
+            "amount": 9000,
+            "date": "20261103",
+            "prev": 16100,
+            "gap": 7000,
+            "pct": -43.8
+          },
+          {
+            "name": "드림하이츠",
+            "umd": "혜화동",
+            "district": "종로구",
+            "size": 54,
+            "area": 54.63,
+            "floor": 2,
+            "amount": 35500,
+            "date": "20261127",
+            "prev": 40500,
+            "gap": 5000,
+            "pct": -12.5
+          },
+          {
+            "name": "SM벨리체",
+            "umd": "응암동",
+            "district": "은평구",
+            "size": 27,
+            "area": 27.49,
+            "floor": 7,
+            "amount": 23100,
+            "date": "20261212",
+            "prev": 26700,
+            "gap": 4000,
+            "pct": -14.8
+          },
+          {
+            "name": "홍익주택",
+            "umd": "서교동",
+            "district": "마포구",
+            "size": 45,
+            "area": 45.3,
+            "floor": 1,
+            "amount": 37000,
+            "date": "20261005",
+            "prev": 39850,
+            "gap": 3000,
+            "pct": -7.5
           }
         ]
       },
       "offi": {
         "label": "오피스텔",
-        "volume": 23705,
-        "target": 144,
+        "volume": 23782,
+        "target": 79,
         "counts": {
-          "high": 11,
-          "low": 15
+          "high": 3,
+          "low": 9
         },
         "highs": [
           {
-            "name": "마포트라팰리스",
-            "umd": "도화동",
-            "district": "마포구",
-            "size": 83,
-            "area": 83.87,
-            "floor": 23,
-            "amount": 125000,
-            "date": "20261111",
-            "prev": 114000,
-            "gap": 11000,
-            "pct": 9.6
+            "name": "더샾스타리버",
+            "umd": "신천동",
+            "district": "송파구",
+            "size": 45,
+            "area": 45.11,
+            "floor": 2,
+            "amount": 50000,
+            "date": "20261211",
+            "prev": 46500,
+            "gap": 3000,
+            "pct": 6.4
           },
           {
-            "name": "독산동주상복합",
-            "umd": "독산동",
-            "district": "금천구",
-            "size": 46,
-            "area": 46.35,
-            "floor": 3,
-            "amount": 13500,
-            "date": "20261118",
-            "prev": 9500,
-            "gap": 5000,
-            "pct": 55.6
-          },
-          {
-            "name": "경원오피스텔",
-            "umd": "청담동",
-            "district": "강남구",
-            "size": 24,
-            "area": 24.01,
-            "floor": 7,
-            "amount": 28000,
-            "date": "20261120",
-            "prev": 24300,
-            "gap": 4000,
-            "pct": 16.7
-          },
-          {
-            "name": "마하나임",
-            "umd": "장안동",
+            "name": "창보리버리치",
+            "umd": "용두동",
             "district": "동대문구",
-            "size": 56,
-            "area": 56.99,
-            "floor": 5,
-            "amount": 37600,
-            "date": "20261109",
-            "prev": 35000,
-            "gap": 3000,
-            "pct": 8.6
+            "size": 43,
+            "area": 43.63,
+            "floor": 17,
+            "amount": 41500,
+            "date": "20261204",
+            "prev": 41100,
+            "gap": 1000,
+            "pct": 2.4
           },
           {
-            "name": "쌍용플래티넘시티1단지",
-            "umd": "도림동",
+            "name": "신동아하이팰리스",
+            "umd": "양평동2가",
             "district": "영등포구",
-            "size": 86,
-            "area": 86.54,
-            "floor": 9,
-            "amount": 81000,
-            "date": "20261212",
-            "prev": 78000,
-            "gap": 3000,
-            "pct": 3.8
+            "size": 71,
+            "area": 71.47,
+            "floor": 11,
+            "amount": 59000,
+            "date": "20261215",
+            "prev": 58500,
+            "gap": 1000,
+            "pct": 1.7
           }
         ],
         "lows": [
           {
-            "name": "용산전자오피스텔",
-            "umd": "한강로3가",
-            "district": "용산구",
-            "size": 31,
-            "area": 31.35,
-            "floor": 16,
-            "amount": 12000,
-            "date": "20261203",
-            "prev": 16550,
-            "gap": 5000,
-            "pct": -29.4
-          },
-          {
-            "name": "삼성동 현대위버포레 오피스텔",
-            "umd": "삼성동",
+            "name": "아티스톤",
+            "umd": "대치동",
             "district": "강남구",
-            "size": 20,
-            "area": 20.94,
+            "size": 28,
+            "area": 28.6,
             "floor": 9,
-            "amount": 32000,
-            "date": "20261125",
-            "prev": 37000,
-            "gap": 5000,
-            "pct": -13.5
-          },
-          {
-            "name": "센트라스",
-            "umd": "하왕십리동",
-            "district": "성동구",
-            "size": 31,
-            "area": 31.01,
-            "floor": 25,
-            "amount": 28000,
-            "date": "20261210",
-            "prev": 31000,
-            "gap": 3000,
-            "pct": -9.7
-          },
-          {
-            "name": "운현궁 에스케이 허브",
-            "umd": "경운동",
-            "district": "종로구",
-            "size": 42,
-            "area": 42.38,
-            "floor": 3,
-            "amount": 33000,
-            "date": "20261119",
-            "prev": 35500,
+            "amount": 52700,
+            "date": "20261102",
+            "prev": 55000,
             "gap": 2000,
-            "pct": -5.7
+            "pct": -3.6
           },
           {
-            "name": "엘리시앙오피스텔",
-            "umd": "숭인동",
-            "district": "종로구",
-            "size": 20,
-            "area": 20.64,
-            "floor": 7,
-            "amount": 8500,
-            "date": "20261207",
-            "prev": 9800,
+            "name": "잠실 트리움",
+            "umd": "방이동",
+            "district": "송파구",
+            "size": 24,
+            "area": 24.83,
+            "floor": 12,
+            "amount": 26000,
+            "date": "20261214",
+            "prev": 27900,
             "gap": 2000,
-            "pct": -20
+            "pct": -7.1
+          },
+          {
+            "name": "용비어천가",
+            "umd": "내수동",
+            "district": "종로구",
+            "size": 30,
+            "area": 30.76,
+            "floor": 11,
+            "amount": 21500,
+            "date": "20261214",
+            "prev": 22250,
+            "gap": 1000,
+            "pct": -4.5
+          },
+          {
+            "name": "어반빌리움 수유",
+            "umd": "수유동",
+            "district": "강북구",
+            "size": 17,
+            "area": 17.01,
+            "floor": 5,
+            "amount": 14800,
+            "date": "20261204",
+            "prev": 16000,
+            "gap": 1000,
+            "pct": -6.3
+          },
+          {
+            "name": "웅신 미켈란의 아침",
+            "umd": "진관동",
+            "district": "은평구",
+            "size": 19,
+            "area": 19.06,
+            "floor": 17,
+            "amount": 10000,
+            "date": "20261215",
+            "prev": 10500,
+            "gap": 1000,
+            "pct": -9.1
           }
         ]
       }
@@ -116978,8 +116952,8 @@ window.__DASHBOARD_DATA__ = {
         5030,
         3186,
         2827,
-        3753,
-        2953
+        3746,
+        3109
       ],
       "rh": [
         1253,
@@ -117015,8 +116989,8 @@ window.__DASHBOARD_DATA__ = {
         2630,
         2154,
         2088,
-        2343,
-        1531
+        2347,
+        1630
       ],
       "offi": [
         467,
@@ -117052,8 +117026,8 @@ window.__DASHBOARD_DATA__ = {
         647,
         558,
         577,
-        626,
-        528
+        627,
+        543
       ]
     },
     "confirm": {
