@@ -101,7 +101,12 @@ function baselineRows(cache, type, baselineFrom) {
     if (!(Number(it.buildYear) >= MIN_BUILD_YEAR)) continue;
     const ymd = ymdOf(it);
     if (ymd < baselineFrom) continue;
-    out.push({ lawd: it._lawd, name: it.name, umd: it.umdNm,
+    // 단지 식별 — aptSeq(단지 고유키)가 있으면 그것으로, 없으면 시군구+법정동+단지명으로.
+    //   ingest 의 rows.seq 와 같은 규칙을 여기서 다시 쓴다. 이름만 쓰면 국토부가
+    //   단지명을 바꿨을 때(예: 2026-12-21 "북서울자이폴라리스(1단지)" → "북서울자이폴라리스",
+    //   aptSeq 11305-5707 동일) 같은 단지의 직전 기록이 그룹에서 빠져 검증이 오탐한다.
+    const seq = it.aptSeq ? `seq:${it.aptSeq}` : `nm:${it._lawd}|${it.umdNm ?? ''}|${it.name ?? ''}`;
+    out.push({ lawd: it._lawd, name: it.name, umd: it.umdNm, seq,
                size: Math.floor(area), area, amount, floor: it.floor, ymd });
   }
   return out;
@@ -378,8 +383,8 @@ function checkSelection(rep, cache) {
         fail('선별', `${label} "${row.name}"(${row.umd}) — 기준선 모집단에서 이 거래를 찾지 못했다`);
         continue;
       }
-      const g = pop[type].filter(r =>
-        r.lawd === src.lawd && r.name === src.name && r.umd === src.umd && r.size === src.size);
+      // 그룹은 같은 단지(seq) + 같은 평형. 표시 행으로 찾은 원본 거래(src)의 단지 키를 쓴다.
+      const g = pop[type].filter(r => r.seq === src.seq && r.size === src.size);
       checked++;
 
       // ① 표시된 금액이 그 그룹의 극값인가. 아니면 애초에 기록이 아니다.
